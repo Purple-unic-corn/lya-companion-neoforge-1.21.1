@@ -1,0 +1,593 @@
+package cz.lyacompanion;
+
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(LyaMod.ID)
+@PrefixGameTestTemplate(false)
+public final class LyaGameTests {
+    private static ServerPlayer player(GameTestHelper h) {
+        var p=FakePlayerFactory.get(h.getLevel(),new GameProfile(UUID.randomUUID(),"LyaTest"));
+        Vec3 pos=Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(3,1,3)));
+        p.setPos(pos.x,pos.y,pos.z);
+        return p;
+    }
+    @GameTest(template="pet_test")
+    public static void eggAndRecall(GameTestHelper h) {
+        var p=player(h);
+        p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(LyaMod.EGG.get()));
+        // Eggs should no longer bypass adoption in Survival.
+        LyaMod.EGG.get().use(h.getLevel(),p,InteractionHand.MAIN_HAND);
+        h.assertTrue(LyaState.status(p)==LyaState.NONE&&p.getItemInHand(InteractionHand.MAIN_HAND).is(LyaMod.EGG.get()),"Survival egg bypassed quest");
+        p.getAbilities().instabuild=true;
+        LyaMod.EGG.get().use(h.getLevel(),p,InteractionHand.MAIN_HAND);
+        h.assertTrue(p.getItemInHand(InteractionHand.MAIN_HAND).is(LyaMod.CHARM.get()),"Egg did not become charm");
+        h.assertTrue(LyaState.status(p)==LyaState.ACTIVE,"Egg did not activate pet");
+        LyaEntity first=LyaState.active(p);
+        h.assertTrue(first!=null && p.getUUID().equals(first.getOwnerUUID()),"Lya was not owned by adopter");
+        first.setHealth(9);
+        first.setOrderedToSit(true);
+        LyaState.store(p);
+        h.assertTrue(first.isRemoved() && LyaState.status(p)==LyaState.STORED,"Old Lya was not removed");
+        h.assertTrue(LyaState.summon(p),"Could not recall Lya");
+        LyaEntity second=LyaState.active(p);
+        h.assertTrue(second!=null && !first.getUUID().equals(second.getUUID()),"Recall did not create an authoritative pet");
+        h.assertTrue(second.getHealth()==9 && second.isOrderedToSit(),"Health or sitting command was lost");
+        h.assertTrue(!LyaState.current(p,first),"Old pet UUID still authoritative");
+        LyaState.store(p);
+        h.succeed();
+    }
+    @GameTest(template="pet_test")
+    public static void bedRespawn(GameTestHelper h) {
+        var p=player(h);
+        BlockPos bed=h.absolutePos(new BlockPos(1,1,1));
+        h.getLevel().setBlockAndUpdate(bed,LyaMod.PET_BED.get().defaultBlockState());
+        LyaState.setBed(p,h.getLevel(),bed);
+        LyaState.adopt(p); h.assertTrue(LyaState.summon(p),"Cannot summon initial pet");
+        var first=LyaState.active(p);
+        h.assertTrue(first!=null,"Missing initial pet");
+        LyaState.died(p,first); first.discard();
+        h.assertTrue(LyaState.status(p)==LyaState.RESTING,"Death did not set recovery");
+        h.assertTrue(!LyaState.summon(p),"Could summon during recovery");
+        LyaState.data(p).putLong("RestUntil",LyaState.now(p)-1);
+        p.tickCount=40;
+        LyaState.tick(p);
+        var dog=LyaState.active(p);
+        h.assertTrue(dog!=null && LyaState.status(p)==LyaState.ACTIVE,"No pet after recovery");
+        h.assertTrue(dog.blockPosition().equals(bed) && dog.isOrderedToSit(),"Pet did not respawn in its bed");
+        h.assertTrue(dog.getHealth()==dog.getMaxHealth(),"Recovered pet was not healthy");
+        LyaState.store(p);
+        h.succeed();
+    }
+    @GameTest(template="pet_test")
+    public static void feedAndSit(GameTestHelper h) {
+        var p=player(h); LyaState.adopt(p); LyaState.summon(p);
+        var dog=LyaState.active(p); h.assertTrue(dog!=null,"Missing initial pet");
+        dog.setHealth(9);
+        p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(net.minecraft.world.item.Items.COOKED_CHICKEN));
+        dog.mobInteract(p,InteractionHand.MAIN_HAND);
+        h.assertTrue(dog.getHealth()==14,"Feeding did not restore five health");
+        p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        p.setShiftKeyDown(true);
+        dog.mobInteract(p,InteractionHand.MAIN_HAND);
+        h.assertTrue(dog.isOrderedToSit(),"Sit command failed");
+        dog.mobInteract(p,InteractionHand.MAIN_HAND);
+        h.assertTrue(!dog.isOrderedToSit(),"Follow command failed");
+        p.setShiftKeyDown(false);
+        dog.mobInteract(p,InteractionHand.MAIN_HAND);
+        LyaState.store(p); h.succeed();
+    }
+    @GameTest(template="pet_test")
+    public static void missingBedRecovery(GameTestHelper h) {
+        var p=player(h); LyaState.adopt(p); LyaState.summon(p);
+        var dog=LyaState.active(p); h.assertTrue(dog!=null,"Missing initial pet");
+        LyaState.died(p,dog); dog.discard();
+        LyaState.data(p).putLong("RestUntil",LyaState.now(p)-1);
+        p.tickCount=40;
+        LyaState.tick(p);
+        h.assertTrue(LyaState.status(p)==LyaState.STORED,"Missing bed did not recover to charm");
+        h.assertTrue(LyaState.summon(p),"Could not summon recovered Lya");
+        LyaState.store(p); h.succeed();
+    }
+    @GameTest(template="pet_test")
+    public static void charmEquipmentSlot(GameTestHelper h) {
+        var p=player(h);
+        var menu=p.inventoryMenu;
+        var slot=LyaCharmSlot.find(menu);
+        h.assertTrue(slot!=null && slot.index>=46,"Dedicated slot missing");
+        h.assertTrue(slot.x==77 && slot.y==44,"Unexpected survival slot position");
+        h.assertTrue(!slot.mayPlace(new ItemStack(net.minecraft.world.item.Items.IRON_HELMET)),"Armor incorrectly accepted");
+        h.assertTrue(slot.getMaxStackSize()==1,"Charm slot accepts multiple items");
+        var charm=new ItemStack(LyaMod.CHARM.get());
+        charm.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Test Lya"));
+        p.getInventory().setItem(0,charm);
+        h.assertTrue(!menu.quickMoveStack(p,36).isEmpty(),"Shift-click did not equip charm");
+        h.assertTrue(p.getInventory().getItem(0).isEmpty() && slot.getItem().is(LyaMod.CHARM.get()),"Charm duplicated or not equipped");
+        h.assertTrue(slot.getItem().getHoverName().getString().equals("Test Lya"),"Custom item name was lost");
+
+        var saved=p.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        slot.set(ItemStack.EMPTY);
+        p.load(saved);
+        h.assertTrue(slot.getItem().is(LyaMod.CHARM.get()) && slot.getItem().getHoverName().getString().equals("Test Lya"),"Equipped charm was lost on save/load");
+
+        h.assertTrue(!menu.quickMoveStack(p,slot.index).isEmpty(),"Shift-click did not unequip charm");
+        h.assertTrue(slot.getItem().isEmpty() && p.getInventory().countItem(LyaMod.CHARM.get())==1,"Charm lost or duplicated when unequipped");
+        h.succeed();
+    }
+    @GameTest(template="pet_test")
+    public static void equippedCharmKeys(GameTestHelper h) {
+        var p=player(h);
+        LyaState.adopt(p);
+        var slot=LyaCharmSlot.find(p.inventoryMenu);
+        h.assertTrue(slot!=null,"Dedicated slot missing");
+        slot.set(new ItemStack(LyaMod.CHARM.get()));
+        LyaCharmKeyPayload.activate(p,false);
+        h.assertTrue(LyaState.status(p)==LyaState.ACTIVE && LyaState.active(p)!=null,"Equipped key did not summon");
+        LyaCharmKeyPayload.activate(p,false);
+        h.assertTrue(LyaState.status(p)==LyaState.ACTIVE,"Cooldown failed for repeated key presses");
+        p.getCooldowns().removeCooldown(LyaMod.CHARM.get());
+        LyaCharmKeyPayload.activate(p,false);
+        h.assertTrue(LyaState.status(p)==LyaState.STORED && slot.hasItem(),"Equipped key did not stow or removed charm");
+        p.getCooldowns().removeCooldown(LyaMod.CHARM.get());
+        slot.set(ItemStack.EMPTY);
+        LyaCharmKeyPayload.activate(p,false);
+        h.assertTrue(LyaState.status(p)==LyaState.STORED,"Key action ran without equipped charm");
+        h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void companionMenuLocks(GameTestHelper h) {
+        var p=player(h);
+        h.assertTrue(!LyaInventoryMenu.canOpen(p),"Unauthorized inventory access");
+        LyaState.adopt(p);
+        h.assertTrue(!LyaInventoryMenu.canOpen(p),"Opened without equipped charm");
+        p.setData(LyaMod.CHARM_EQUIPMENT,new ItemStack(LyaMod.CHARM.get()));
+        h.assertTrue(LyaInventoryMenu.canOpen(p),"Equipped owner cannot open menu");
+        var menu=new LyaInventoryMenu(1,p.getInventory(),p,-1);
+        h.assertTrue(menu.slots.size()==50,"Expected 14 companion and 36 player slots");
+        var mouth=menu.slots.get(0);var bag=menu.slots.get(1);var cargo=menu.slots.get(2);
+        var apple=new ItemStack(net.minecraft.world.item.Items.APPLE,8);
+        h.assertTrue(!cargo.isActive()&&!cargo.mayPlace(apple),"Locked inventory accepts cargo");
+        h.assertTrue(!bag.mayPlace(apple)&&mouth.getMaxStackSize()==1,"Bad equipment slot rules");
+        p.getInventory().setItem(0,new ItemStack(LyaMod.SADDLEBAG.get()));
+        h.assertTrue(!menu.quickMoveStack(p,41).isEmpty()&&menu.hasBag(),"Shift equip bag failed");
+        h.assertTrue(cargo.isActive()&&cargo.mayPlace(apple),"Bag did not unlock storage");
+        p.getInventory().setItem(1,apple);
+        h.assertTrue(!menu.quickMoveStack(p,42).isEmpty()&&cargo.getItem().getCount()==8,"Cargo transfer failed");
+        h.assertTrue(!bag.mayPickup(p)&&menu.quickMoveStack(p,1).isEmpty(),"Nonempty bag could be removed");
+        h.assertTrue(!menu.quickMoveStack(p,2).isEmpty()&&bag.mayPickup(p),"Cargo removal did not unlock bag");
+        h.assertTrue(!menu.quickMoveStack(p,1).isEmpty()&&!menu.hasBag()&&!cargo.isActive(),"Bag did not relock");
+        p.setData(LyaMod.CHARM_EQUIPMENT,ItemStack.EMPTY);
+        h.assertTrue(!menu.stillValid(p),"Open menu continued without charm");
+        h.succeed();
+    }
+    @GameTest(template="pet_test")
+    public static void gearPersistence(GameTestHelper h) {
+        var p=player(h);
+        LyaState.adopt(p);LyaState.summon(p);
+        p.setData(LyaMod.CHARM_EQUIPMENT,new ItemStack(LyaMod.CHARM.get()));
+        var menu=new LyaInventoryMenu(1,p.getInventory(),p,-1);
+        menu.slots.get(1).set(new ItemStack(LyaMod.SADDLEBAG.get()));
+        menu.slots.get(0).set(new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+        var cargo=new ItemStack(net.minecraft.world.item.Items.DIAMOND,17);
+        cargo.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Lyiny poklady"));
+        menu.slots.get(13).set(cargo);
+        h.assertTrue(menu.clickMenuButton(p,0)&&LyaGear.stance(p)==LyaGear.PEACEFUL,"Peaceful posture unavailable");
+        h.assertTrue(menu.clickMenuButton(p,0)&&LyaGear.stance(p)==LyaGear.AGGRESSIVE,"Aggressive posture unavailable");
+        var dog=LyaState.active(p);
+        h.assertTrue(dog.hasSaddlebag()&&dog.mouthItem().is(net.minecraft.world.item.Items.DIAMOND_SWORD),"Gear did not synchronize");
+        h.assertTrue(dog.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)>5,"Sword gave no attack bonus");
+        LyaState.store(p);LyaState.summon(p);
+        dog=LyaState.active(p);
+        h.assertTrue(dog.hasSaddlebag()&&dog.stance()==LyaGear.AGGRESSIVE&&dog.mouthItem().is(net.minecraft.world.item.Items.DIAMOND_SWORD),"Recall lost gear");
+        LyaState.died(p,dog);dog.discard();
+        LyaState.data(p).putLong("RestUntil",LyaState.now(p)-1);
+        p.tickCount=40; LyaState.tick(p); LyaState.summon(p);
+        dog=LyaState.active(p);
+        h.assertTrue(dog!=null&&dog.hasSaddlebag(),"Recovery lost bag");
+        var saved=p.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        LyaState.data(p).remove("Gear");p.load(saved);
+        var reopened=new LyaInventoryMenu(2,p.getInventory(),p,-1);
+        h.assertTrue(reopened.slots.get(13).getItem().getCount()==17&&reopened.slots.get(13).getItem().getHoverName().getString().equals("Lyiny poklady"),"Named cargo lost or moved on save/load");
+        h.assertTrue(reopened.stance()==LyaGear.AGGRESSIVE,"Stance not persisted");
+        LyaState.store(p);h.succeed();
+    }
+    @GameTest(template="pet_test")
+    public static void stanceAndLight(GameTestHelper h) {
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);
+        var dog=LyaState.active(p);
+        var zombie=net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
+        zombie.moveTo(dog.getX()+1,dog.getY(),dog.getZ());
+        var gear=new LyaGear(p);
+        gear.setItem(0,new ItemStack(net.minecraft.world.item.Items.TORCH));
+        h.assertTrue(dog.mouthLight()==15,"Torch light incorrect");
+        gear.setItem(0,new ItemStack(net.minecraft.world.item.Items.SOUL_TORCH));
+        h.assertTrue(dog.mouthLight()==15,"Soul torch light incorrect");
+        gear.setItem(0,new ItemStack(net.minecraft.world.item.Items.GLOWSTONE));
+        h.assertTrue(dog.mouthLight()>0&&dog.mouthLight()<15,"Normal luminous block light incorrect");
+        gear.setItem(0,new ItemStack(net.minecraft.world.item.Items.APPLE));
+        h.assertTrue(dog.mouthLight()==0,"Non-light item emits light");
+        LyaGear.setStance(p,LyaGear.PEACEFUL);
+        dog.setTarget(zombie);
+        h.assertTrue(dog.getTarget()==null&&!dog.doHurtTarget(zombie),"Peaceful posture allowed combat");
+        LyaGear.setStance(p,LyaGear.NORMAL);
+        dog.setTarget(zombie);
+        h.assertTrue(dog.getTarget()==zombie,"Normal posture cannot target enemy");
+        LyaGear.setStance(p,LyaGear.PEACEFUL);
+        h.assertTrue(dog.getTarget()==null,"Peaceful posture did not clear target");
+        gear.setItem(0,new ItemStack(net.minecraft.world.item.Items.TORCH));
+        dog.setOrderedToSit(true);
+        dog.updateLight(h.getLevel());
+        BlockPos at=dog.lightPosition();
+        h.assertTrue(at!=null&&h.getLevel().getBlockState(at).is(LyaMod.PET_LIGHT.get()),"Portable light block not placed");
+        LyaState.store(p);
+        h.runAfterDelay(12,()->{
+            h.assertTrue(h.getLevel().getBlockState(at).isAir(),"Temporary light left behind after stow");
+            h.succeed();
+        });
+    }
+    @GameTest(template="pet_test")
+    public static void companionVitals(GameTestHelper h) {
+        var p=player(h);
+        LyaState.adopt(p);LyaState.summon(p);
+        p.setData(LyaMod.CHARM_EQUIPMENT,new ItemStack(LyaMod.CHARM.get()));
+        var dog=LyaState.active(p);
+        var menu=new LyaInventoryMenu(1,p.getInventory(),p,-1);
+        h.assertTrue(menu.health()==24&&menu.food()==20&&menu.xpLevel()==0&&menu.xp()==0&&menu.xpNeeded()==7,"Invalid defaults for older saves");
+        h.assertTrue(menu.slots.size()==50&&menu.slots.get(14).y==139+LyaInventoryMenu.HEADER&&menu.slots.get(41).y==197+LyaInventoryMenu.HEADER,"Player slots overlap vital bars");
+        for(int i=0;i<119;i++) LyaProgress.activeSecond(p);
+        h.assertTrue(menu.food()==20,"Hunger dropped too soon");
+        LyaProgress.activeSecond(p);
+        h.assertTrue(menu.food()==19,"Hunger did not decrease after active time");
+        p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(net.minecraft.world.item.Items.COOKED_CHICKEN,2));
+        dog.mobInteract(p,InteractionHand.MAIN_HAND);
+        h.assertTrue(menu.food()==20&&p.getItemInHand(InteractionHand.MAIN_HAND).getCount()==1,"Feeding full-health hungry companion failed");
+        dog.mobInteract(p,InteractionHand.MAIN_HAND);
+        h.assertTrue(p.getItemInHand(InteractionHand.MAIN_HAND).getCount()==1,"Consumed food while full health and full hunger");
+        LyaProgress.award(p,5); LyaProgress.award(p,3);
+        h.assertTrue(menu.xpLevel()==1&&menu.xp()==2&&menu.xpNeeded()==9,"XP level-up or rollover differs from player curve");
+        h.assertTrue(p.experienceLevel==0,"Companion XP changed player XP");
+        for(int i=0;i<240;i++) LyaProgress.activeSecond(p);
+        dog.setHealth(13);
+        LyaState.store(p);
+        h.assertTrue(menu.health()==13&&menu.food()==18&&menu.xpLevel()==1&&menu.xp()==2,"Recall lost stored vital values");
+        LyaState.summon(p);
+        dog=LyaState.active(p);
+        LyaState.died(p,dog);dog.discard();
+        h.assertTrue(menu.health()==0&&menu.food()==18&&menu.xp()==2,"Recovery lost food or XP");
+        LyaState.data(p).putLong("RestUntil",LyaState.now(p)-1);
+        p.tickCount=40; LyaState.tick(p); LyaState.summon(p);
+        h.assertTrue(menu.health()==24&&menu.food()==18&&menu.xpLevel()==1,"Respawn lost stats");
+        var saved=p.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        LyaState.data(p).remove("Food"); LyaState.data(p).remove("ExperienceLevel");LyaState.data(p).remove("ExperienceProgress");
+        p.load(saved);
+        var reopened=new LyaInventoryMenu(2,p.getInventory(),p,-1);
+        h.assertTrue(reopened.food()==18&&reopened.xpLevel()==1&&reopened.xp()==2,"Stats not persisted on save/load");
+        // Test higher-level progression and protocol-safe maximum values.
+        LyaProgress.award(p,Integer.MAX_VALUE);
+        h.assertTrue(reopened.xpLevel()>1000&&reopened.xpNeeded()==120&&reopened.xp()<120,"Uncapped XP progression overflow");
+        for(int i=0;i<2500;i++) LyaProgress.activeSecond(p);
+        h.assertTrue(reopened.food()==0,"Hunger underflow");
+        LyaState.store(p);h.succeed();
+    }
+    @GameTest(template="pet_test")
+    public static void statusWarnings(GameTestHelper h) {
+        var p=player(h);
+        LyaState.adopt(p);LyaState.summon(p);
+        var dog=LyaState.active(p);
+        h.assertTrue(dog.foodLevel()==20&&dog.hungerWarning()==LyaWarnings.NONE&&dog.healthWarning()==LyaWarnings.NONE,"Healthy dog shows a warning");
+        dog.setHealth(13);
+        h.assertTrue(dog.healthWarning()==LyaWarnings.NONE,"Health warning above half health");
+        dog.setHealth(12);
+        h.assertTrue(dog.healthWarning()==LyaWarnings.LOW,"Half health warning missing");
+        dog.setHealth(6);
+        h.assertTrue(dog.healthWarning()==LyaWarnings.CRITICAL,"Quarter health critical warning missing");
+        for(int i=0;i<9*LyaProgress.HUNGER_SECONDS;i++) LyaProgress.activeSecond(p);
+        h.assertTrue(dog.foodLevel()==11&&dog.hungerWarning()==LyaWarnings.NONE,"Food warning above half hunger");
+        for(int i=0;i<LyaProgress.HUNGER_SECONDS;i++) LyaProgress.activeSecond(p);
+        h.assertTrue(dog.foodLevel()==10&&dog.hungerWarning()==LyaWarnings.LOW,"Hunger warning missing or entity value not synced");
+        for(int i=0;i<6*LyaProgress.HUNGER_SECONDS;i++) LyaProgress.activeSecond(p);
+        h.assertTrue(dog.foodLevel()==4&&dog.hungerWarning()==LyaWarnings.CRITICAL&&dog.healthWarning()==LyaWarnings.CRITICAL,"Both critical warnings should coexist");
+        LyaState.store(p);LyaState.summon(p);
+        dog=LyaState.active(p);
+        h.assertTrue(dog.foodLevel()==4&&dog.healthWarning()==LyaWarnings.CRITICAL&&dog.hungerWarning()==LyaWarnings.CRITICAL,"Recall lost warning state");
+        p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(net.minecraft.world.item.Items.COOKED_CHICKEN,4));
+        dog.mobInteract(p,InteractionHand.MAIN_HAND);
+        h.assertTrue(dog.foodLevel()==8&&dog.hungerWarning()==LyaWarnings.LOW&&dog.healthWarning()==LyaWarnings.LOW,"First food did not update warnings");
+        dog.mobInteract(p,InteractionHand.MAIN_HAND);
+        h.assertTrue(dog.foodLevel()==12&&dog.hungerWarning()==LyaWarnings.NONE&&dog.healthWarning()==LyaWarnings.NONE,"Recovered dog still shows warning");
+        dog.setHealth(0);
+        h.assertTrue(dog.healthWarning()==LyaWarnings.NONE,"Dead dog should not show health warning");
+        LyaState.store(p); h.succeed();
+    }
+    @GameTest(template="pet_test")
+    public static void ownerProtectionAndCollision(GameTestHelper h) {
+        var p=player(h);var other=player(h);
+        LyaState.adopt(p);LyaState.summon(p);
+        var dog=LyaState.active(p);
+        dog.setPos(p.getX()+.2,p.getY(),p.getZ());
+        p.setDeltaMovement(Vec3.ZERO);dog.setDeltaMovement(Vec3.ZERO);
+        dog.push(p);dog.doPush(p);
+        h.assertTrue(dog.getDeltaMovement().lengthSqr()==0&&p.getDeltaMovement().lengthSqr()==0&&!dog.canCollideWith(p),"Owner and companion pushed each other");
+        other.setPos(p.getX()+.3,p.getY(),p.getZ());
+        other.setDeltaMovement(Vec3.ZERO);
+        dog.push(other);dog.doPush(other);
+        h.assertTrue(dog.getDeltaMovement().lengthSqr()==0&&other.getDeltaMovement().lengthSqr()==0,"Other player collided with companion");
+        var zombie=net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
+        zombie.setPos(p.getX()+.6,p.getY(),p.getZ());
+        zombie.setDeltaMovement(Vec3.ZERO);
+        dog.push(zombie);
+        h.assertTrue(dog.getDeltaMovement().lengthSqr()>0&&zombie.getDeltaMovement().lengthSqr()>0&&!dog.noPhysics,"Mob collision or block physics disabled");
+        dog.setOrderedToSit(true);
+        var source=h.getLevel().damageSources().playerAttack(p);
+        h.assertTrue(!dog.hurt(source,9)&&dog.getHealth()==24&&dog.isOrderedToSit(),"Owner melee hurt or unsat pet");
+        var arrow=net.minecraft.world.entity.EntityType.ARROW.create(h.getLevel());
+        arrow.setOwner(p);
+        h.assertTrue(!dog.hurt(h.getLevel().damageSources().arrow(arrow,p),5)&&dog.getHealth()==24,"Owner arrow damaged pet");
+        h.assertTrue(dog.hurt(h.getLevel().damageSources().playerAttack(other),4)&&dog.getHealth()<24,"Protection improperly extended to other player");
+        dog.invulnerableTime=0;
+        float hp=dog.getHealth();
+        h.assertTrue(dog.hurt(h.getLevel().damageSources().generic(),2)&&dog.getHealth()<hp,"Environmental damage disabled");
+        LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void idleRestAndSniff(GameTestHelper h) {
+        var tracker=new LyaIdleTracker();
+        Vec3 point=new Vec3(4,4,4);
+        tracker.observe(point,0,0,0,false);
+        for(int i=0;i<599;i++) h.assertTrue(!tracker.observe(point,0,0,0,false),"Idle began before 30 seconds");
+        h.assertTrue(tracker.observe(point,0,0,0,false),"Idle did not begin at 30 seconds");
+        h.assertTrue(!tracker.observe(point,10,0,0,false),"Camera movement did not wake companion");
+        for(int i=0;i<600;i++) tracker.observe(point,10,0,0,false);
+        h.assertTrue(tracker.ready()&&!tracker.observe(point,10,0,1,false),"Interaction did not end idle state");
+
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);
+        var dog=LyaState.active(p);
+        dog.setPos(p.getX()+1,p.getY(),p.getZ());
+        dog.setOnGround(true);
+        for(int i=0;i<=600;i++) dog.observeIdle(p);
+        var goal=dog.idleGoal();
+        h.assertTrue(goal!=null&&goal.canUse(),"Idle goal not available near stationary owner");
+        goal.start();
+        h.assertTrue(dog.idlePose()==LyaEntity.IDLE_REST&&!dog.isOrderedToSit(),"Relaxation permanently changed sit command");
+        for(int i=0;i<245&&dog.idlePose()!=LyaEntity.IDLE_SNIFF;i++) goal.tick();
+        h.assertTrue(dog.idlePose()==LyaEntity.IDLE_SNIFF,"Rest did not alternate with sniff");
+        var path=dog.getNavigation().getPath();
+        if(path!=null) h.assertTrue(p.distanceToSqr(Vec3.atBottomCenterOf(path.getTarget()))<=9,"Sniff target too far from owner");
+        p.setPos(p.getX()+.2,p.getY(),p.getZ());
+        dog.observeIdle(p);
+        h.assertTrue(dog.idlePose()==LyaEntity.IDLE_NONE&&!goal.canContinueToUse()&&dog.getNavigation().isDone(),"Moving owner did not interrupt idle");
+        goal.stop();
+        for(int i=0;i<601;i++) dog.observeIdle(p);
+        h.assertTrue(goal.canUse(),"Could not relax again");
+        goal.start();
+        var zombie=net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
+        dog.setTarget(zombie);
+        h.assertTrue(dog.idlePose()==LyaEntity.IDLE_NONE&&!goal.canContinueToUse()&&dog.getTarget()==zombie,"Combat did not interrupt relaxation");
+        goal.stop();dog.setTarget(null);
+        dog.setOrderedToSit(true);
+        for(int i=0;i<=600;i++) dog.observeIdle(p);
+        h.assertTrue(!goal.canUse()&&dog.isOrderedToSit(),"Idle ignored explicit sit command");
+        LyaState.store(p);h.succeed();
+    }
+    @GameTest(template="pet_test")
+    public static void skillProgressionAndPrestige(GameTestHelper h) {
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);
+        var dog=LyaState.active(p);
+        var skillMenu=new LyaSkillsMenu(1,p.getInventory());
+        h.assertTrue(!skillMenu.stillValid(p)&&!skillMenu.clickMenuButton(p,LyaSkillsMenu.BUY_FIRST),"Unauthorized purchase");
+        p.setData(LyaMod.CHARM_EQUIPMENT,new ItemStack(LyaMod.CHARM.get()));
+        h.assertTrue(skillMenu.stillValid(p)&&skillMenu.slots.isEmpty()&&!skillMenu.clickMenuButton(p,LyaSkillsMenu.BUY_FIRST),"Free or non-slot menu purchase");
+        h.assertTrue(LyaProgress.required(0)==7&&LyaProgress.required(56)==119&&LyaProgress.required(57)==120&&LyaProgress.required(100000)==120,"XP curve");
+        LyaProgress.award(p,7);
+        h.assertTrue(skillMenu.level()==1&&skillMenu.freePoints()==1,"Level point not earned");
+        int healthId=LyaSkillsMenu.BUY_FIRST+LyaSkill.HEALTH.ordinal();
+        h.assertTrue(skillMenu.clickMenuButton(p,healthId)&&skillMenu.rank(LyaSkill.HEALTH)==1&&skillMenu.freePoints()==0&&dog.getMaxHealth()==28&&dog.getHealth()==28,"Rank one HP");
+        h.assertTrue(!skillMenu.clickMenuButton(p,healthId)&&skillMenu.rank(LyaSkill.HEALTH)==1,"Bought higher rank without points");
+        LyaProgress.award(p,9+11);
+        h.assertTrue(skillMenu.clickMenuButton(p,healthId)&&skillMenu.spent()==3&&dog.getMaxHealth()==32,"Rank two cost");
+        LyaProgress.award(p,13+15+17);
+        h.assertTrue(skillMenu.clickMenuButton(p,healthId)&&skillMenu.spent()==6&&dog.getMaxHealth()==36&&!skillMenu.clickMenuButton(p,healthId),"Rank three cost or overflow");
+        var data=LyaState.data(p);
+        data.putLong("ExperienceLevel",96);data.putInt("ExperienceProgress",0);
+        h.assertTrue(!skillMenu.clickMenuButton(p,LyaSkillsMenu.MASTER_FIRST),"Mastery unlocked before full tree");
+        for(LyaSkill sk:LyaSkill.values())if(sk!=LyaSkill.HEALTH)for(int r=0;r<3;r++)h.assertTrue(skillMenu.clickMenuButton(p,LyaSkillsMenu.BUY_FIRST+sk.ordinal()),"Could not buy rank "+sk);
+        h.assertTrue(skillMenu.complete()&&skillMenu.spent()==96&&skillMenu.freePoints()==0&&skillMenu.prestige()==0,"Base tree cost incorrect");
+        h.assertTrue(dog.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)==8&&dog.rareChance()==20&&dog.searchRadius()==24&&LyaSkills.restSeconds(p)==15,"Skill effects not applied");
+        LyaProgress.award(p,1200);
+        h.assertTrue(skillMenu.level()==106&&skillMenu.prestigePoints()==1,"First prestige threshold");
+        h.assertTrue(skillMenu.clickMenuButton(p,LyaSkillsMenu.MASTER_FIRST+LyaMastery.TRACKER.ordinal())&&dog.searchRadius()==32&&dog.rareChance()==25,"Tracker mastery not applied");
+        h.assertTrue(!skillMenu.clickMenuButton(p,LyaSkillsMenu.MASTER_FIRST+LyaMastery.TRACKER.ordinal())&&!skillMenu.clickMenuButton(p,LyaSkillsMenu.MASTER_FIRST),"Double purchase");
+        LyaProgress.award(p,1200);
+        h.assertTrue(skillMenu.clickMenuButton(p,LyaSkillsMenu.MASTER_FIRST+LyaMastery.SECOND_CHANCE.ordinal()),"Second prestige purchase");
+        dog.setHealth(0);
+        h.assertTrue(LyaSkills.secondChance(p,dog,h.getLevel().damageSources().generic())&&dog.getHealth()==2,"Mastery failed to save lethal hit");
+        h.assertTrue(!LyaSkills.secondChance(p,dog,h.getLevel().damageSources().generic()),"Second chance cooldown bypass");
+        LyaState.store(p);LyaState.summon(p);
+        dog=LyaState.active(p);
+        h.assertTrue(dog.getMaxHealth()==36&&dog.getHealth()==2&&dog.searchRadius()==32,"Recall lost skills or health");
+        LyaState.died(p,dog);dog.discard();
+        h.assertTrue(data.getLong("RestUntil")-LyaState.now(p)==300,"Rank three recovery timing");
+        var saved=p.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        data.remove("Skills");data.remove("Masteries");p.load(saved);
+        var reopened=new LyaSkillsMenu(2,p.getInventory());
+        h.assertTrue(reopened.spent()==96&&reopened.learned(LyaMastery.TRACKER)&&reopened.learned(LyaMastery.SECOND_CHANCE)&&reopened.level()==116,"Saved ranks/masteries lost");
+        h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void xpCurveAndSupport(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        // All 4 owner buffs are locked by default.
+        p.setHealth(10);dog.applySupport(p,LyaState.now(p));
+        h.assertTrue(p.getHealth()==10&&!p.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED)&&!p.hasEffect(net.minecraft.world.effect.MobEffects.LUCK)&&!p.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE),"Unlearned buff active");
+        LyaProgress.award(p,8271);
+        h.assertTrue(LyaProgress.level(p)==96&&LyaProgress.experience(p)==0,"96-level XP total mismatch");
+        p.setData(LyaMod.CHARM_EQUIPMENT,new ItemStack(LyaMod.CHARM.get()));
+        var m=new LyaSkillsMenu(3,p.getInventory());
+        h.assertTrue(m.clickMenuButton(p,LyaSkillsMenu.BUY_FIRST+LyaSkill.HEAL.ordinal()),"Cannot unlock healing");
+        dog.applySupport(p,LyaState.now(p));
+        h.assertTrue(p.getHealth()==12,"Rank one heal not applied");
+        dog.applySupport(p,LyaState.now(p));
+        h.assertTrue(p.getHealth()==12,"Heal repeated before cooldown");
+        for(LyaSkill s:new LyaSkill[]{LyaSkill.SPEED,LyaSkill.LUCK,LyaSkill.RESIST})h.assertTrue(m.clickMenuButton(p,LyaSkillsMenu.BUY_FIRST+s.ordinal()),"Cannot unlock buff");
+        dog.applySupport(p,LyaState.now(p));
+        h.assertTrue(p.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED)&&p.hasEffect(net.minecraft.world.effect.MobEffects.LUCK)&&p.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE),"Unlocked effects absent");
+        int xp=LyaProgress.experience(p);
+        h.assertTrue(LyaProgress.activity(p,"Test",1,120)&&!LyaProgress.activity(p,"Test",1,120),"Cooldown not persisted");
+        for(int i=0;i<100;i++)LyaProgress.walking(p,1);
+        LyaProgress.walking(p,100);
+        h.assertTrue(LyaProgress.experience(p)==xp+2,"Walking or command rewards incorrect");
+        var mob=net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
+        dog.recordRecentHit(mob,LyaState.now(p));
+        h.assertTrue(dog.rewardAssist(p,mob)&&!dog.rewardAssist(p,mob)&&LyaProgress.experience(p)==xp+4,"Assist reward duplicated or missing");
+        var old=player(h);LyaState.adopt(old);var data=LyaState.data(old);
+        data.putInt("ExperienceLevel",50);data.putInt("ExperienceProgress",146);data.remove("SkillProgressVersion");
+        h.assertTrue(LyaProgress.level(old)==50&&LyaProgress.experience(old)==53,"Old level or partial XP not migrated");
+        LyaProgress.award(old,Integer.MAX_VALUE);
+        var high=new LyaSkillsMenu(4,old.getInventory());
+        h.assertTrue(high.level()>100000&&high.xpNeeded()==120&&high.xp()<120,"Level sync truncation or arbitrary cap");
+        LyaState.store(p);h.succeed();
+    }
+
+    private static BlockPos testPos(GameTestHelper h,int x,int y,int z){return h.absolutePos(new BlockPos(x,y,z));}
+    private static void placeHome(GameTestHelper h,BlockPos bed,BlockPos food,BlockPos water){
+        h.getLevel().setBlockAndUpdate(bed,LyaMod.PET_BED.get().defaultBlockState());
+        h.getLevel().setBlockAndUpdate(food,PetBowlBlock.filled(LyaMod.PET_BOWL.get().defaultBlockState(),PetBowlBlock.Content.FOOD,4));
+        h.getLevel().setBlockAndUpdate(water,PetBowlBlock.filled(LyaMod.PET_BOWL.get().defaultBlockState(),PetBowlBlock.Content.WATER,4));
+    }
+    @GameTest(template="pet_test")
+    public static void survivalHome(GameTestHelper h){
+        var p=player(h);var l=h.getLevel();var hand=InteractionHand.MAIN_HAND;
+        BlockPos bed=testPos(h,1,1,1),food=testPos(h,1,1,2),water=testPos(h,2,1,1);
+        l.setBlockAndUpdate(bed,LyaMod.PET_BED.get().defaultBlockState());
+        p.setItemInHand(hand,new ItemStack(LyaMod.DORMANT_CHARM.get()));
+        h.assertTrue(!LyaHome.activate(p,l,bed,hand)&&LyaState.status(p)==LyaState.NONE,"Adopted without bowls");
+        l.setBlockAndUpdate(food,PetBowlBlock.filled(LyaMod.PET_BOWL.get().defaultBlockState(),PetBowlBlock.Content.FOOD,4));
+        h.assertTrue(!LyaHome.activate(p,l,bed,hand),"Adopted without water");
+        // Water outside the agreed radius does not count.
+        BlockPos far=testPos(h,4,1,1);
+        l.setBlockAndUpdate(far,PetBowlBlock.filled(LyaMod.PET_BOWL.get().defaultBlockState(),PetBowlBlock.Content.WATER,4));
+        h.assertTrue(!LyaHome.activate(p,l,bed,hand),"Distant water counted");
+        l.setBlockAndUpdate(water,PetBowlBlock.filled(LyaMod.PET_BOWL.get().defaultBlockState(),PetBowlBlock.Content.WATER,4));
+        l.setBlockAndUpdate(bed.above(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        h.assertTrue(!LyaHome.activate(p,l,bed,hand)&&LyaState.status(p)==LyaState.NONE,"Adopted into blocked space");
+        l.setBlockAndUpdate(bed.above(),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        var hit=new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(bed),net.minecraft.core.Direction.UP,bed,false);
+        LyaMod.PET_BED.get().useItemOn(p.getItemInHand(hand),l.getBlockState(bed),l,bed,p,hand,hit);
+        ItemStack charm=p.getItemInHand(hand);
+        var dog=LyaState.active(p);
+        h.assertTrue(dog!=null&&dog.blockPosition().equals(bed)&&p.getUUID().equals(dog.getOwnerUUID()),"Lya did not emerge from bed");
+        h.assertTrue(charm.is(LyaMod.CHARM.get())&&LyaCharmBinding.valid(p,charm),"Activated charm invalid");
+        h.assertTrue(bed.equals(LyaState.homeIn(p,l)),"Adoption did not bind home");
+        h.assertTrue(LyaProgress.level(p)==0&&LyaProgress.food(p)==20,"First pet had wrong progress");
+        h.assertTrue(l.getBlockState(food).getValue(PetBowlBlock.PORTIONS)==4&&l.getBlockState(water).getValue(PetBowlBlock.PORTIONS)==4,"Activation consumed bowl supplies");
+        var stranger=player(h);stranger.setItemInHand(hand,new ItemStack(LyaMod.DORMANT_CHARM.get()));
+        h.assertTrue(!LyaHome.activate(stranger,l,bed,hand)&&LyaState.status(stranger)==LyaState.NONE,"Another player stole registered home");
+        LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void bowlFillAndConsume(GameTestHelper h){
+        var p=player(h);var l=h.getLevel();var hand=InteractionHand.MAIN_HAND;
+        BlockPos bowl=testPos(h,1,1,1);
+        l.setBlockAndUpdate(bowl,LyaMod.PET_BOWL.get().defaultBlockState());
+        p.setItemInHand(hand,new ItemStack(net.minecraft.world.item.Items.COOKED_CHICKEN,5));
+        for(int i=1;i<=4;i++)h.assertTrue(PetBowlBlock.fill(p,l,bowl,hand),"Food fill "+i+" failed");
+        h.assertTrue(p.getItemInHand(hand).getCount()==1,"Food portions not conserved");
+        h.assertTrue(!PetBowlBlock.fill(p,l,bowl,hand)&&p.getItemInHand(hand).getCount()==1,"Full bowl consumed extra food");
+        var water=net.minecraft.world.item.alchemy.PotionContents.createItemStack(net.minecraft.world.item.Items.POTION,net.minecraft.world.item.alchemy.Potions.WATER);
+        p.setItemInHand(hand,water);
+        h.assertTrue(!PetBowlBlock.fill(p,l,bowl,hand)&&p.getItemInHand(hand).is(net.minecraft.world.item.Items.POTION),"Mixed bowl lost water");
+        for(int i=0;i<4;i++)h.assertTrue(PetBowlBlock.consume(l,bowl,PetBowlBlock.Content.FOOD),"Could not consume food "+i);
+        h.assertTrue(PetBowlBlock.content(l.getBlockState(bowl))==PetBowlBlock.Content.EMPTY&&!PetBowlBlock.consume(l,bowl,PetBowlBlock.Content.FOOD),"Empty bowl still food");
+        h.assertTrue(PetBowlBlock.fill(p,l,bowl,hand)&&p.getItemInHand(hand).is(net.minecraft.world.item.Items.GLASS_BOTTLE),"Filling water did not return bottle");
+        h.assertTrue(l.getBlockState(bowl).getValue(PetBowlBlock.PORTIONS)==1,"Wrong water portion");
+        p.setItemInHand(hand,net.minecraft.world.item.alchemy.PotionContents.createItemStack(net.minecraft.world.item.Items.POTION,net.minecraft.world.item.alchemy.Potions.HEALING));
+        h.assertTrue(!PetBowlBlock.fill(p,l,bowl,hand),"Non-water potion accepted");
+        h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void homeBowlHealing(GameTestHelper h){
+        var p=player(h);var l=h.getLevel();var hand=InteractionHand.MAIN_HAND;
+        BlockPos bed=testPos(h,1,1,1),food=testPos(h,1,1,2),water=testPos(h,2,1,1);
+        placeHome(h,bed,food,water);
+        p.setItemInHand(hand,new ItemStack(LyaMod.DORMANT_CHARM.get()));
+        h.assertTrue(LyaHome.activate(p,l,bed,hand),"Could not adopt");
+        var dog=LyaState.active(p);p.setPos(bed.getX()+.5,bed.getY()+.3125,bed.getZ()+.5);
+        dog.setPos(food.getX()+.5,food.getY()+.25,food.getZ()+.5);
+        LyaState.data(p).putInt("Food",10);dog.setHealth(10);
+        h.assertTrue(LyaBowlGoal.drinkOrEat(dog,p,l,food,PetBowlBlock.Content.FOOD),"Dog did not eat");
+        h.assertTrue(dog.getHealth()==15&&LyaProgress.food(p)==14&&l.getBlockState(food).getValue(PetBowlBlock.PORTIONS)==3,"Food effect or accounting incorrect");
+        h.assertTrue(!LyaBowlGoal.drinkOrEat(dog,p,l,food,PetBowlBlock.Content.FOOD),"Bypassed feeding cooldown");
+        LyaState.data(p).putLong("NextBowlUse",0);
+        dog.setPos(water.getX()+.5,water.getY()+.25,water.getZ()+.5);
+        h.assertTrue(LyaBowlGoal.drinkOrEat(dog,p,l,water,PetBowlBlock.Content.WATER),"Dog did not drink");
+        h.assertTrue(dog.getHealth()==17&&LyaProgress.food(p)==14&&l.getBlockState(water).getValue(PetBowlBlock.PORTIONS)==3,"Water effect or accounting incorrect");
+        LyaState.data(p).putLong("NextBowlUse",0);dog.setHealth(dog.getMaxHealth());LyaState.data(p).putInt("Food",20);
+        h.assertTrue(!LyaBowlGoal.drinkOrEat(dog,p,l,water,PetBowlBlock.Content.WATER),"Healthy dog wasted water");
+        dog.setHealth(12);dog.setOrderedToSit(true);
+        h.assertTrue(!LyaBowlGoal.drinkOrEat(dog,p,l,water,PetBowlBlock.Content.WATER),"Dog ignored sit command");
+        dog.setOrderedToSit(false);dog.setInSittingPose(false);
+        LyaState.data(p).putInt("Food",14);dog.setHealth(12);
+        dog.setPos(food.getX()+.5,food.getY()+.25,food.getZ()+.5);
+        for(int i=0;i<620;i++)dog.observeIdle(p);
+        var goal=new LyaBowlGoal(dog);
+        h.assertTrue(goal.canUse(),"Idle goal failed to choose nearby food");
+        goal.start();goal.tick();goal.stop();
+        h.assertTrue(LyaProgress.food(p)==18&&dog.getHealth()==17&&l.getBlockState(food).getValue(PetBowlBlock.PORTIONS)==2,"Idle goal did not consume its selected portion");
+        LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void charmRenewal(GameTestHelper h){
+        var p=player(h);var l=h.getLevel();var hand=InteractionHand.MAIN_HAND;
+        BlockPos bed=testPos(h,1,1,1),food=testPos(h,1,1,2),water=testPos(h,2,1,1);
+        placeHome(h,bed,food,water);
+        p.setItemInHand(hand,new ItemStack(LyaMod.DORMANT_CHARM.get()));
+        h.assertTrue(LyaHome.activate(p,l,bed,hand),"Initial activation failed");
+        ItemStack old=p.getItemInHand(hand).copy();
+        var dog=LyaState.active(p);var uuid=dog.getUUID();
+        LyaProgress.award(p,42);long level=LyaProgress.level(p);int xp=LyaProgress.experience(p);
+        LyaState.data(p).putInt("Food",11);
+        p.setItemInHand(hand,new ItemStack(LyaMod.DORMANT_CHARM.get()));
+        h.assertTrue(LyaHome.activate(p,l,bed,hand),"Replacement failed");
+        ItemStack fresh=p.getItemInHand(hand);
+        h.assertTrue(LyaCharmBinding.valid(p,fresh)&&!LyaCharmBinding.valid(p,old),"Old charm retained access");
+        h.assertTrue(LyaState.active(p).getUUID().equals(uuid)&&LyaProgress.level(p)==level&&LyaProgress.experience(p)==xp&&LyaProgress.food(p)==11,"Replacement reset or duplicated dog");
+        p.setData(LyaMod.CHARM_EQUIPMENT,old);
+        h.assertTrue(!LyaInventoryMenu.canOpen(p),"Invalid charm still opened inventory");
+        p.setData(LyaMod.CHARM_EQUIPMENT,fresh);
+        h.assertTrue(LyaInventoryMenu.canOpen(p),"Fresh charm cannot open inventory");
+        var stranger=player(h);LyaState.adopt(stranger);
+        h.assertTrue(!LyaCharmBinding.valid(stranger,fresh),"Another owner used bound charm");
+        var saved=p.saveWithoutId(new net.minecraft.nbt.CompoundTag());p.load(saved);
+        h.assertTrue(LyaCharmBinding.valid(p,p.getData(LyaMod.CHARM_EQUIPMENT))&&!LyaCharmBinding.valid(p,old),"Token stale after save/load");
+        LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void legacyCharmMigration(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaProgress.award(p,18);
+        long level=LyaProgress.level(p);int xp=LyaProgress.experience(p);
+        var old=new ItemStack(LyaMod.CHARM.get());
+        p.setData(LyaMod.CHARM_EQUIPMENT,old);
+        var equipped=p.getData(LyaMod.CHARM_EQUIPMENT);
+        h.assertTrue(LyaInventoryMenu.canOpen(p)&&LyaCharmBinding.valid(p,equipped),"Legacy charm did not migrate");
+        h.assertTrue(LyaProgress.level(p)==level&&LyaProgress.experience(p)==xp,"Legacy progress changed");
+        h.assertTrue(!LyaCharmBinding.valid(p,new ItemStack(LyaMod.CHARM.get())),"An unbound replacement bypassed recipe");
+        h.succeed();
+    }
+}

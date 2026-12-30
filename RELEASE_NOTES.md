@@ -1,0 +1,31 @@
+# Lya Companion 2.1.0 - A Home for Lya
+
+## What's new
+
+- Craft a dormant pendant using amethyst, string, gold, a diamond and a bone.
+- Prepare an owned dog bed and two bowls: one with food and one with water.
+- Activate the pendant at the bed to summon Lya immediately in Survival.
+- Refillable dog bowls hold four portions and visually reflect their contents.
+- Lya can automatically eat and drink while idle near home; food restores hunger and health, water restores health.
+- Replace a lost pendant without losing Lya, inventory or skill progression; its previous token is invalidated.
+- New achievement, **A Home for Lya**. The Creative spawn egg is unchanged in Creative and cannot bypass Survival adoption.
+- All existing 2.0.1 icon artwork and skill-tree design are retained.
+
+## Compatibility
+
+Minecraft Java 1.21.1 • NeoForge 21.1.269 • Java 21
+
+Upgrade with a world backup and one mod JAR. Existing player data and legacy charms are migrated automatically.
+
+## Testing
+
+20/20 server GameTests and the Gradle build passed. Client-side code compiled; direct graphical-client verification remains pending.
+
+## Downloads
+
+- `lyacompanion-2.1.0.jar`: install into your instance's mods directory.
+- Source is available in this repository. For exact recipes and controls, see the README and Czech user guide.
+
+## Changes in earlier versions
+
+See [CHANGELOG.md](CHANGELOG.md).

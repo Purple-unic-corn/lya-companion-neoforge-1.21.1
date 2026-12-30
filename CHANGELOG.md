@@ -1,0 +1,61 @@
+# 2.1.0 – Domov pro Lyu
+
+- Získání Lyi v survivalu: neaktivní přívěsek, vlastní pelíšek, samostatná naplněná miska s jídlem a miska s vodou v dosahu dvou bloků; kliknutí přívěskem na pelíšek Lyu okamžitě přivolá a udělí achievement. Stačí alespoň jedna porce v každé ze dvou misek.
+- Univerzální umístitelná psí miska: čtyři porce krmiva nebo vody; viditelný druh a hladina. Jídlo zvyšuje hlad o 4 a zdraví až o 5 HP, voda léčí až 2 HP. Při nečinnosti u vlastního pelíšku, nejvýše po pěti sekundách na porci a bez plýtvání.
+- Miska má vlastní recept (3 železné ingoty + dřevěná miska), který nekoliduje s receptem na kbelík.
+- Každý skutečně aktivovaný přívěsek má serverově ověřovaného vlastníka a unikátní současný token. Obnova zneplatní starý, ale nijak nemění úroveň, XP, inventář, schopnosti ani aktivní entitu.
+- Existující Lya a původní přívěsek z předchozí verze zůstávají použitelné; první použití starého přívěsku jej automaticky spáruje. Vajíčko funguje jen v Creative.
+- Zachováno rozhraní i všech 48 dodaných ikon z 2.0.1.
+
+# 2.0.1
+
+- Původní rozložení 4×4 karet v klasické šedé paletě Minecraft inventáře, včetně prestiže.
+- Obě obrazovky sdílejí původní 182×5 vanilla ukazatel XP a zelenou úroveň s černým obrysem.
+- Dodaných 48 PNG ikon je zachováno v originálním 32×32 px rozlišení: přívěsek, tlapka, tlačítko (normální a hover), tlama, 16 běžných a 4 mistrovské schopnosti, zámek a utlumené varianty.
+- Ovládání, recepty, souboj, levelování, ceny, uložený postup a identifikátory modu beze změny.
+
+# 2.0.0
+
+- Volný strom 16 schopností ve čtyřech větvích, 3 stupně za 1/2/3 body a všech 96 bodů do prestiže.
+- Druhá záložka Schopnosti s živým XP, body, ikonami, stupni a nápovědou; server ověřuje každou koupi.
+- Nová omezená XP cena dalšího levelu bez herního limitu, XP za společné aktivity, zachování starých úrovní a přepočet rozpracovaného XP.
+- Čtyři mistrovské schopnosti, titul a prestižní odznak.
+- Veškerá dřívější výbava, stavové bubliny i chování Lyi zachovány. Podpora hráče se nově odemyká ve stromu.
+
+# 1.4.0
+
+- Hráči a Lya se vzájemně neodstrkují; interakce se psem a kolize s okolním světem zůstávají.
+- Lya je chráněná před poškozením připsaným jejímu majiteli.
+- Po 30 sekundách nečinnosti hráče odpočívá nebo čmuchá nablízku, s animacemi a okamžitým přerušením při pohybu, akci či boji.
+
+# 1.3.1
+
+- Světlá chatová bublinka s pixelovými emoji masa a prasklého srdce nad Lyou při sytosti či zdraví nejvýše na polovině. Kritické hodnoty označuje červená varianta s vykřičníkem.
+- Živé upozornění se synchronizuje s majitelem a zmizí po zotavení; obě ikony lze vidět současně v jedné bublině.
+
+# 1.3.0
+
+- Skutečné herní ikony zdraví a sytosti, zelený pruh XP s úrovní a přehled hodnot při najetí myší.
+- Vlastní ukládané hodnoty hladu a XP, krmení i při plném zdraví; XP za boj a poklady.
+
+# 1.2.1
+
+- Tlačítko s tlapkou v běžném inventáři hráče nad nasazeným přívěskem; původní klávesa B zůstává.
+- Šedé zástupné ikony otevřené tlamy a brašny v prázdných slotech.
+- Opravený popisek Bag bez stínu; anglicky Lya’s inventory, česky Inventář Lyi.
+- Nápověda u tlačítka postoje vysvětluje pouze aktuální volbu.
+
+# 1.2.0
+
+- Inventář Lyi na B s 12 úložnými sloty, jedním slotem v tlamě a slotem na brašnu.
+- Recept na brašnu a vlastní model viditelných brašen.
+- Zobrazení drženého předmětu, dočasné světlo a bonus za meč.
+- Normální, mírumilovný a agresivní postoj; zdraví v menu a nad jménem.
+- Vybavení a obsah přetrvávají schování, zotavení i uložení světa.
+
+# Lya Companion 1.1.0
+- Vyhrazený slot s tlapkou vedle nositelného vybavení. Přijímá jen jeden Lyin přívěsek.
+- Přívěsek zůstane ve slotu při uložení světa i při smrti hráče. Lze jej opět vyjmout nebo přesunout Shift-kliknutím.
+- R: přivolat/schovat vybavenou Lyu. Shift+R: povel hledej. Obě klávesy lze přenastavit.
+- Původní způsob ovládání přívěskem v ruce a všechny schopnosti, barvy a identifikátory Lyi zachovány.
+- Samostatný mod, bez dalších závislostí mimo NeoForge a Minecraft.

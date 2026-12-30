@@ -1,0 +1,23 @@
+# Lya Companion
+
+Vlastní australská ovčačka red merle pro Minecraft Java Edition 1.21.1 a NeoForge. Návod k instalaci a ovládání: [NÁVOD.md](NÁVOD.md).
+
+Vývoj: JDK 21, oficiální NeoForge ModDevGradle, Gradle wrapper. `./gradlew build` (Linux) nebo `gradlew.bat build` (Windows). `python tools/run_headless_tests.py` spustí serverové herní testy bez podkladů klienta. JAR je v `build/libs`.
+
+Verze 1.1.0 přidává vyhrazený inventářový slot pro přívěsek a ovládání klávesami R a Shift+R.
+
+Verze 1.2.0 rozšiřuje vybaveného mazlíčka o vlastní inventář (B), brašnu, předmět v tlamě, dočasné osvětlení, postoje a zdraví.
+
+Verze 1.2.1 dolaďuje vzhled inventáře a přidává tlačítko s tlapkou nad přívěsek.
+
+Verze 1.3.0 přidává ukazatele zdraví, sytosti a vlastních zkušeností Lyi ve stylu hráčova HUD.
+
+Verze 1.3.1 přidává chatovou bublinu se stavovými emoji nad Lyou při hladu a nízkém zdraví.
+
+Verze 1.4.0 přidává průchod hráči, ochranu před poškozením vlastním majitelem a odpočinek/čmuchání při nečinnosti.
+
+Verze 2.0.0 přidává druhou záložku, 16 schopností s cenou 1/2/3 body, neomezené levelování, prestiž a mistrovské schopnosti.
+
+Verze 2.0.1 sjednocuje vzhled stromu s inventářem a používá 48 vlastních 32×32 ikon dodaných autorem projektu.
+
+Verze 2.1.0 „Domov pro Lyu“ přidává získání mazlíčka v survivalu, univerzální misky s jídlem či vodou, obnovu přívěsku bez ztráty postupu a nový achievement.

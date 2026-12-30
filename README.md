@@ -1,0 +1,199 @@
+# Lya Companion 🐾 - Complete Guide
+
+**A loyal, fluffy red merle Australian Shepherd companion for Minecraft Java Edition 1.21.1 (NeoForge).**
+
+[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.1.0](https://img.shields.io/badge/Version-2.1.0-blue)](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
+
+[Download the latest JAR](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) • [Installation](INSTALLATION.md) • [Český návod](NÁVOD.md) • [Changelog](CHANGELOG.md)
+
+![Lya red merle model preview](Lya-model-nahled.png)
+
+---
+
+## 🐶 Overview
+
+Lya Companion adds one personal dog companion per player. Lya follows and protects her owner, learns skills, searches for treasure and can travel inside her pendant. Create a cozy home with a dog bed and two refillable bowls to welcome her in Survival.
+
+### Key features
+
+✅ **A loyal companion** — friendly, protective and configurable combat stance  
+✅ **Survival adoption** — craft a dormant pendant and prepare Lya's home  
+✅ **Companion inventory** — mouth slot, saddlebag and 12 storage slots  
+✅ **Skill tree** — 16 skills, three ranks each, uncapped levels and prestige  
+✅ **Exploration** — occasional treasure finds and guidance to nearby points of interest  
+✅ **Care and recovery** — refillable bowls, hunger, health, home respawn and pendant replacement  
+✅ **Vanilla-style interface** — native XP bar, gray inventory panels and custom 32×32 pixel-art icons  
+✅ **Czech and English** — localized names and tooltips
+
+---
+
+## 🚀 Quick Start
+
+1. Download `lyacompanion-2.1.0.jar` from [Releases](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest).
+2. Install Minecraft Java 1.21.1 with NeoForge 21.1.269.
+3. Place the JAR in the instance's `mods/` directory.
+4. Launch Minecraft and open a world.
+
+```text
+<minecraft instance>/
+└── mods/
+    └── lyacompanion-2.1.0.jar
+```
+
+**Updating?** Back up your world, close Minecraft and remove the old Lya Companion JAR before installing the new one. On multiplayer, use the same mod version on the server and each client.
+
+## 🏠 Obtain Lya in Survival
+
+### 1. Craft a dormant pendant
+
+```text
+A S A
+G D G
+G B G
+```
+
+| Symbol | Ingredient |
+|---|---|
+| A | Amethyst shard ×2 |
+| S | String ×1 |
+| G | Gold ingot ×4 |
+| D | Diamond ×1 |
+| B | Bone ×1 |
+
+### 2. Make a dog bed and two bowls
+
+**Dog bed** (any wool and planks):
+
+```text
+W . W
+W W W
+P P P
+```
+
+**Dog bowl** (3 iron ingots and one ordinary wooden bowl):
+
+```text
+I B I
+. I .
+```
+
+Place the bed and two bowls within two blocks of it. Add a water bottle to one bowl and dog food (such as cooked chicken) to the other. Each bowl holds four portions of one type.
+
+### 3. Welcome Lya
+
+Right-click the bed with the dormant pendant. If there is enough room and both bowls contain supplies, Lya appears immediately, the pendant activates, and **A Home for Lya** is unlocked. The supplies are not consumed by the adoption.
+
+The bed becomes her home. A lost pendant may be replaced by crafting another dormant pendant and activating it at your prepared home; the old pendant stops working, but your companion and progress remain. The spawn egg is available for Creative only. There is no natural Lya spawning.
+
+---
+
+## 🎮 Controls
+
+| Control | Action |
+|---|---|
+| Equip the activated pendant in its dedicated inventory slot | Enable companion controls |
+| **R** | Summon / recall |
+| **Shift + R** | Ask Lya to search |
+| **B** or paw button | Open her equipment/skills tabs |
+| Right-click Lya with empty hand | Pet |
+| Shift + right-click Lya with empty hand | Sit / follow |
+| Right-click with dog food | Feed |
+| Hold Shift and aim at Lya | Display health hearts |
+| Right-click a bowl with empty hand | Inspect portions |
+| Shift + right-click a bowl with empty hand | Empty the bowl |
+
+The saddlebag unlocks twelve cargo slots. The mouth slot can visibly carry an item; torches provide temporary lighting and swords provide an attack bonus. Lya naturally rests or sniffs when the owner is idle, can eat and drink near her home, and recovers at her registered bed after defeat.
+
+## 🌳 Progression
+
+The skill tree has four independent branches: Combat, Defense, Support and Exploration. Every level grants a point; rank upgrades cost 1, 2 and 3 points. All 48 ranks require 96 points. Once the regular tree is complete, prestige points unlock four master abilities and cosmetic milestones. No ordinary skill reset is required.
+
+![Skill tree design preview](design/Lya-strom-vlastni-ikony.png)
+
+*Design preview; in-game text uses the Minecraft font. The actual graphical client has not yet been visually verified.*
+
+## 💧 Care
+
+- Each bowl can hold up to four portions of food **or** water.
+- Food restores up to 5 HP and 4 hunger points; water restores up to 2 HP.
+- When idle near her own bed, Lya seeks available bowls, consumes portions only as needed and pauses for at least five seconds between uses.
+- Lya will not interrupt combat, an active search or a sit command to eat.
+- Low hunger and health appear as status bubbles above Lya. She does not take hunger damage.
+
+---
+
+## 📋 Requirements
+
+| Component | Version |
+|---|---|
+| Minecraft Java Edition | 1.21.1 |
+| Mod loader | NeoForge 21.1.269 (tested) |
+| Java | 21 |
+| Additional gameplay dependencies | None |
+
+Not a Forge, Fabric, Bedrock, or KubeJS addon.
+
+## 🐛 Troubleshooting
+
+- **Lya does not appear:** check the bed's ownership, room above it and both filled bowls within two blocks. Use the dormant pendant directly on the bed; the game displays the missing condition.
+- **R or B does not work:** check the pendant slot, ownership and keybindings. A replaced pendant is no longer valid.
+- **Bowl won't fill:** the bowl may already contain the other type or all four portions. Empty it first if you need to change its contents.
+- **Game will not start:** use NeoForge for Minecraft 1.21.1, Java 21 and exactly one Lya Companion JAR in that instance. Check `logs/latest.log` and the crash report.
+
+## ✅ Verification
+
+The 2.1.0 release compiled successfully. All **20 required server GameTests passed**, including survival adoption, bowl capacity and consumption, home ownership, safe pendant recovery, legacy migration and existing companion progression. A live graphical-client walkthrough is still pending. Test in a backup world before updating your primary save.
+
+## 🔧 For Developers
+
+Build using Java 21 and the included Gradle wrapper:
+
+```sh
+# Windows
+gradlew.bat build
+
+# Linux / macOS
+./gradlew build
+```
+
+The generated JAR appears in `build/libs/`. Run the GameTests with `python tools/run_headless_tests.py` (see [TESTY.md](TESTY.md)).
+
+```text
+src/main/java/cz/lyacompanion/
+├── LyaEntity.java          # Companion and AI
+├── LyaState.java           # Owner-side persistent data
+├── LyaHome.java            # Adoption and home requirements
+├── LyaCharmBinding.java    # Single current pendant token
+├── PetBowlBlock.java       # Bowl content and portions
+├── LyaBowlGoal.java        # Care behavior
+├── LyaSkills.java          # Skill ranks and prestige
+└── client/                 # Model, renderer, inventory and skills GUI
+
+src/main/resources/         # Models, textures, language files and recipes
+tools/custom_icons/         # Original 32×32 icon artwork
+design/                     # GUI design references
+```
+
+## 📝 Version History
+
+- **2.1.0** — A Home for Lya: Survival adoption, bowls and pendant recovery.
+- **2.0.1** — Custom 32px icons and vanilla-style skill tree.
+- **2.0.0** — Independent skill progression and prestige.
+- **1.4.0** — Idle behaviors and owner-friendly collision/damage rules.
+- **1.3.x** — Hunger, XP and status bubbles.
+- **1.2.x** — Companion inventory, saddlebag, mouth slot and lighting.
+- **1.1.0** — Dedicated pendant slot and keybindings.
+
+See [CHANGELOG.md](CHANGELOG.md) for all changes and [RELEASE_NOTES.md](RELEASE_NOTES.md) for the current release.
+
+---
+
+## 📜 License
+
+All Rights Reserved. The original NeoForge template files retain their separate [MIT license](TEMPLATE_LICENSE.txt). See [LICENSE](LICENSE). This is an independent fan-made mod and is not affiliated with Mojang or Microsoft.
+
+## 🤝 Feedback
+
+Report bugs and suggestions in [Issues](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/issues). Please include your Minecraft, NeoForge and mod versions, steps to reproduce, and any relevant sanitized log excerpt.
+
+**Current version:** 2.1.0 • **Development status:** Active development

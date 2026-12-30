@@ -1,0 +1,62 @@
+# Ověření verze 1.2.1
+
+Java 21, Minecraft 1.21.1, NeoForge 21.1.269. Gradle sestavení prošlo bez chyb. Skutečný NeoForge GameTestServer bez grafického klienta potvrdil všech devět testů:
+
+1. Vajíčko -> přívěsek, přivolání, ukrytí a opětovné přivolání, zachování zdraví a povelu sedni.
+2. Zotavení a návrat do registrovaného pelíšku po simulované porážce.
+3. Krmení, povely sedni/následuj a pohlazení.
+4. Zotavení do přívěsku, pokud pelíšek není dostupný.
+5. Nový slot přijímá pouze jeden přívěsek; přesun Shift-kliknutím do/z vyhrazeného slotu bez ztráty nebo duplikace; zachování jména předmětu po uložení a načtení.
+6. Ovládání vybaveného přívěsku (serverová obsluha klávesy): přivolání, ochrana proti opakovanému rychlému stisknutí, ukrytí, zákaz použití bez vybaveného přívěsku.
+
+7. Inventář parťačky pouze pro vlastníka s nasazeným přívěskem, přesně 14 vlastních slotů (tlama, brašna, 12 úložných) a 36 hráče, omezení typu a množství předmětů, přenos Shift-kliknutím, zamčení prázdné brašny po sundání a zákaz sundání plné brašny; menu přestane platit po odebrání přívěsku.
+8. Brašna, pojmenovaný předmět v posledním úložném slotu, meč v tlamě a postoj přetrvají schování, opětovné přivolání, zotavení po smrti a uložení/načtení hráče; meč přidává poškození.
+9. Mírumilovný postoj zakáže útok a vyčistí bojový cíl; normální umožní cíl, pochodeň a dušová pochodeň mají vyšší intenzitu než jiný svítící blok, nesvítící předmět nesvítí, dočasný světelný blok se skutečně umístí a po schování Lyi zmizí.
+
+Serverové mixiny byly skutečně aplikovány. Cíle klientských mixinů byly zkontrolovány proti přesné verzi herního kódu. Grafický klient, vzhled nového inventáře, vykreslení brašny, předmětu a srdíček, skutečné vizuální šíření světla a fyzické stisky kláves nebyly v tomto prostředí spuštěny. Implementace klienta byla přeložena proti Minecraftu 1.21.1; serverové testy nejsou grafickou zkouškou. Doporučen první pokus v testovacím světě, před aktualizací existujícího světa záloha.
+
+## Změny rozhraní 1.2.1
+
+Opakovaně prošlo všech 9 serverových testů. Překlad klientské části prošel; ověřené názvy, typy a signatury cílových metod a polí InventoryScreen proti NeoForge 21.1.269. V JAR jsou obě průhledné ikony 16 × 16, české a anglické nadpisy a tři texty nápovědy. Tlačítko používá stejnou serverovou cestu jako B a polohu odvozuje od slotu přívěsku. Skutečné zobrazení a klikání v grafickém klientu nebylo ověřeno; pokus o spuštění virtuálního displeje nebyl v tomto prostředí úspěšný. Při prvním testu v Minecraftu ověř otevření s přívěskem i bez něj, posun po otevření knihy receptů, prázdné/obsazené sloty a nápovědu každého postoje.
+
+## Změny 1.3.0
+NeoForge 21.1.269: všech 10 povinných GameTestů prošlo, včetně nového companionVitals. Test ověřuje výchozí hodnoty pro starší svět, přesunuté hráčovy sloty, úbytek sytosti, krmení hladového psa s plným zdravím, nepřijímání potravy při plné sytosti i zdraví, XP a přechod úrovně nezávisle na hráči, ukládání a obnovu hodnot při schování, smrti a načtení, a bezpečné horní/dolní hranice. Klientský kód se přeložil a používá atlasové HUD sprity Minecraftu, nikoli jejich kopie. Grafický klient nebyl spuštěn; udělování XP přímo při skutečných herních soubojích a průzkumu nebylo samostatně odehráno.
+
+## Změny 1.3.1
+Sestavení finální verze se světlou chatovou bublinou a všech 11 povinných serverových GameTestů prošlo. Nový test statusWarnings ověřuje hranice normálního, nízkého a kritického stavu zdraví i sytosti, současné varování před oběma problémy, hodnotu sytosti v synchronizovaných datech entity, přivolání po schování a okamžité zmírnění či zmizení stavů při krmení. Ověřeno osm kombinací grafiky bublin v JAR (RGBA, 22 × 20 či 38 × 20 px, průhledné rohy), původní textura Lyi a kód inventáře zůstaly shodné. Klientský renderovací kód se přeložil proti Minecraftu 1.21.1; skutečné zobrazení v grafickém klientu nebylo spuštěno. PNG náhled zobrazuje skutečné sprity zvětšené na ukázku, nikoli screenshot hry.
+
+## Změny 1.4.0
+Všech 13 povinných serverových GameTestů na NeoForge 21.1.269 prošlo. Dva nové testy ověřují oba směry odstrkování mezi Lyou a hráči, zachování kolize s jiným mobem a fyziky, imunitu při útoku i střele majitele (bez zrušení povelu sedni), poškození od cizího hráče a prostředí. Test idleRestAndSniff ověřuje přesných 600 neaktivních ticků, reset při rozhlédnutí nebo interakci, registraci idle goalu, přechod z ležení do čmuchání, případnou cestu v okruhu 3 bloků, zrušení navigace a pózy při pohybu majitele nebo bojovém cíli, přednost povelu sedni. Serverová logika je otestována přímým voláním skutečného goalu a trackeru s FakePlayerem; v grafickém klientu nebylo ověřeno vizuální provedení animací ani fyzický průchod hráče.
+
+## Změny 2.0.0
+Finální sestavení Minecraft Java 1.21.1 / NeoForge 21.1.269 prošlo, všechny **15 povinných GameTestů** úspěšné. Nové testy skillProgressionAndPrestige a xpCurveAndSupport ověřují:
+- Zákaz nákupu bez nasazeného přívěsku nebo bez bodů; strom nemá item sloty. Postupný nákup ranků za 1/2/3 body, nepřekročení třetího stupně a celkovou cenu 96 bodů.
+- Správný součet XP 8 271 na level 96, 120 XP na vyšší level, 1 200 XP na první prestiž, žádný cap 1000 a synchronizaci levelu přes čtyři 16bitové části.
+- Migraci levelu 50 a poloviny rozpracovaného levelu ze staré křivky (146/292 → 53/107 XP), zachování zdraví a naučených schopností při schování, opětovném přivolání, zotavení po smrti a uložení/načtení hráče.
+- Žádné automatické podpůrné efekty před odemčením; odemčené léčení a tři efekty, cooldown léčení, XP za činnost s cooldownem, XP ze 100 bloků chůze a jednorázovou odměnu za pomoc v boji.
+- Zvýšení zdraví na 36 HP, základního kousnutí na 8 poškození, dosahu na 24 a šance vzácného pokladu na 20 %, obnovu za 15 s, mistrovského stopaře (32 bloků, 25 %) a Druhou šanci s neznovupoužitelným desetiminutovým cooldownem. Ověření nákupu a uložení prestižních schopností.
+- Původních 13 testů ověřuje předchozí funkce, změny maximálního zdraví, stavové indikátory, ochranu a idle chování.
+
+Klientský kód včetně obou záložek, vykreslení aktuálního zdraví/XP, tooltipů a prestižního pohledu se přeložil proti přesné verzi Minecraftu. Skutečné klikání, přepínání záložek, grafická podoba a dlouhé živé hraní nebyly spuštěny v grafickém klientu. Některé efekty (zejména kritické zásahy, rychlejší bojové goal intervaly, částice, větší skutečný průzkum a záchrana při reálném smrtícím útoku) jsou implementovány a přeloženy; testy používají přímo serverové metody a neprocházejí každou herní situaci. Doporučen první pokus v testovacím světě a záloha před aktualizací.
+
+## Změny 2.0.1
+
+- Před finálním sestavením proběhlo všech 15 povinných serverových GameTests na Minecraft 1.21.1 / NeoForge 21.1.269 (15/15, BUILD SUCCESSFUL). Poslední změna je výhradně klientské zapnutí standardního blend/depth stavu u tlačítka. Serverové třídy a herní funkce jsou beze změny.
+- Zkontrolováno všech 48 originálních PNG (32×32 RGBA) proti obsahu JAR po bajtech. Žádné překreslování, změna barev ani ztrátový převod; zobrazení do původních logických rozměrů.
+- Obě obrazovky volají společnou funkci pro vykreslení skutečných vanilla XP sprite 182×5 a zelenou úroveň. V náhledu byl shodný celý XP obdélník ověřen proti předchozímu návrhu.
+- Skutečné zobrazení v grafickém klientu nebylo ověřeno; ověřen je překlad klientské části a struktura zdrojových prostředků. Náhled je návrh GUI, nikoliv snímek ze spuštěné hry. V testovacím světě zkontrolujte přepnutí záložek, klikání na schopnost, hover tlapky, předměty v tlamě/brašně a zobrazení XP při různých nastaveních GUI scale.
+
+
+## Změny 2.1.0 – Domov pro Lyu
+
+Sestavení a příkaz `build runGameTestServer -x downloadAssets` na Minecraft 1.21.1 / NeoForge 21.1.269 prošly (20/20 povinných GameTests, BUILD SUCCESSFUL).
+
+- 15 předchozích testů nadále prochází (včetně vajíčka v Creative; nově ověřeno odmítnutí v Survivalu).
+- `survivalHome`: odmítnutí bez misek, chybějící/vzdálená voda, zablokovaný pelíšek, přivolání přímo na pelíšku, počáteční level a hlad, vyžadované vlastnictví, zachování naplnění obou misek a vydání platného přívěsku. Aktivace přes skutečný block-use handler.
+- `bowlFillAndConsume`: 4 porce, ochrana před přetečením/smícháním, prázdná miska po vyčerpání, vrácení lahvičky, odmítnutí jiného lektvaru.
+- `homeBowlHealing`: jídlo +4 hlad a +5 HP, voda +2 HP, zamezení plýtvání při plném zdraví, cooldown a respektování sezení; spuštění idle goal, výběr blízké misky, skutečná spotřeba porce.
+- `charmRenewal`: zneplatnění původního přívěsku, zachování UUID aktivní Lyi, levelu, XP a hladu, přístup do inventáře a zákaz použití jiným vlastníkem, uložení a načtení.
+- `legacyCharmMigration`: první legitimní použití původního přívěsku jej spáruje a ponechá dosavadní level a XP, další neznačený přívěsek neobchází recept.
+- Server načetl 1295 receptů a 1404 advancementů. Oba nové recepty odpovídají schválenému zadání; recept na misku má navíc dřevěnou misku, aby se neshodoval s vanilla kbelíkem.
+- Ověřená struktura všech 15 stavových variant misek (empty/water/food × 0–4 porce) a odkazů na jejich blokové modely a textury. Původní grafika včetně 48 ikon je po bajtech zachována proti JAR 2.0.1.
+- Klientská část se sestavila, ale vizuální zobrazení modelu, částic, achievement toastu a samotné navigační animace v reálném grafickém klientu zůstává k ověření. Před nasazením do hlavního světa se doporučuje záloha a krátký test v kopii světa.

@@ -45,6 +45,9 @@ final class LyaOrderScreen extends Screen {
             double mx=minecraft.mouseHandler.xpos()*width/window.getScreenWidth();
             double my=minecraft.mouseHandler.ypos()*height/window.getScreenHeight();
             LyaOrder chosen=selected(mx,my);
+            if(chosen==LyaOrder.SEARCH){
+                sent=true;minecraft.setScreen(new LyaTrackScreen(dogId));return;
+            }
             if(chosen!=null){sent=true;PacketDistributor.sendToServer(new LyaOrderPayload(chosen.ordinal()));}
         }
         onClose();

@@ -236,3 +236,7 @@ make_advancement_assets(r)
 # Command wheel translations and new pause icon.
 from make_order_assets import make_order_assets
 make_order_assets(a)
+
+# Targeted search catalog, rank unlock descriptions, and localizations.
+from make_tracking_assets import make_tracking_assets
+make_tracking_assets(a)

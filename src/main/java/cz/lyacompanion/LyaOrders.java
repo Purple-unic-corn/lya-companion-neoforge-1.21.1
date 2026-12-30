@@ -79,12 +79,7 @@ final class LyaOrders extends Goal {
         if(dog.getTarget()!=null||dog.hurtTime>0||dog.isInLava()||dog.isOnFire()||dog.isInWaterOrBubble()||dog.isLeashed()||dog.isPassenger()){
             LyaState.message(p,"order_busy");return false;
         }
-        if(order==LyaOrder.SEARCH){
-            if(dog.guiding()){LyaState.message(p,"search_busy");return false;}
-            reset(p,false);
-            dog.requestSearch(p);
-            return dog.guiding();
-        }
+        if(order==LyaOrder.SEARCH)return commandSearch(p,LyaTrackTarget.LEGACY,null);
         BlockPos target=null;
         ItemEntity item=null;
         if(order==LyaOrder.HOME){
@@ -107,6 +102,20 @@ final class LyaOrders extends Goal {
         save(p);dog.setOrderDisplay(order);
         LyaState.message(p,"order_"+order.key);
         return true;
+    }
+    boolean commandSearch(ServerPlayer p,LyaTrackTarget target,net.minecraft.world.item.Item sample){
+        if(!LyaState.current(p,dog)||!dog.isAlive()||dog.level()!=p.level())return false;
+        if(dog.guiding()||dog.getTarget()!=null||dog.hurtTime>0||dog.isInLava()||dog.isOnFire()||
+            dog.isInWaterOrBubble()||dog.isLeashed()||dog.isPassenger()){
+            LyaState.message(p,"search_busy");return false;
+        }
+        if(!target.unlocked(LyaSkills.rank(p,LyaSkill.SEARCH))){LyaState.message(p,"track_locked",target.rank);return false;}
+        long now=LyaState.now(p), next=LyaState.data(p).getLong("NextSearch");
+        if(now<next){LyaState.message(p,"search_cooldown",(next-now+19)/20);return false;}
+        if(target==LyaTrackTarget.SAMPLE&&sample==null){LyaState.message(p,"track_sample");return false;}
+        reset(p,false);
+        dog.requestSearch(p,target,sample);
+        return dog.guiding();
     }
     private boolean reachable(BlockPos pos,int accuracy,double near){
         if(!dog.level().hasChunkAt(pos))return false;

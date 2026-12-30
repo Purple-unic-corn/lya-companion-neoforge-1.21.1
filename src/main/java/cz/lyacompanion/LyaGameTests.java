@@ -859,4 +859,116 @@ public final class LyaGameTests {
         h.assertTrue(LyaState.data(p).getLong("NextSearch")==LyaState.now(p)+100,"Wheel changed existing cooldown");
         LyaState.store(p);h.succeed();
     }
+
+    @GameTest(template="pet_test")
+    public static void trackingRankCatalog(GameTestHelper h){
+        var b=net.minecraft.world.level.block.Blocks.IRON_ORE.defaultBlockState();
+        var gold=net.minecraft.world.level.block.Blocks.DEEPSLATE_GOLD_ORE.defaultBlockState();
+        var diamond=net.minecraft.world.level.block.Blocks.DIAMOND_ORE.defaultBlockState();
+        var spawner=net.minecraft.world.level.block.Blocks.SPAWNER.defaultBlockState();
+        h.assertTrue(LyaTrackTarget.ORES.matchesBlock(b,0)&&!LyaTrackTarget.IRON.matchesBlock(b,0)&&LyaTrackTarget.IRON.matchesBlock(b,1),"Common category/rank I mismatch");
+        h.assertTrue(!LyaTrackTarget.ALL.matchesBlock(gold,1)&&LyaTrackTarget.ALL.matchesBlock(gold,2),"Rank II target leaked or failed");
+        h.assertTrue(!LyaTrackTarget.ORES.matchesBlock(diamond,2)&&!LyaTrackTarget.ALL.matchesBlock(diamond,2)&&!LyaTrackTarget.LEGACY.matchesBlock(diamond,2),"Category/legacy bypassed rank III");
+        h.assertTrue(LyaTrackTarget.DIAMOND.matchesBlock(diamond,3)&&LyaTrackTarget.ORES.matchesBlock(diamond,3),"Rank III diamond search unavailable");
+        h.assertTrue(!LyaTrackTarget.BLOCKS.matchesBlock(spawner,2)&&LyaTrackTarget.BLOCKS.matchesBlock(spawner,3),"Spawner rank bypass");
+        var origin=new BlockPos(0,0,0);
+        h.assertTrue(LyaTracking.inRange(origin,new BlockPos(12,5,0),12,5)&&!LyaTracking.inRange(origin,new BlockPos(12,5,12),12,5)
+            &&!LyaTracking.inRange(origin,new BlockPos(0,6,0),12,5)&&!LyaTracking.inRange(origin,new BlockPos(30_000_000,0,0),12,5),"Horizontal/vertical radius failed");
+        h.assertTrue(LyaTrackTarget.categories().length==6&&LyaTrackTarget.ORES.children().size()==10,"Catalog mismatch");
+        h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void trackingAuthorization(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        h.assertTrue(!LyaSearchPayload.activate(p,LyaTrackTarget.ALL.ordinal()),"Search without equipped charm");
+        var other=player(h);LyaState.adopt(other);LyaState.summon(other);
+        p.setData(LyaMod.CHARM_EQUIPMENT,LyaCharmBinding.issue(other));
+        h.assertTrue(!LyaSearchPayload.activate(p,LyaTrackTarget.ALL.ordinal()),"Search accepted foreign charm");
+        p.setData(LyaMod.CHARM_EQUIPMENT,LyaCharmBinding.issue(p));
+        h.assertTrue(!LyaSearchPayload.activate(p,999)&&!LyaSearchPayload.activate(p,LyaTrackTarget.LEGACY.ordinal()),"Invalid target ID accepted");
+        h.assertTrue(!LyaSearchPayload.activate(p,LyaTrackTarget.DIAMOND.ordinal())&&!LyaState.data(p).contains("NextSearch"),"Locked target consumed cooldown");
+        LyaSkills.ranks(p).putInt(LyaSkill.SEARCH.key(),1);LyaGear.sync(p);
+        h.assertTrue(dog.searchRank()==1,"Search rank not synchronized");
+        p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        h.assertTrue(!LyaSearchPayload.activate(p,LyaTrackTarget.SAMPLE.ordinal()),"No sample accepted");
+        long cooldown=LyaState.now(p)+120;
+        LyaState.data(p).putLong("NextSearch",cooldown);
+        h.assertTrue(!LyaSearchPayload.activate(p,LyaTrackTarget.IRON.ordinal())&&LyaState.data(p).getLong("NextSearch")==cooldown,"Target selection bypassed existing cooldown");
+        LyaState.store(other);LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void trackingRealBlockAndOwnerArrival(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        LyaSkills.ranks(p).putInt(LyaSkill.SEARCH.key(),1);LyaGear.sync(p);
+        p.setData(LyaMod.CHARM_EQUIPMENT,LyaCharmBinding.issue(p));
+        BlockPos at=testPos(h,3,1,2);
+        h.getLevel().setBlockAndUpdate(at,net.minecraft.world.level.block.Blocks.IRON_ORE.defaultBlockState());
+        openTrackingCell(h,at.south());
+        Vec3 close=Vec3.atBottomCenterOf(at.south());
+        dog.setPos(close.x,close.y,close.z);
+        p.setPos(close.x,close.y,close.z+1);
+        h.assertTrue(h.getLevel().hasChunkAt(at)&&LyaTrackTarget.IRON.matchesBlock(h.getLevel().getBlockState(at),1),"Placed iron ore not loaded/matching: "+h.getLevel().getBlockState(at));
+        h.assertTrue(h.getLevel().getBlockState(at.south()).getCollisionShape(h.getLevel(),at.south()).isEmpty(),"Adjacent test position not empty: "+h.getLevel().getBlockState(at.south()));
+        h.assertTrue(LyaTracking.inRange(dog.blockPosition(),at,dog.searchRadius(),dog.searchVertical()),"Dog out of range: "+dog.blockPosition()+" / "+at);
+        var probe=LyaTracking.find(dog,p,LyaTrackTarget.IRON,null,1);
+        h.assertTrue(probe!=null,"Tracking.find did not select exposed adjacent ore");
+        h.assertTrue(LyaSearchPayload.activate(p,LyaTrackTarget.IRON.ordinal()),"Real reachable iron target not found");
+        var hit=dog.trackingHit();
+        h.assertTrue(hit!=null&&at.equals(hit.block())&&dog.currentOrder()==LyaOrder.SEARCH,"Wrong tracking target");
+        var guide=dog.guideGoal();guide.start();
+        Vec3 goal=Vec3.atBottomCenterOf(hit.goal());dog.setPos(goal.x,goal.y,goal.z);
+        p.setPos(goal.x+8,goal.y,goal.z);
+        guide.tickFor(p);
+        h.assertTrue(dog.guiding()&&!LyaAdvancements.has(p,LyaAdvancements.Milestone.GUIDE)&&LyaProgress.experience(p)==0,"Guide finished before owner arrived");
+        p.setPos(goal.x,goal.y,goal.z);
+        guide.tickFor(p);
+        h.assertTrue(!dog.guiding()&&LyaAdvancements.has(p,LyaAdvancements.Milestone.GUIDE)&&LyaProgress.experience(p)>0,"Actual arrival did not complete tracking");
+        LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void trackingAnimalAndDroppedItem(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        dog.setPos(p.getX()+1,p.getY(),p.getZ());
+        LyaSkills.ranks(p).putInt(LyaSkill.SEARCH.key(),1);LyaGear.sync(p);
+        var cow=net.minecraft.world.entity.EntityType.COW.create(h.getLevel());
+        cow.setPos(dog.getX(),dog.getY(),dog.getZ()+1);h.getLevel().addFreshEntity(cow);
+        var found=LyaTracking.find(dog,p,LyaTrackTarget.COW,null,1);
+        h.assertTrue(found!=null&&found.entity()==cow&&LyaTrackTarget.ANIMALS.matchesEntity(cow,p.getUUID(),0,null),"Actual animal not found");
+        var drop=new net.minecraft.world.entity.item.ItemEntity(h.getLevel(),dog.getX(),dog.getY(),dog.getZ(),new ItemStack(net.minecraft.world.item.Items.STICK,3));
+        drop.setTarget(UUID.randomUUID());h.getLevel().addFreshEntity(drop);
+        h.assertTrue(!LyaTrackTarget.DROPS.matchesEntity(drop,p.getUUID(),0,null),"Foreign reserved item leaked");
+        drop.setTarget(null);
+        h.assertTrue(!LyaTrackTarget.SAMPLE.matchesEntity(drop,p.getUUID(),1,net.minecraft.world.item.Items.DIAMOND),"Wrong sample matched");
+        p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(net.minecraft.world.item.Items.STICK));
+        p.setData(LyaMod.CHARM_EQUIPMENT,LyaCharmBinding.issue(p));
+        h.assertTrue(LyaSearchPayload.activate(p,LyaTrackTarget.SAMPLE.ordinal())&&dog.trackingHit().entity()==drop,"Real held-sample search failed");
+        var guide=dog.guideGoal();guide.start();guide.tickFor(p);
+        h.assertTrue(!dog.guiding()&&drop.getItem().getCount()==3&&!drop.isRemoved()&&p.getMainHandItem().getCount()==1,"Tracking altered dropped or sample item");
+        h.assertTrue(LyaProgress.experience(p)<=1,"Dropped items farmed ordinary guide XP");
+        cow.discard();drop.discard();LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void trackingLostTarget(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        BlockPos at=testPos(h,3,1,2);
+        h.getLevel().setBlockAndUpdate(at,net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState());
+        openTrackingCell(h,at.south());
+        Vec3 pos=Vec3.atBottomCenterOf(at.south());dog.setPos(pos.x,pos.y,pos.z);
+        h.assertTrue(h.getLevel().hasChunkAt(at)&&LyaTrackTarget.BLOCKS.matchesBlock(h.getLevel().getBlockState(at),0),"Placed obsidian not loaded/matching");
+        h.assertTrue(h.getLevel().getBlockState(at.south()).getCollisionShape(h.getLevel(),at.south()).isEmpty(),"Adjacent obsidian position not empty "+h.getLevel().getBlockState(at.south()));
+        h.assertTrue(dog.beginSearch(p,LyaTrackTarget.BLOCKS,null)&&dog.trackingHit().block().equals(at),"Real target not found");
+        h.getLevel().setBlockAndUpdate(at,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        var guide=dog.guideGoal();guide.start();guide.tickFor(p);
+        h.assertTrue(!dog.guiding()&&LyaProgress.experience(p)==0&&!LyaAdvancements.has(p,LyaAdvancements.Milestone.GUIDE),"Lost target still rewarded");
+        LyaState.store(p);h.succeed();
+    }
+    private static void openTrackingCell(GameTestHelper h,BlockPos pos){
+        var level=h.getLevel();level.setBlockAndUpdate(pos.below(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(pos.above(),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+    }
 }

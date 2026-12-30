@@ -86,3 +86,12 @@ Sestavení a příkaz `build runGameTestServer -x downloadAssets` na Minecraft 1
 - Aport používá skutečný ItemEntity, který hra připisuje majiteli, a skutečný persistentní slot tlamy. Nevezme předmět připisovaný jinému hráči nebo vyhrazený jinému hráči. Přenáší jeden kus, nepřepíše vybavenou pochodeň, dodá jeden kus bez duplikace a při plném inventáři (včetně kreativního režimu) zachová předmět v tlamě i po přivolání.
 - Pohlazení spustí synchronizovanou radost, boj ji přeruší; idle přechází z ležení přes protažení, čmuchání a naklánění hlavy. Hledání z kolečka neobchází cooldown.
 - Stávajících 24 testů (včetně advancementů a migrace) stále prochází. Grafické ovládání, kresba a animace v reálném klientu zůstávají k ručnímu ověření; návrh není herní screenshot.
+
+## Změny 2.4.0 – cílené stopování
+
+- Všech 36 povinných serverových GameTests prošlo (31 předchozích + 5 nových).
+- Ověřen šesticí kategorií sdílený katalog, stupně 0–III, zamčené diamanty/spawnery i při volbě celé kategorie nebo starého obecného hledání, horizontální a svislý dosah včetně extrémní vzdálenosti.
+- Server odmítá chybějící nebo cizí přívěsek, neplatný identifikátor či zamčený cíl; prázdný vzor hledaného předmětu je odmítnut a existující cooldown nelze obejít.
+- Skutečný odhalený blok železné rudy je nalezen v herním světě. Lya nepotvrdí dovedení, dokud majitel nedorazí, poté se udělí odpovídající XP a advancement. Použita skutečná herní pozice s prázdným dosažitelným sousedním blokem a pevnou podlahou.
+- Ověřeno hledání skutečné krávy a shodného spadlého předmětu podle vzoru v hlavní ruce, odmítnutí předmětu vyhrazeného někomu jinému, žádná změna počtu vzoru ani nalezeného předmětu, ztracený/odstraněný cíl bez odměny. Hledání předmětu nedává běžné 3 XP za dovedení.
+- Verzi 2.3.0 majitelka potvrdila funkční přímo ve hře. Nové grafické kolečko, jeho podnabídky, čmuchací póza a částicová stopa v reálném klientu verze 2.4.0 zatím nebyly ručně ověřeny.

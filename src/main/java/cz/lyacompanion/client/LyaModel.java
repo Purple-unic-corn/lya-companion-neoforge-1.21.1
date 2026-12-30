@@ -86,7 +86,7 @@ public final class LyaModel extends HierarchicalModel<LyaEntity> {
             float s=Mth.cos(limbSwing*0.6662F)*1.3F*limbSwingAmount;
             leftFront.xRot=s; rightBack.xRot=s;
             rightFront.xRot=-s; leftBack.xRot=-s;
-            if(e.idlePose()==LyaEntity.IDLE_SNIFF){
+            if(e.idlePose()==LyaEntity.IDLE_SNIFF||e.currentOrder()==cz.lyacompanion.LyaOrder.SEARCH){
                 // Lower the muzzle and make small scanning motions, even while walking.
                 head.y=10.4f+Mth.sin(age*.45f)*.28f;
                 head.xRot=.55f+Mth.sin(age*.33f)*.10f;

@@ -35,6 +35,7 @@ public final class LyaEntity extends Wolf {
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> STANCE=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> FOOD_LEVEL=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
     public static final int IDLE_NONE=0, IDLE_REST=1, IDLE_SNIFF=2, IDLE_STRETCH=3, IDLE_TILT=4;
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> SEARCH_RANK=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> ORDER=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> HAPPY=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> IDLE_POSE=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
@@ -53,14 +54,15 @@ public final class LyaEntity extends Wolf {
     private int happyTicks;
     private boolean wasAway=true;
     private BlockPos lightPosition;
-    private BlockPos discovery;
+    private LyaTracking.Hit trackingHit;
+    private GuideGoal guideGoal;
     private BlockPos destination;
     private int guideTicks;
     public LyaEntity(EntityType<? extends Wolf> type, Level level) { super(type,level); }
 
     @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder){
         super.defineSynchedData(builder);
-        builder.define(MOUTH,ItemStack.EMPTY).define(BAG,false).define(STANCE,LyaGear.NORMAL).define(FOOD_LEVEL,LyaProgress.MAX_FOOD).define(IDLE_POSE,IDLE_NONE).define(PRESTIGE,0).define(ORDER,0).define(HAPPY,false);
+        builder.define(MOUTH,ItemStack.EMPTY).define(BAG,false).define(STANCE,LyaGear.NORMAL).define(FOOD_LEVEL,LyaProgress.MAX_FOOD).define(IDLE_POSE,IDLE_NONE).define(PRESTIGE,0).define(ORDER,0).define(HAPPY,false).define(SEARCH_RANK,0);
     }
     public ItemStack mouthItem(){return entityData.get(MOUTH);}
     public boolean hasSaddlebag(){return entityData.get(BAG);}
@@ -75,6 +77,7 @@ public final class LyaEntity extends Wolf {
     void applySkills(ServerPlayer owner,boolean healIncrease){
         for(LyaSkill s:LyaSkill.values())skillRanks[s.ordinal()]=LyaSkills.rank(owner,s);
         masteryMask=LyaSkills.masterMask(owner);
+        entityData.set(SEARCH_RANK,skill(LyaSkill.SEARCH));
         entityData.set(PRESTIGE,(int)Math.min(Integer.MAX_VALUE,LyaSkills.prestige(owner)));
         float previous=getMaxHealth();
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(LyaSkills.maxHealth(owner));
@@ -95,13 +98,12 @@ public final class LyaEntity extends Wolf {
     }
     void setOrderDisplay(LyaOrder order){entityData.set(ORDER,order.ordinal());}
     public boolean happyPose(){return entityData.get(HAPPY);}
+    public int searchRank(){return entityData.get(SEARCH_RANK);}
     boolean guiding(){return destination!=null;}
     void cancelGuide(){
-        if(destination!=null){
-            // Stop the wrapped goal before a new search can assign its destination.
-            for(var wrapped:goalSelector.getAvailableGoals())if(wrapped.getGoal() instanceof GuideGoal&&wrapped.isRunning())wrapped.stop();
-            manualGuide=false;discovery=null;destination=null;
-        }
+        // Stop the wrapper even if the previous guide completed during its last tick.
+        for(var wrapped:goalSelector.getAvailableGoals())if(wrapped.getGoal() instanceof GuideGoal&&wrapped.isRunning())wrapped.stop();
+        manualGuide=false;trackingHit=null;destination=null;
     }
     void wakeForOrder(){wakeIdle();}
     void happyReaction(){
@@ -283,7 +285,8 @@ public final class LyaEntity extends Wolf {
         });
         this.goalSelector.removeAllGoals(g->g instanceof net.minecraft.world.entity.ai.goal.MeleeAttackGoal);
         this.goalSelector.addGoal(5,new LyaMeleeGoal(this));
-        this.goalSelector.addGoal(4,new GuideGoal());
+        guideGoal=new GuideGoal();
+        this.goalSelector.addGoal(4,guideGoal);
         this.goalSelector.removeAllGoals(g->g instanceof net.minecraft.world.entity.ai.goal.FollowOwnerGoal||
             g instanceof net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal);
         orders=new LyaOrders(this);
@@ -453,93 +456,98 @@ public final class LyaEntity extends Wolf {
         }
     }
 
-    void requestSearch(ServerPlayer owner) {
+    void requestSearch(ServerPlayer owner){requestSearch(owner,LyaTrackTarget.LEGACY,null);}
+    void requestSearch(ServerPlayer owner,LyaTrackTarget target,Item sample) {
+        if(!LyaState.current(owner,this))return;
         wakeIdle();
         long now=LyaState.now(owner);
         CompoundTag d=LyaState.data(owner);
-        if(isOrderedToSit() || getTarget()!=null||!orders.following()||destination!=null) { LyaState.message(owner,"search_busy"); return; }
-        if(now<d.getLong("NextSearch")) {
-            LyaState.message(owner,"search_cooldown",(d.getLong("NextSearch")-now+19)/20); return;
+        if(isOrderedToSit()||getTarget()!=null||!orders.following()||destination!=null){LyaState.message(owner,"search_busy");return;}
+        if(!target.unlocked(LyaSkills.rank(owner,LyaSkill.SEARCH))){LyaState.message(owner,"track_locked",target.rank);return;}
+        if(target==LyaTrackTarget.SAMPLE&&sample==null){LyaState.message(owner,"track_sample");return;}
+        if(now<d.getLong("NextSearch")){
+            LyaState.message(owner,"search_cooldown",(d.getLong("NextSearch")-now+19)/20);return;
         }
         d.putLong("NextSearch",now+20L*LyaSkills.searchSeconds(skill(LyaSkill.SEARCH)));
-        if(beginSearch(owner))manualGuide=true;else LyaState.message(owner,"no_place");
+        if(beginSearch(owner,target,sample))manualGuide=true;else LyaState.message(owner,"no_place");
     }
-
-    private boolean interesting(BlockState s) {
-        return s.is(Blocks.CHEST) || s.is(Blocks.BARREL) || s.is(Blocks.SPAWNER)
-            || s.is(Blocks.DIAMOND_ORE) || s.is(Blocks.DEEPSLATE_DIAMOND_ORE)
-            || s.is(Blocks.EMERALD_ORE) || s.is(Blocks.DEEPSLATE_EMERALD_ORE)
-            || s.is(Blocks.AMETHYST_CLUSTER) || s.is(Blocks.OBSIDIAN);
+    private boolean beginSearch(ServerPlayer owner){return beginSearch(owner,LyaTrackTarget.LEGACY,null);}
+    boolean beginSearch(ServerPlayer owner,LyaTrackTarget target,Item sample){
+        if(!(level() instanceof ServerLevel)||destination!=null||isOrderedToSit()||!LyaState.current(owner,this)
+            ||owner.level()!=level()||getTarget()!=null)return false;
+        var hit=LyaTracking.find(this,owner,target,sample,LyaSkills.rank(owner,LyaSkill.SEARCH));
+        if(hit==null)return false;
+        cancelGuide();wakeIdle();manualGuide=false;trackingHit=hit;destination=hit.goal();
+        guideTicks=20*(40+2*(searchRadius()-12));setOrderDisplay(LyaOrder.SEARCH);
+        LyaState.message(owner,"guide");
+        playSound(SoundEvents.WOLF_AMBIENT,.9f,1.25f);
+        return true;
     }
+    LyaTracking.Hit trackingHit(){return trackingHit;}
+    GuideGoal guideGoal(){return guideGoal;}
 
-    private boolean beginSearch(ServerPlayer owner) {
-        if(!(level() instanceof ServerLevel l) || destination!=null || isOrderedToSit()) return false;
-        BlockPos at=blockPosition();
-        int radius=searchRadius(),vertical=searchVertical();
-        var nearest=new java.util.PriorityQueue<BlockPos>(17,Comparator.comparingDouble((BlockPos b)->b.distSqr(at)).reversed());
-        for(BlockPos b:BlockPos.betweenClosed(at.offset(-radius,-vertical,-radius),at.offset(radius,vertical,radius))){
-            if(!l.hasChunkAt(b)||!interesting(l.getBlockState(b)))continue;
-            if(nearest.size()<16){nearest.add(b.immutable());}
-            else if(b.distSqr(at)<nearest.peek().distSqr(at)){nearest.poll();nearest.add(b.immutable());}
-        }
-        List<BlockPos> places=new ArrayList<>(nearest);
-        places.sort(Comparator.comparingDouble(b->b.distSqr(at)));
-        for(int i=0;i<Math.min(places.size(),16);i++) {
-            BlockPos place=places.get(i);
-            // Find an accessible space next to the object, rather than digging through walls.
-            for(var dir:net.minecraft.core.Direction.Plane.HORIZONTAL) {
-                BlockPos goal=place.relative(dir);
-                if(!l.getBlockState(goal).getCollisionShape(l,goal).isEmpty()) continue;
-                Path path=getNavigation().createPath(goal,0);
-                if(path!=null && path.canReach()) {
-                    wakeIdle();
-                    manualGuide=false;discovery=place; destination=goal; guideTicks=20*(40+2*(searchRadius()-12));
-                    LyaState.message(owner,"guide");
-                    playSound(SoundEvents.WOLF_AMBIENT,0.9F,1.25F);
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    private final class GuideGoal extends Goal {
-        GuideGoal(){ setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK)); }
-        @Override public boolean canUse(){ return destination!=null && discovery!=null && !isOrderedToSit() && getTarget()==null; }
+    final class GuideGoal extends Goal {
+        private Vec3 trail;
+        private boolean barked;
+        private int retry;
+        GuideGoal(){setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
+        @Override public boolean canUse(){return destination!=null&&trackingHit!=null&&!isOrderedToSit()&&getTarget()==null&&orders.following();}
         @Override public boolean canContinueToUse(){
             ServerPlayer p=ownerPlayer();
-            return canUse() && guideTicks>0 && p!=null && p.level()==level() && distanceToSqr(p)<24*24;
+            return canUse()&&guideTicks>0&&p!=null&&p.isAlive()&&p.level()==level()&&distanceToSqr(p)<24*24;
         }
-        @Override public void start(){
-            if(destination!=null) getNavigation().moveTo(destination.getX()+.5,destination.getY(),destination.getZ()+.5,1.15D);
-        }
-        @Override public void tick(){
-            if(destination==null || discovery==null) return;
+        @Override public boolean requiresUpdateEveryTick(){return true;}
+        @Override public void start(){retry=0;trail=position();barked=false;}
+        @Override public void tick(){tickFor(ownerPlayer());}
+        void tickFor(ServerPlayer p){
+            if(trackingHit==null||destination==null)return;
+            if(p==null||!(level() instanceof ServerLevel l)||p.level()!=level()||!LyaState.current(p,LyaEntity.this))return;
             guideTicks--;
-            ServerPlayer p=ownerPlayer();
-            if(p==null) return;
-            if(distanceToSqr(destination.getX()+.5,destination.getY(),destination.getZ()+.5)<2.2D) {
-                getNavigation().stop();
-                getLookControl().setLookAt(discovery.getX()+.5,discovery.getY()+.5,discovery.getZ()+.5);
-                if(level() instanceof ServerLevel l)
-                    l.sendParticles(ParticleTypes.HAPPY_VILLAGER,discovery.getX()+.5,discovery.getY()+1.0,discovery.getZ()+.5,12,.3,.35,.3,.05);
-                playSound(SoundEvents.WOLF_AMBIENT,1F,1.25F);
-                LyaState.message(p,"found_place",discovery.getX(),discovery.getY(),discovery.getZ());
-                if(interesting(level().getBlockState(discovery)))LyaAdvancements.guided(p,LyaEntity.this,discovery);
-                CompoundTag data=LyaState.data(p);
-                String location=level().dimension().location()+":"+discovery.asLong();
-                // Do not reward repeatedly guiding to exactly the same unchanged location.
+            var hit=trackingHit;
+            if(!hit.valid(l,p,LyaSkills.rank(p,LyaSkill.SEARCH))){
+                LyaState.message(p,"track_lost");stop();return;
+            }
+            if(hit.moving())destination=hit.at();
+            Vec3 at=hit.entity()==null?Vec3.atCenterOf(hit.block()):hit.entity().position();
+            if(tickCount%8==0&&position().distanceToSqr(trail)>.20){
+                // Small ochre dust puffs mark only Lya's actual route, visible to her owner.
+                l.sendParticles(p,new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.78f,.60f,.30f),.65f),
+                    false,trail.x,trail.y+.12,trail.z,2,.10,.03,.10,.005);
+                trail=position();
+            }
+            boolean reached=hit.moving()?distanceToSqr(at)<=4:distanceToSqr(Vec3.atBottomCenterOf(destination))<1.6;
+            if(reached){
+                getNavigation().stop();getLookControl().setLookAt(at.x,at.y+.3,at.z);
+                if(!barked){
+                    barked=true;playSound(SoundEvents.WOLF_AMBIENT,1f,1.35f);
+                    LyaState.message(p,"track_wait",hit.name(l));
+                }
+                if(p.distanceToSqr(at)>36)return; // Wait for the player, not simply the dog.
+                l.sendParticles(p,ParticleTypes.HAPPY_VILLAGER,false,at.x,at.y+.7,at.z,7,.25,.25,.25,.02);
+                LyaState.message(p,"track_found",hit.name(l),hit.at().getX(),hit.at().getY(),hit.at().getZ());
+                LyaAdvancements.guided(p,LyaEntity.this,hit.at());
+                CompoundTag data=LyaState.data(p);String location=hit.rewardKey(l);
                 if(!location.equals(data.getString("LastGuideReward"))||LyaState.now(p)>=data.getLong("NextSameGuideReward")){
                     data.putString("LastGuideReward",location);data.putLong("NextSameGuideReward",LyaState.now(p)+20L*600);
-                    LyaProgress.award(p,3);
+                    if(!(hit.entity() instanceof net.minecraft.world.entity.item.ItemEntity))LyaProgress.award(p,3);
                     if(manualGuide)LyaProgress.activity(p,"Command",1,120);
                 }
-                manualGuide=false;discovery=null; destination=null;
-            } else if(guideTicks%20==0) {
-                if(distanceToSqr(p)>12*12) getNavigation().stop();
-                else getNavigation().moveTo(destination.getX()+.5,destination.getY(),destination.getZ()+.5,1.15D);
+                stop();return;
+            }
+            if(distanceToSqr(p)>12*12){getNavigation().stop();retry=0;return;}
+            if(retry--<=0){
+                retry=15;
+                if(!l.hasChunkAt(destination)){LyaState.message(p,"track_lost");stop();return;}
+                Path path=getNavigation().createPath(destination,hit.moving()?1:0);
+                if(path==null||!path.canReach()){
+                    LyaState.message(p,"track_lost");stop();return;
+                }
+                getNavigation().moveTo(path,1.15D);
             }
         }
-        @Override public void stop(){ getNavigation().stop(); manualGuide=false;discovery=null; destination=null; }
+        @Override public void stop(){
+            getNavigation().stop();manualGuide=false;trackingHit=null;destination=null;
+            if(orders.following())setOrderDisplay(isOrderedToSit()?LyaOrder.STAY:LyaOrder.FOLLOW);
+        }
     }
 }

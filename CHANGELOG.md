@@ -1,3 +1,11 @@
+# 2.4.0 – Lya's Tracking
+
+- Povel Hledej v kolečku G otevírá druhé kolečko kategorií: všechny cíle, rudy, truhly, zajímavé bloky, zvířata a předměty na zemi.
+- Kategorie hledají libovolný odemčený cíl; podnabídky vybírají konkrétní typ. Stupeň Hledání I zpřístupňuje běžné přesné cíle a hledání spadlého předmětu podle vzoru v hlavní ruce; II zlato, lapis, redstone a ametyst; III diamanty, smaragdy, ancient debris a spawnery. Server kontroluje zámky i u obecných kategorií.
+- Dosah a cooldown nadále z existujících dovedností. Lya hledá jen v načtené oblasti s dosažitelnou cestou, žádné kopání, čtení truhel ani sbírání cizích předmětů.
+- Při vedení zanechává diskrétní okrovou částicovou stopu viditelnou majiteli; vyčká na něj, ozve se u cíle, rozpozná jeho zmizení. Předměty při hledání nepřesouvá.
+- Dosavadní inventář, dovednosti, postup, recepty, advancementy i licence GNU GPLv3 zachovány. Shift+R ponechává obecné blokové hledání s novými zámky.
+
 # 2.3.0 – Lya's Commands & Personality
 
 - Nastavitelné povelové kolečko na G: následuj, zůstaň, hlídej, domů, přines a hledej. Uvolnění klávesy provede vybraný povel, střed či Escape jej zruší.

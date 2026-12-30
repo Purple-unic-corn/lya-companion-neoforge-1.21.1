@@ -5,7 +5,7 @@ Lya je australská ovčačka red merle, má hnědé oči, huňatou náprsenku a 
 
 ## Instalace
 1. Použij Minecraft Java 1.21.1 s NeoForge 21.1.x a Java 21.
-2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyacompanion-2.3.0.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
+2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyacompanion-2.4.0.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
 3. Mod nejprve vyzkoušej v novém světě; před změnou existujícího světa si udělej zálohu.
 4. V kreativním inventáři se objeví záložka Lya – parťačka. Vezmi si její vajíčko. V survivalu lze získat vajíčko pomocí povoleného příkazu `/give @s lyacompanion:lya_egg`. Lya se ve světě přirozeně negeneruje.
 
@@ -33,9 +33,28 @@ S platným vybaveným přívěskem a Lyou do 24 bloků podrž **G**. Najeď myš
 | Hlídej | Drží se v oblasti 8 bloků kolem místa vydání povelu. Bojový postoj zůstává platný. |
 | Domů | Po dostupné cestě se vrátí ke svému pelíšku v téže dimenzi (nejvýše 64 bloků), kde zůstane sedět. |
 | Přines | Vyhledá předmět odhozený tebou do 8 bloků od tebe. Zvedne jeden kus do volné tlamy a přinese jej zpět. |
-| Hledej | Použije stávající hledání pokladů, stejný dosah a cooldown. |
+| Hledej | Otevře cílené hledání, stejný dosah a cooldown. |
 
 Hlídej a Domů se uloží. Pokud Lyu odvoláš přes R a znovu přivoláš, začne tě následovat. Běžné sedni / následuj zůstává dostupné i přes pravý klik. Aport nebere cizí věci ani předměty vyhrazené jinému hráči. Pokud je tvůj inventář plný nebo povel přerušíš po zvednutí, předmět bezpečně zůstane v tlamě a můžeš ho vyjmout přes B. Aport nepřidává XP ani nevytváří další předměty.
+
+## Cílené stopování (2.4.0)
+
+Podrž **G**, vyber **Hledej** a uvolni klávesu. V druhém kolečku klikni na kategorii; podnabídka umožní hledat libovolný odemčený cíl nebo konkrétní typ. Escape se vrátí o krok či zavře nabídku.
+
+| Kategorie | Základní hledání | Konkrétní cíle |
+|---|---|---|
+| Všechny cíle | Libovolný dostupný odemčený cíl | — |
+| Rudy | Běžné rudy | Uhlí, železo, měď, křemen, zlato, lapis, redstone, diamant, smaragd, ancient debris |
+| Truhly | Truhly, sudy | Truhla nebo sud |
+| Zajímavé bloky | Běžné zajímavé bloky | Obsidián, včelí hnízdo/úl, glowstone, ametyst, spawner |
+| Zvířata | Dostupná zvířata | Kráva, ovce, prase, slepice, králík, kůň/osel, vlk, kočka, liška, včela |
+| Předměty na zemi | Dostupný spadlý předmět | Podle typu předmětu, který držíš v hlavní ruce |
+
+**Odemykání:** stupeň Hledání 0 zpřístupní běžné kategorie; I konkrétní běžné cíle a vzor předmětu; II zlato, lapis, redstone a ametyst; III diamant, smaragd, ancient debris a spawnery. Ani obecná kategorie nebo Shift+R neobchází zámky. Původní intervaly 90/75/60/45 sekund zůstávají. Dosah určuje dovednost Dosah (12–24 bloků horizontálně, 5–10 svisle; mistrovský stopař 32/12).
+
+Lya vede k nejbližšímu vhodnému dostupnému nálezu v načtené oblasti. Nekope, neprochází zdmi, neotvírá truhly a nepřivolává vzdálené chunky. Při pohybu uvidíš drobné okrové částice. Když se vzdálíš přes 12 bloků, počká; u cíle se ozve a počká, až se přiblížíš do 6 bloků. Pokud cíl zmizí, pohybuje se mimo oblast nebo nejde dosáhnout, ukončí hledání. Volba Následuj jej zruší. Při hledání předměty pouze najde, nepřesouvá; předměty vyhrazené jinému hráči nehledá. Pro návrat vlastního odhozeného předmětu použij samostatný povel Přines.
+
+Úspěšné skutečné dovedení k bloku/zvířeti nadále přidává 3 XP dle cooldownu opakovaného cíle; nalezení předmětu na zemi pouze případný dosavadní 1 XP za povel s dvouminutovým cooldownem, aby se nedal opakovaně vydělávat XP odhazováním věcí. Stávající advancement Za čenichem zůstává.
 
 ## Inventář Lyi
 - Nasaď **Lyin přívěsek s tlapkou** do vyhrazeného slotu. Stiskni **B** (lze přemapovat) nebo klikni na tlačítko s tlapkou přímo v běžném inventáři hráče nad vybaveným přívěskem. Tlačítko se zobrazí jen při nasazeném přívěsku. Funguje pouze pro vlastníka Lyi s vybaveným přívěskem, také když je Lya schovaná nebo odpočívá. V GUI je živý náhled Lyi, pokud je načtená v aktuální dimenzi. Prázdný slot v tlamě má šedou ikonu otevřené tlamy; slot brašny šedou ikonu brašny. Nadpis je lokalizovaný podle jazyka hry.
@@ -100,7 +119,7 @@ Otevři inventář Lyi klávesou **B** a zvol druhou záložku **Schopnosti**. �
 | Průzkum | Dosah | 16 / 20 / 24 bloků horizontálně, 6 / 8 / 10 svisle |
 | Průzkum | Poklady | 3–6 / 2–5 / 2–4 minut |
 | Průzkum | Vzácnost | 12 / 15 / 20 % za smaragd či diamant |
-| Průzkum | Hledání | 75 / 60 / 45 s cooldown |
+| Průzkum | Hledání | 75 / 60 / 45 s cooldown a postupné odemykání konkrétních i vzácných cílů |
 
 ### Prestiž
 Po naučení všech 48 stupňů se v druhé záložce odemkne pohled Prestiž. Za každých dalších 10 levelů nad level 96 (106, 116, 126, 136…) získáš 1 prestižní bod a číslovaný odznak. Všechny dovednosti zůstávají. Každá mistrovská schopnost stojí 1 prestižní bod:

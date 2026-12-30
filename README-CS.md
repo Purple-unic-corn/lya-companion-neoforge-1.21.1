@@ -27,3 +27,5 @@ Verze 2.1.1: GNU GPLv3 (GPL-3.0-only) pro vlastní mod a grafiku, bez herních z
 Verze 2.2.0 přidává vlastní záložku 19 advancementů, bez změny dosavadního postupu hráčů.
 
 Verze 2.3.0: povelové kolečko G, hlídání, návrat domů, aport a nové přirozené reakce.
+
+Verze 2.4.0: cílené stopování, kategorie i konkrétní cíle, postupné odemykání a částicová stopa.

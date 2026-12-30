@@ -2,7 +2,7 @@
 
 **A loyal, fluffy red merle Australian Shepherd companion for Minecraft Java Edition 1.21.1 (NeoForge).**
 
-[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.3.0](https://img.shields.io/badge/Version-2.3.0-blue)](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
+[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.4.0](https://img.shields.io/badge/Version-2.4.0-blue)](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
 
 [Download the latest JAR](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) • [Installation](INSTALLATION.md) • [Český návod](NÁVOD.md) • [Changelog](CHANGELOG.md)
 
@@ -30,7 +30,7 @@ Lya Companion adds one personal dog companion per player. Lya follows and protec
 
 ## 🚀 Quick Start
 
-1. Download `lyacompanion-2.3.0.jar` from [Releases](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest).
+1. Download `lyacompanion-2.4.0.jar` from [Releases](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest).
 2. Install Minecraft Java 1.21.1 with NeoForge 21.1.269.
 3. Place the JAR in the instance's `mods/` directory.
 4. Launch Minecraft and open a world.
@@ -38,7 +38,7 @@ Lya Companion adds one personal dog companion per player. Lya follows and protec
 ```text
 <minecraft instance>/
 └── mods/
-    └── lyacompanion-2.3.0.jar
+    └── lyacompanion-2.4.0.jar
 ```
 
 **Updating?** Back up your world, close Minecraft and remove the old Lya Companion JAR before installing the new one. On multiplayer, use the same mod version on the server and each client.
@@ -121,9 +121,22 @@ With the activated pendant equipped and Lya within 24 blocks, hold the configura
 | Guard | Stay near an eight-block guard area; the current combat stance still applies. |
 | Go home | Walk to the registered, loaded and reachable bed within 64 blocks in the same dimension, then sit. |
 | Fetch | Carry one real item attributed to your drop within eight blocks; requires an empty mouth slot. |
-| Search | The existing skill-adjusted guided search, with its normal cooldown. |
+| Search | Open the targeted tracking wheel with the existing skill-adjusted cooldown. |
 
 Guard and home orders persist across saves; recalling and resummoning via **R** clears them. Fetch respects item ownership and reservation, returns one item to your inventory, and leaves it safely in Lya's existing mouth slot if your inventory is full or the order is interrupted. There is no generated loot or extra XP from fetch. Petting and reunions trigger a happy reaction; her idle sequence now alternates resting, stretching, sniffing and tilting her head.
+
+## 🔍 Targeted tracking
+
+Hold G, select **Search**, release, and click a category on the second wheel. Select any available target or an exact type in the category list. Escape returns to the category wheel or closes it. Shift+R retains the general block search.
+
+| Search rank | Unlocks |
+|---|---|
+| 0 | All six broad categories: all, ores, containers, interesting blocks, animals, ground items. Ordinary finds only. |
+| I | Specific common ores, blocks, containers and animal types; ground items matching the actual item held in the main hand. |
+| II | Gold, lapis, redstone, and amethyst. |
+| III | Diamond, emerald, ancient debris, spawners. |
+
+Broad choices and the general search also respect the rare-target locks. Existing range (12–24 horizontal blocks, 5–10 vertical; Tracker mastery 32/12) and cooldown (90/75/60/45 seconds) are unchanged numerically. Lya searches loaded areas only and needs a reachable path; she does not dig, open containers, or collect items while tracking. She leaves gentle ochre dust puffs along her actual walk, slows down/waits when you are far away, barks at the target, and waits until you arrive within six blocks. Moving or disappearing targets are revalidated. Ground-item tracking does not grant ordinary guide XP; the existing shared command cooldown applies. Use the independent Fetch order for an actual retrieval.
 
 ## 🌳 Progression
 
@@ -181,7 +194,7 @@ Not a Forge, Fabric, Bedrock, or KubeJS addon.
 
 ## ✅ Verification
 
-The 2.3.0 release extends the existing companion and preserves all previous care, inventory, progression and advancement systems. All **31 required server GameTests passed**, including command authorization, guard persistence, home arrival, real-item fetch, full-inventory and recall safety, behavior reactions, wheel direction mapping, and prior milestone/migration tests. A live graphical-client walkthrough is still pending. Test in a backup world before updating your primary save. Update both client and server when playing multiplayer.
+The 2.4.0 release adds targeted search with rank-validated categories, actual block/entity/item detection, target revalidation and arrival checks. All **36 required server GameTests passed**, including the previous 31 tests. Version 2.3.0 was also confirmed working by the owner in a live game; the new 2.4.0 interface and particles still need a graphical-client walkthrough. Test in a backup world before updating your primary save. Update both client and server when playing multiplayer.
 
 ## 🔧 For Developers
 
@@ -201,6 +214,8 @@ The generated JAR appears in `build/libs/`. Run the GameTests with `python tools
 src/main/java/cz/lyacompanion/
 ├── LyaEntity.java          # Companion and AI
 ├── LyaOrders.java          # Guard, home, and real-item fetch orders
+├── LyaTrackTarget.java     # Shared search target catalog and rank gates
+├── LyaTracking.java        # Loaded, reachable target search
 ├── LyaState.java           # Owner-side persistent data
 ├── LyaHome.java            # Adoption and home requirements
 ├── LyaCharmBinding.java    # Single current pendant token
@@ -218,6 +233,7 @@ design/                     # GUI design references
 
 ## 📝 Version History
 
+- **2.4.0** — Targeted tracking, category and exact-target choices, rank locks and scent particles.
 - **2.3.0** — Command wheel, guard, return home, fetch and richer idle reactions.
 - **2.2.0** — Native Lya Companion tab and 19 advancements.
 - **2.1.1** — GNU GPLv3 licensing for the original mod and artwork (no gameplay changes).
@@ -241,4 +257,4 @@ The original Lya Companion code and custom artwork are licensed under the [GNU G
 
 Report bugs and suggestions in [Issues](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/issues). Please include your Minecraft, NeoForge and mod versions, steps to reproduce, and any relevant sanitized log excerpt.
 
-**Current version:** 2.3.0 • **Development status:** Active development
+**Current version:** 2.4.0 • **Development status:** Active development

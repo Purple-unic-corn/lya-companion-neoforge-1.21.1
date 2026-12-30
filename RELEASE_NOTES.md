@@ -1,3 +1,19 @@
+# Lya Companion 2.4.0 – Targeted Tracking
+
+## What's new
+
+- Choose **Search** in the G command wheel to open a second wheel: all targets, ores, containers, interesting blocks, animals, and ground items.
+- Choose any available target or a specific target. Search rank I unlocks ordinary exact targets and matching a held item; II unlocks gold, lapis, redstone and amethyst; III unlocks diamond, emerald, ancient debris and spawners. Server checks also protect broad searches.
+- Existing range and cooldown progression retained. Only targets in loaded regions with a reachable path are considered; no digging or forced chunk loading.
+- Gentle owner-only ochre dust along Lya's real route. She waits before finishing, barks at a find, and revalidates moving or disappearing targets. Dropped items are located, not collected.
+- Previous equipment, progression, recipes, commands and all 19 advancements retained. English/Czech, GNU GPLv3.
+
+**Minecraft Java 1.21.1 · NeoForge 21.1.269 · Java 21.** Replace the old JAR after a world backup; update both client and server in multiplayer.
+
+**36/36 required server GameTests passed.** The previous 2.3.0 was confirmed working in a live game by the owner; the new 2.4.0 menu and particles still need a live graphical-client walkthrough.
+
+---
+
 # Lya Companion 2.3.0 – Commands & Personality
 
 ## What's new

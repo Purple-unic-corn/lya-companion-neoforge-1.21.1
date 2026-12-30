@@ -191,5 +191,9 @@ idea {
 
 // Game tests remain in the source kit/dev runs, not the playable release JAR.
 tasks.named('jar', Jar) {
+    // License notices accompany the distributed compiled mod.
+    from(rootProject.file('LICENSE')) { into 'META-INF' }
+    from(rootProject.file('NOTICE.txt')) { into 'META-INF' }
+    from(rootProject.file('TEMPLATE_LICENSE.txt')) { into 'META-INF' }
     exclude('cz/lyacompanion/LyaGameTests.class', 'data/lyacompanion/structure/pet_test.nbt')
 }

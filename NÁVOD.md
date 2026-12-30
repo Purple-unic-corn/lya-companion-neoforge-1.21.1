@@ -5,7 +5,7 @@ Lya je australská ovčačka red merle, má hnědé oči, huňatou náprsenku a 
 
 ## Instalace
 1. Použij Minecraft Java 1.21.1 s NeoForge 21.1.x a Java 21.
-2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyacompanion-2.1.0.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
+2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyacompanion-2.1.1.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
 3. Mod nejprve vyzkoušej v novém světě; před změnou existujícího světa si udělej zálohu.
 4. V kreativním inventáři se objeví záložka Lya – parťačka. Vezmi si její vajíčko. V survivalu lze získat vajíčko pomocí povoleného příkazu `/give @s lyacompanion:lya_egg`. Lya se ve světě přirozeně negeneruje.
 
@@ -136,3 +136,7 @@ Strom zachovává čtyři sloupce a všechny původní karty. Obě záložky pou
 - Pokud je starý pelíšek zničen, můžeš položit nový svůj pelíšek a misky. Kliknutím prázdnou rukou také nastavíš nový domov stávající Lyi.
 - Existující hráči mají stále svoji Lyu a dosavadní přívěsek. Prvním použitím/otevřením jejího inventáře se původní neznačený přívěsek spáruje s vlastníkem, bez resetu dovedností. Misky jsou povinné jen pro první aktivaci nebo obnovu, nikoli pro běžné přivolávání.
 - Vajíčko pro přivolání Lyi je stále v Creative; v Survivalu ho nelze použít jako zkratku.
+
+## Licence (2.1.1)
+
+Vlastní mod včetně kódu a vlastní grafiky je nyní pod GNU GPLv3 (GPL-3.0-only). Plné znění je v souboru LICENSE; původní šablona NeoForge má samostatné oznámení TEMPLATE_LICENSE.txt. Verze 2.1.1 nemění herní funkce.

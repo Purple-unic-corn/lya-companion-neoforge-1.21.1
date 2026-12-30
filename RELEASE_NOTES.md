@@ -1,3 +1,19 @@
+# Lya Companion 2.1.1 – GNU GPLv3
+
+## License update
+
+- The original Lya Companion code and custom artwork are now licensed under GNU GPLv3 (GPL-3.0-only).
+- The complete GPLv3 text, copyright notice and existing NeoForge MDK MIT notice are included in the release JAR.
+- No changes to gameplay, progress, recipes, controls or compatibility compared with 2.1.0.
+
+Minecraft Java 1.21.1 • NeoForge 21.1.269 • Java 21.
+
+Download `lyacompanion-2.1.1.jar` and replace the old mod JAR. Existing player data is unchanged.
+
+Source code and license terms are available in this repository at the release tag.
+
+---
+
 # Lya Companion 2.1.0 - A Home for Lya
 
 ## What's new

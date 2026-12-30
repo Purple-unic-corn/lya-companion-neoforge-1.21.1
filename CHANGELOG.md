@@ -1,3 +1,9 @@
+# 2.1.1 – GNU GPLv3
+
+- Lya Companion (vlastní zdrojový kód, modely, textury a ikony) je nyní pod GNU GPLv3 (GPL-3.0-only).
+- Licence a samostatné původní MIT oznámení NeoForge jsou součástí distribuovaného JAR souboru.
+- Žádné herní změny proti 2.1.0. Uložený postup a stávající kompatibilita zůstávají beze změny.
+
 # 2.1.0 – Domov pro Lyu
 
 - Získání Lyi v survivalu: neaktivní přívěsek, vlastní pelíšek, samostatná naplněná miska s jídlem a miska s vodou v dosahu dvou bloků; kliknutí přívěskem na pelíšek Lyu okamžitě přivolá a udělí achievement. Stačí alespoň jedna porce v každé ze dvou misek.

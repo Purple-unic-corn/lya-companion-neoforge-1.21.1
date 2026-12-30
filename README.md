@@ -2,7 +2,7 @@
 
 **A loyal, fluffy red merle Australian Shepherd companion for Minecraft Java Edition 1.21.1 (NeoForge).**
 
-[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.1.0](https://img.shields.io/badge/Version-2.1.0-blue)](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
+[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.1.1](https://img.shields.io/badge/Version-2.1.1-blue)](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
 
 [Download the latest JAR](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) • [Installation](INSTALLATION.md) • [Český návod](NÁVOD.md) • [Changelog](CHANGELOG.md)
 
@@ -29,7 +29,7 @@ Lya Companion adds one personal dog companion per player. Lya follows and protec
 
 ## 🚀 Quick Start
 
-1. Download `lyacompanion-2.1.0.jar` from [Releases](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest).
+1. Download `lyacompanion-2.1.1.jar` from [Releases](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest).
 2. Install Minecraft Java 1.21.1 with NeoForge 21.1.269.
 3. Place the JAR in the instance's `mods/` directory.
 4. Launch Minecraft and open a world.
@@ -37,7 +37,7 @@ Lya Companion adds one personal dog companion per player. Lya follows and protec
 ```text
 <minecraft instance>/
 └── mods/
-    └── lyacompanion-2.1.0.jar
+    └── lyacompanion-2.1.1.jar
 ```
 
 **Updating?** Back up your world, close Minecraft and remove the old Lya Companion JAR before installing the new one. On multiplayer, use the same mod version on the server and each client.
@@ -142,7 +142,7 @@ Not a Forge, Fabric, Bedrock, or KubeJS addon.
 
 ## ✅ Verification
 
-The 2.1.0 release compiled successfully. All **20 required server GameTests passed**, including survival adoption, bowl capacity and consumption, home ownership, safe pendant recovery, legacy migration and existing companion progression. A live graphical-client walkthrough is still pending. Test in a backup world before updating your primary save.
+The 2.1.1 release contains the same gameplay code as 2.1.0, with updated license metadata and notices. All **20 required server GameTests passed**, including survival adoption, bowl capacity and consumption, home ownership, safe pendant recovery, legacy migration and existing companion progression. A live graphical-client walkthrough is still pending. Test in a backup world before updating your primary save.
 
 ## 🔧 For Developers
 
@@ -176,6 +176,7 @@ design/                     # GUI design references
 
 ## 📝 Version History
 
+- **2.1.1** — GNU GPLv3 licensing for the original mod and artwork (no gameplay changes).
 - **2.1.0** — A Home for Lya: Survival adoption, bowls and pendant recovery.
 - **2.0.1** — Custom 32px icons and vanilla-style skill tree.
 - **2.0.0** — Independent skill progression and prestige.
@@ -190,10 +191,10 @@ See [CHANGELOG.md](CHANGELOG.md) for all changes and [RELEASE_NOTES.md](RELEASE_
 
 ## 📜 License
 
-All Rights Reserved. The original NeoForge template files retain their separate [MIT license](TEMPLATE_LICENSE.txt). See [LICENSE](LICENSE). This is an independent fan-made mod and is not affiliated with Mojang or Microsoft.
+The original Lya Companion code and custom artwork are licensed under the [GNU General Public License version 3](LICENSE) (GPL-3.0-only). Original NeoForge template files retain their separate [MIT license](TEMPLATE_LICENSE.txt). See [NOTICE](NOTICE.txt) for third-party acknowledgements. This independent fan-made mod is not affiliated with Mojang or Microsoft.
 
 ## 🤝 Feedback
 
 Report bugs and suggestions in [Issues](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/issues). Please include your Minecraft, NeoForge and mod versions, steps to reproduce, and any relevant sanitized log excerpt.
 
-**Current version:** 2.1.0 • **Development status:** Active development
+**Current version:** 2.1.1 • **Development status:** Active development

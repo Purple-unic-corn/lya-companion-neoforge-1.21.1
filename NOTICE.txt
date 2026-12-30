@@ -1,0 +1,13 @@
+Lya Companion
+Copyright (c) 2026 Purple-unic-corn
+
+The original Lya Companion source code, models, textures, custom icons and
+documentation are licensed under the GNU General Public License, version 3
+only (SPDX-License-Identifier: GPL-3.0-only). The complete license is in LICENSE.
+There is no warranty, as explained in the license.
+
+The original NeoForge MDK template files retain their MIT license; see
+TEMPLATE_LICENSE.txt. Minecraft assets, names and third-party trademarks
+are not claimed as original Lya Companion material and remain with their
+respective owners. The documentation design preview depicts some Minecraft
+interface elements. This project is not affiliated with Mojang or Microsoft.

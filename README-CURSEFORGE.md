@@ -12,8 +12,8 @@ A friendly red merle Australian Shepherd that joins your Minecraft adventures.
 ## Installation
 Minecraft Java 1.21.1, NeoForge 21.1.269 and Java 21. Install the JAR into the correct instance's mods directory. No additional gameplay dependencies.
 
-## Version 2.1.0
-A Home for Lya adds Survival adoption, refillable bowls and safe pendant replacement. Server GameTests: 20/20 passed. Graphical-client verification is pending.
+## Version 2.1.1
+GNU GPLv3 for original code and artwork; no gameplay changes to 2.1.0, which added Survival adoption, refillable bowls and safe pendant replacement. Server GameTests: 20/20 passed. Graphical-client verification is pending.
 
 Full recipes, keybindings and installation guide are available in the GitHub repository.
 

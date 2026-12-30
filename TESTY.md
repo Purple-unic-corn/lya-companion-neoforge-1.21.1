@@ -60,3 +60,11 @@ Sestavení a příkaz `build runGameTestServer -x downloadAssets` na Minecraft 1
 - Server načetl 1295 receptů a 1404 advancementů. Oba nové recepty odpovídají schválenému zadání; recept na misku má navíc dřevěnou misku, aby se neshodoval s vanilla kbelíkem.
 - Ověřená struktura všech 15 stavových variant misek (empty/water/food × 0–4 porce) a odkazů na jejich blokové modely a textury. Původní grafika včetně 48 ikon je po bajtech zachována proti JAR 2.0.1.
 - Klientská část se sestavila, ale vizuální zobrazení modelu, částic, achievement toastu a samotné navigační animace v reálném grafickém klientu zůstává k ověření. Před nasazením do hlavního světa se doporučuje záloha a krátký test v kopii světa.
+
+
+## Změny 2.1.1 – GNU GPLv3
+
+- Změnila se pouze verze, licence, dokumentace a přibalené licenční soubory.
+- Sestavení a všech 20 povinných serverových GameTests na Minecraft 1.21.1 / NeoForge 21.1.269 prošly.
+- Všechny zkompilované třídy a herní prostředky pod assets/lyacompanion a data/lyacompanion jsou po bajtech totožné s vydáním 2.1.0. Zobrazení v grafickém klientu zůstává k ověření.
+- JAR obsahuje neoforge.mods.toml s verzí 2.1.1 a GPL-3.0-only; META-INF/LICENSE s přesným textem GPLv3, META-INF/NOTICE.txt a META-INF/TEMPLATE_LICENSE.txt (MIT NeoForge).

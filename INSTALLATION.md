@@ -8,11 +8,11 @@
 
 ## Install or update
 
-1. Download `lyacompanion-2.1.0.jar` from the [latest release](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest).
+1. Download `lyacompanion-2.1.1.jar` from the [latest release](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest).
 2. Close Minecraft. If upgrading, back up your worlds and remove any previous Lya Companion JAR.
 3. Copy the new JAR to the **mods folder for the correct instance**.
 4. Start Minecraft with that NeoForge profile. In multiplayer, install the same version on the server and clients.
-5. Check the Mods menu for Lya Companion 2.1.0.
+5. Check the Mods menu for Lya Companion 2.1.1.
 
 The standard Windows installation often uses `%APPDATA%\.minecraft\mods`; modpack launchers keep their own instance folder. Only the JAR goes into `mods/`, not the source ZIP.
 

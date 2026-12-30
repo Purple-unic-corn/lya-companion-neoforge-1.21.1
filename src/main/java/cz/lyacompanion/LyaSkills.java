@@ -66,6 +66,7 @@ final class LyaSkills {
         if(skill==LyaSkill.SPEED||skill==LyaSkill.LUCK||skill==LyaSkill.RESIST)d.putLong("NextSkillBuff",now);
         LyaState.message(p,"skill_learned",net.minecraft.network.chat.Component.translatable("skill.lyacompanion."+skill.key()),old+1);
         if(prestige(p)>oldPrestige) celebrate(p,prestige(p));
+        LyaAdvancements.progression(p);
         return true;
     }
     static boolean buyMaster(ServerPlayer p,LyaMastery m){
@@ -74,6 +75,7 @@ final class LyaSkills {
         LyaGear.sync(p);
         LyaState.message(p,"master_learned",net.minecraft.network.chat.Component.translatable("master.lyacompanion."+m.key()));
         celebrateParticles(p);
+        LyaAdvancements.progression(p);
         return true;
     }
     static void celebrate(ServerPlayer p,long prestige){

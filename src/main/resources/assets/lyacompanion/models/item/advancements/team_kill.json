@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lyacompanion:gui/skills/master_teamwork"
+  }
+}

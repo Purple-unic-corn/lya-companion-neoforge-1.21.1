@@ -62,6 +62,8 @@ public final class LyaMod {
         NeoForge.EVENT_BUS.addListener(this::clonePlayer);
         NeoForge.EVENT_BUS.addListener(this::assist);
         NeoForge.EVENT_BUS.addListener(this::protectionXp);
+        NeoForge.EVENT_BUS.addListener(this::serverStarted);
+        NeoForge.EVENT_BUS.addListener(this::datapackSync);
     }
 
     private void payloads(RegisterPayloadHandlersEvent event) {
@@ -89,6 +91,12 @@ public final class LyaMod {
             if(dog!=null&&dog.level()==p.level()&&dog.distanceToSqr(p)<=256)
                 LyaProgress.activity(p,"Protection",2,60);
         }
+    }
+    private void serverStarted(net.neoforged.neoforge.event.server.ServerStartedEvent event){
+        LyaAdvancementLayout.apply(event.getServer());
+    }
+    private void datapackSync(net.neoforged.neoforge.event.OnDatapackSyncEvent event){
+        LyaAdvancementLayout.apply(event.getPlayerList().getServer());
     }
     private void clonePlayer(PlayerEvent.Clone event) {
         LyaState.copyOnClone(event.getOriginal(),event.getEntity());

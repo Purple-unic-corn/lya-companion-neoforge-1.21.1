@@ -1,3 +1,12 @@
+# 2.2.0 – Lya's Milestones
+
+- Nativní záložka „Lya Companion“ ve vanilla Advancements s 19 milníky a čtyřmi větvemi: péče, dobrodružství, boj a dovednosti.
+- První neaktivní přívěsek (crafting) a původní achievement Domov pro Lyu; dosavadní ID a kritérium zůstávají.
+- Přidány vlastní ikony na základě existujícího 32px pixel artu; klasické task/goal/challenge rámečky, lokalizované názvy a popisy.
+- Milníky jsou serverové a odpovídají skutečným událostem: péče, odpočinek, návrat do pelíšku, 1 000 bloků chůze, nálezy, skutečné dovedení, poražení nepřítele, obrana a společný boj, schopnosti a prestiž.
+- Starým hráčům se doplní bezpečně prokazatelné milníky. Historické počty, které se neukládaly, nezačínáme odhadovat. Žádné změny stávajících XP, cen, levelování ani jiných herních funkcí.
+- GNU GPLv3 (GPL-3.0-only) a samostatná licence MIT původní NeoForge šablony zachovány.
+
 # 2.1.1 – GNU GPLv3
 
 - Lya Companion (vlastní zdrojový kód, modely, textury a ikony) je nyní pod GNU GPLv3 (GPL-3.0-only).

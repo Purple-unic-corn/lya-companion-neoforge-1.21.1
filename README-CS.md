@@ -23,3 +23,5 @@ Verze 2.0.1 sjednocuje vzhled stromu s inventářem a používá 48 vlastních 3
 Verze 2.1.0 „Domov pro Lyu“ přidává získání mazlíčka v survivalu, univerzální misky s jídlem či vodou, obnovu přívěsku bez ztráty postupu a nový achievement.
 
 Verze 2.1.1: GNU GPLv3 (GPL-3.0-only) pro vlastní mod a grafiku, bez herních změn.
+
+Verze 2.2.0 přidává vlastní záložku 19 advancementů, bez změny dosavadního postupu hráčů.

@@ -195,5 +195,5 @@ tasks.named('jar', Jar) {
     from(rootProject.file('LICENSE')) { into 'META-INF' }
     from(rootProject.file('NOTICE.txt')) { into 'META-INF' }
     from(rootProject.file('TEMPLATE_LICENSE.txt')) { into 'META-INF' }
-    exclude('cz/lyacompanion/LyaGameTests.class', 'data/lyacompanion/structure/pet_test.nbt')
+    exclude('cz/lyacompanion/LyaGameTests.class', 'cz/lyacompanion/LyaGameTests$*.class', 'data/lyacompanion/structure/pet_test.nbt')
 }

@@ -191,6 +191,7 @@ final class LyaState {
 
     static void tick(ServerPlayer p) {
         if(p.tickCount%40!=0) return;
+        LyaAdvancements.tick(p);
         CompoundTag d=data(p);
         // Bind a loaded existing 2.0.x home on its owner's first ticks after migrating.
         if(status(p)!=NONE){
@@ -206,7 +207,7 @@ final class LyaState {
                 if (bedLevel.getBlockState(pos).is(LyaMod.PET_BED.get()) && PetBedOwners.canClaim(bedLevel,pos,p.getUUID()) &&
                     bedLevel.getBlockState(pos.above()).getCollisionShape(bedLevel,pos.above()).isEmpty() &&
                     spawn(p,bedLevel,Vec3.atBottomCenterOf(pos).add(0,0.3125,0),true,true)) {
-                    PetBedOwners.claim(bedLevel,pos,p.getUUID());message(p,"bed_respawn"); return;
+                    PetBedOwners.claim(bedLevel,pos,p.getUUID());LyaAdvancements.record(p,LyaAdvancements.Milestone.RETURN);message(p,"bed_respawn"); return;
                 }
             }
             d.putInt("State",STORED);

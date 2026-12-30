@@ -18,6 +18,7 @@ public final class LyaEgg extends Item {
             boolean first=LyaState.status(p)==LyaState.NONE;
             LyaState.adopt(p);
             ItemStack charm=LyaCharmBinding.issue(p);
+            LyaAdvancements.adopted(p);
             p.setItemInHand(hand,charm);
             p.getCooldowns().addCooldown(LyaMod.CHARM.get(),10);
             if(first) LyaState.summon(p); else LyaState.message(p,"charm_replaced");

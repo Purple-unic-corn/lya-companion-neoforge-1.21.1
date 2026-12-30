@@ -174,6 +174,8 @@ public final class LyaEntity extends Wolf {
         if(bonus>0)atk.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(HIT_BONUS,bonus,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
         try{hit=super.doHurtTarget(target);}finally{if(bonus>0)atk.removeModifier(HIT_BONUS);}
         if(hit&&living&&current&&xpTarget(target)){
+            boolean marked=owner.getLastHurtMob()==target&&owner.tickCount-owner.getLastHurtMobTimestamp()<=400;
+            LyaAdvancements.combatHit(owner,this,target,!target.isAlive(),defense,marked);
             if(!target.isAlive()){recentHits.remove(target.getUUID());LyaProgress.award(owner,5);}
             else recordRecentHit(target,LyaState.now(owner));
             if(defense)LyaProgress.activity(owner,"Defense",2,60);
@@ -189,7 +191,9 @@ public final class LyaEntity extends Wolf {
     boolean rewardAssist(ServerPlayer owner,Entity target){
         Long at=recentHits.remove(target.getUUID());
         if(at==null||LyaState.now(owner)-at>400||!LyaState.current(owner,this)||!xpTarget(target))return false;
-        LyaProgress.award(owner,2);return true;
+        LyaProgress.award(owner,2);
+        LyaAdvancements.assisted(owner,this,target,defending(owner,target));
+        return true;
     }
     BlockPos lightPosition(){return lightPosition;}
     int mouthLight(){
@@ -343,7 +347,7 @@ public final class LyaEntity extends Wolf {
                 if(getHealth()<getMaxHealth() || LyaProgress.food(p)<LyaProgress.MAX_FOOD) {
                     heal(5.0F);
                     LyaProgress.feed(p);
-                    if(LyaState.current(p,this))LyaProgress.activity(p,"Feed",1,120);
+                    if(LyaState.current(p,this)){LyaProgress.activity(p,"Feed",1,120);LyaAdvancements.record(p,this,LyaAdvancements.Milestone.FEED);}
                     if(!player.getAbilities().instabuild) stack.shrink(1);
                     hearts(); playSound(SoundEvents.WOLF_AMBIENT,0.7F,1.3F);
                     LyaState.update(p,this);
@@ -384,6 +388,12 @@ public final class LyaEntity extends Wolf {
             else if(roll<79) found=new ItemStack(Items.GOLD_NUGGET,1+random.nextInt(4));
             else found=new ItemStack(Items.BONE,1+random.nextInt(2));
         }
+        deliverTreasure(owner,found);
+    }
+    void deliverTreasure(ServerPlayer owner,ItemStack found){
+        if(!LyaState.current(owner,this)||found.isEmpty())return;
+        // Record the actual found item before the inventory operation can empty the stack.
+        LyaAdvancements.treasure(owner,this,found);
         ComponentName.give(owner,found);
         LyaProgress.award(owner,2);
         hearts(); playSound(SoundEvents.WOLF_AMBIENT,0.8F,1.4F);
@@ -470,6 +480,7 @@ public final class LyaEntity extends Wolf {
                     l.sendParticles(ParticleTypes.HAPPY_VILLAGER,discovery.getX()+.5,discovery.getY()+1.0,discovery.getZ()+.5,12,.3,.35,.3,.05);
                 playSound(SoundEvents.WOLF_AMBIENT,1F,1.25F);
                 LyaState.message(p,"found_place",discovery.getX(),discovery.getY(),discovery.getZ());
+                if(interesting(level().getBlockState(discovery)))LyaAdvancements.guided(p,LyaEntity.this,discovery);
                 CompoundTag data=LyaState.data(p);
                 String location=level().dimension().location()+":"+discovery.asLong();
                 // Do not reward repeatedly guiding to exactly the same unchanged location.

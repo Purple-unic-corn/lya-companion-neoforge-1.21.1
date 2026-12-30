@@ -66,6 +66,7 @@ public final class LyaGameTests {
         h.assertTrue(dog!=null && LyaState.status(p)==LyaState.ACTIVE,"No pet after recovery");
         h.assertTrue(dog.blockPosition().equals(bed) && dog.isOrderedToSit(),"Pet did not respawn in its bed");
         h.assertTrue(dog.getHealth()==dog.getMaxHealth(),"Recovered pet was not healthy");
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.RETURN),"Bed recovery did not award advancement");
         LyaState.store(p);
         h.succeed();
     }
@@ -77,6 +78,7 @@ public final class LyaGameTests {
         p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(net.minecraft.world.item.Items.COOKED_CHICKEN));
         dog.mobInteract(p,InteractionHand.MAIN_HAND);
         h.assertTrue(dog.getHealth()==14,"Feeding did not restore five health");
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.FEED),"Successful feed did not award advancement");
         p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
         p.setShiftKeyDown(true);
         dog.mobInteract(p,InteractionHand.MAIN_HAND);
@@ -361,6 +363,7 @@ public final class LyaGameTests {
         h.assertTrue(goal!=null&&goal.canUse(),"Idle goal not available near stationary owner");
         goal.start();
         h.assertTrue(dog.idlePose()==LyaEntity.IDLE_REST&&!dog.isOrderedToSit(),"Relaxation permanently changed sit command");
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.REST),"Natural rest did not award advancement");
         for(int i=0;i<245&&dog.idlePose()!=LyaEntity.IDLE_SNIFF;i++) goal.tick();
         h.assertTrue(dog.idlePose()==LyaEntity.IDLE_SNIFF,"Rest did not alternate with sniff");
         var path=dog.getNavigation().getPath();
@@ -394,19 +397,23 @@ public final class LyaGameTests {
         h.assertTrue(skillMenu.level()==1&&skillMenu.freePoints()==1,"Level point not earned");
         int healthId=LyaSkillsMenu.BUY_FIRST+LyaSkill.HEALTH.ordinal();
         h.assertTrue(skillMenu.clickMenuButton(p,healthId)&&skillMenu.rank(LyaSkill.HEALTH)==1&&skillMenu.freePoints()==0&&dog.getMaxHealth()==28&&dog.getHealth()==28,"Rank one HP");
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.SKILL)&&!LyaAdvancements.has(p,LyaAdvancements.Milestone.MAX_SKILL),"First skill milestone");
         h.assertTrue(!skillMenu.clickMenuButton(p,healthId)&&skillMenu.rank(LyaSkill.HEALTH)==1,"Bought higher rank without points");
         LyaProgress.award(p,9+11);
         h.assertTrue(skillMenu.clickMenuButton(p,healthId)&&skillMenu.spent()==3&&dog.getMaxHealth()==32,"Rank two cost");
         LyaProgress.award(p,13+15+17);
         h.assertTrue(skillMenu.clickMenuButton(p,healthId)&&skillMenu.spent()==6&&dog.getMaxHealth()==36&&!skillMenu.clickMenuButton(p,healthId),"Rank three cost or overflow");
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.MAX_SKILL),"Max skill milestone");
         var data=LyaState.data(p);
         data.putLong("ExperienceLevel",96);data.putInt("ExperienceProgress",0);
         h.assertTrue(!skillMenu.clickMenuButton(p,LyaSkillsMenu.MASTER_FIRST),"Mastery unlocked before full tree");
         for(LyaSkill sk:LyaSkill.values())if(sk!=LyaSkill.HEALTH)for(int r=0;r<3;r++)h.assertTrue(skillMenu.clickMenuButton(p,LyaSkillsMenu.BUY_FIRST+sk.ordinal()),"Could not buy rank "+sk);
         h.assertTrue(skillMenu.complete()&&skillMenu.spent()==96&&skillMenu.freePoints()==0&&skillMenu.prestige()==0,"Base tree cost incorrect");
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.TREE)&&LyaAdvancements.has(p,LyaAdvancements.Milestone.LEVEL_25)&&!LyaAdvancements.has(p,LyaAdvancements.Milestone.PRESTIGE),"Skill tree milestones");
         h.assertTrue(dog.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)==8&&dog.rareChance()==20&&dog.searchRadius()==24&&LyaSkills.restSeconds(p)==15,"Skill effects not applied");
         LyaProgress.award(p,1200);
         h.assertTrue(skillMenu.level()==106&&skillMenu.prestigePoints()==1,"First prestige threshold");
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.PRESTIGE),"Prestige milestone missing");
         h.assertTrue(skillMenu.clickMenuButton(p,LyaSkillsMenu.MASTER_FIRST+LyaMastery.TRACKER.ordinal())&&dog.searchRadius()==32&&dog.rareChance()==25,"Tracker mastery not applied");
         h.assertTrue(!skillMenu.clickMenuButton(p,LyaSkillsMenu.MASTER_FIRST+LyaMastery.TRACKER.ordinal())&&!skillMenu.clickMenuButton(p,LyaSkillsMenu.MASTER_FIRST),"Double purchase");
         LyaProgress.award(p,1200);
@@ -451,7 +458,9 @@ public final class LyaGameTests {
         h.assertTrue(LyaProgress.experience(p)==xp+2,"Walking or command rewards incorrect");
         var mob=net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
         dog.recordRecentHit(mob,LyaState.now(p));
+        mob.setHealth(0);
         h.assertTrue(dog.rewardAssist(p,mob)&&!dog.rewardAssist(p,mob)&&LyaProgress.experience(p)==xp+4,"Assist reward duplicated or missing");
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.TEAM),"Actual assist did not award milestone");
         var old=player(h);LyaState.adopt(old);var data=LyaState.data(old);
         data.putInt("ExperienceLevel",50);data.putInt("ExperienceProgress",146);data.remove("SkillProgressVersion");
         h.assertTrue(LyaProgress.level(old)==50&&LyaProgress.experience(old)==53,"Old level or partial XP not migrated");
@@ -490,6 +499,7 @@ public final class LyaGameTests {
         var dog=LyaState.active(p);
         h.assertTrue(dog!=null&&dog.blockPosition().equals(bed)&&p.getUUID().equals(dog.getOwnerUUID()),"Lya did not emerge from bed");
         h.assertTrue(charm.is(LyaMod.CHARM.get())&&LyaCharmBinding.valid(p,charm),"Activated charm invalid");
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.ROOT)&&LyaAdvancements.has(p,LyaAdvancements.Milestone.HOME),"Adoption milestones missing");
         h.assertTrue(bed.equals(LyaState.homeIn(p,l)),"Adoption did not bind home");
         h.assertTrue(LyaProgress.level(p)==0&&LyaProgress.food(p)==20,"First pet had wrong progress");
         h.assertTrue(l.getBlockState(food).getValue(PetBowlBlock.PORTIONS)==4&&l.getBlockState(water).getValue(PetBowlBlock.PORTIONS)==4,"Activation consumed bowl supplies");
@@ -536,6 +546,7 @@ public final class LyaGameTests {
         dog.setPos(water.getX()+.5,water.getY()+.25,water.getZ()+.5);
         h.assertTrue(LyaBowlGoal.drinkOrEat(dog,p,l,water,PetBowlBlock.Content.WATER),"Dog did not drink");
         h.assertTrue(dog.getHealth()==17&&LyaProgress.food(p)==14&&l.getBlockState(water).getValue(PetBowlBlock.PORTIONS)==3,"Water effect or accounting incorrect");
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.FEED)&&LyaAdvancements.has(p,LyaAdvancements.Milestone.DRINK),"Bowl care milestones missing");
         LyaState.data(p).putLong("NextBowlUse",0);dog.setHealth(dog.getMaxHealth());LyaState.data(p).putInt("Food",20);
         h.assertTrue(!LyaBowlGoal.drinkOrEat(dog,p,l,water,PetBowlBlock.Content.WATER),"Healthy dog wasted water");
         dog.setHealth(12);dog.setOrderedToSit(true);
@@ -588,6 +599,139 @@ public final class LyaGameTests {
         h.assertTrue(LyaInventoryMenu.canOpen(p)&&LyaCharmBinding.valid(p,equipped),"Legacy charm did not migrate");
         h.assertTrue(LyaProgress.level(p)==level&&LyaProgress.experience(p)==xp,"Legacy progress changed");
         h.assertTrue(!LyaCharmBinding.valid(p,new ItemStack(LyaMod.CHARM.get())),"An unbound replacement bypassed recipe");
+        h.succeed();
+    }
+
+    /** NeoForge's FakePlayerAdvancements intentionally ignores awards and recipe listeners.
+     * Use an unconnected real ServerPlayer for native advancement API checks. */
+    private static ServerPlayer nativeAdvancementPlayer(GameTestHelper h){
+        var level=h.getLevel();
+        var p=new ServerPlayer(level.getServer(),level,new GameProfile(UUID.randomUUID(),"LyaAdvTest"),
+                net.minecraft.server.level.ClientInformation.createDefault()){
+            @Override public void displayClientMessage(net.minecraft.network.chat.Component message,boolean overlay){}
+        };
+        Vec3 pos=Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(3,1,3)));
+        p.setPos(pos.x,pos.y,pos.z);
+        return p;
+    }
+    private static net.minecraft.advancements.AdvancementHolder advancement(GameTestHelper h,LyaAdvancements.Milestone m){
+        return h.getLevel().getServer().getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(LyaMod.ID,m.id));
+    }
+    @GameTest(template="pet_test")
+    public static void advancementDefinitions(GameTestHelper h){
+        h.assertTrue(LyaAdvancements.Milestone.values().length==19,"Wrong advancement count");
+        var root=advancement(h,LyaAdvancements.Milestone.ROOT);
+        h.assertTrue(root!=null&&root.value().parent().isEmpty()&&root.value().display().isPresent(),"Missing native tab root");
+        h.assertTrue(root.value().criteria().containsKey("crafted")&&root.value().criteria().containsKey("earned"),"Crafted root criterion missing");
+        var crafted=root.value().criteria().get("crafted").triggerInstance();
+        h.assertTrue(crafted instanceof net.minecraft.advancements.critereon.RecipeCraftedTrigger.TriggerInstance recipe
+            &&recipe.recipeId().equals(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"dormant_charm")),"Root tied to wrong recipe");
+        var crafter=nativeAdvancementPlayer(h);
+        net.minecraft.advancements.CriteriaTriggers.RECIPE_CRAFTED.trigger(crafter,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"dormant_charm"),java.util.List.of());
+        h.assertTrue(crafter.getAdvancements().getOrStartProgress(root).isDone(),"Native recipe-crafted advancement did not unlock");
+        crafter.getAdvancements().stopListening();
+        var home=advancement(h,LyaAdvancements.Milestone.HOME);
+        h.assertTrue(home.value().criteria().containsKey("adopted")&&home.value().parent().orElseThrow().equals(root.id()),"Existing home identity changed");
+        int customCount=0,count=0;
+        for(var m:LyaAdvancements.Milestone.values()){
+            var a=advancement(h,m);
+            h.assertTrue(a!=null&&a.value().display().isPresent()&&a.value().criteria().containsKey(m.criterion()),"Missing advancement "+m.id);
+            var custom=a.value().display().get().getIcon().get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
+            if(custom!=null){
+                h.assertTrue(custom.value()>=22000&&a.value().display().get().getIcon().is(LyaMod.CHARM.get()),"Invalid custom icon "+m.id);customCount++;
+            }
+            var parent=a.value().parent();
+            while(parent.isPresent()){
+                var ancestor=h.getLevel().getServer().getAdvancements().get(parent.get());
+                h.assertTrue(ancestor!=null&&ancestor.id().getNamespace().equals(LyaMod.ID),"Invalid parent");
+                parent=ancestor.value().parent();
+            }
+            count++;
+        }
+        h.assertTrue(count==19&&customCount>=10,"Invalid tree or icon count");
+        LyaAdvancementLayout.apply(h.getLevel().getServer());
+        var care=advancement(h,LyaAdvancements.Milestone.FEED).value().display().get();
+        var explore=advancement(h,LyaAdvancements.Milestone.WALK).value().display().get();
+        var combat=advancement(h,LyaAdvancements.Milestone.KILL).value().display().get();
+        var skills=advancement(h,LyaAdvancements.Milestone.SKILL).value().display().get();
+        var legend=advancement(h,LyaAdvancements.Milestone.MASTERIES).value().display().get();
+        h.assertTrue(care.getX()==2&&care.getY()==0&&explore.getY()==1&&combat.getY()==2&&skills.getY()==3&&legend.getX()==7&&legend.getY()==3,"Approved layout was not applied");
+        h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void adventureAdvancements(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        LyaAdvancements.tick(p);
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.ROOT)&&LyaAdvancements.has(p,LyaAdvancements.Milestone.HOME),"Existing owner did not get root");
+        h.assertTrue(!LyaAdvancements.has(p,LyaAdvancements.Milestone.WALK),"Migration invented walk history");
+        LyaProgress.walking(p,100);
+        for(int i=0;i<499;i++)LyaProgress.walking(p,2);
+        LyaProgress.walking(p,1);
+        h.assertTrue(LyaAdvancements.distance(p)==999&&!LyaAdvancements.has(p,LyaAdvancements.Milestone.WALK),"Walk unlocked too soon");
+        LyaProgress.walking(p,1);
+        h.assertTrue(LyaAdvancements.distance(p)==1000&&LyaAdvancements.has(p,LyaAdvancements.Milestone.WALK),"1000-block milestone missing");
+        dog.deliverTreasure(p,new ItemStack(net.minecraft.world.item.Items.COOKED_CHICKEN));
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.TREASURE)&&!LyaAdvancements.has(p,LyaAdvancements.Milestone.RARE),"Ordinary treasure incorrectly rare");
+        dog.deliverTreasure(p,new ItemStack(net.minecraft.world.item.Items.DIAMOND));
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.RARE),"Rare treasure milestone missing");
+        BlockPos discovery=testPos(h,1,1,1);var pos=Vec3.atCenterOf(discovery);
+        dog.setPos(pos.x,pos.y,pos.z);
+        p.setPos(pos.x+9,pos.y,pos.z);
+        LyaAdvancements.guided(p,dog,discovery);
+        LyaAdvancements.tick(p);
+        h.assertTrue(!LyaAdvancements.has(p,LyaAdvancements.Milestone.GUIDE),"Awarded before owner arrived");
+        p.setPos(pos.x+2,pos.y,pos.z);
+        LyaAdvancements.tick(p);
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.GUIDE),"Arrival did not award guide");
+        LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void combatAdvancements(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        var cow=net.minecraft.world.entity.EntityType.COW.create(h.getLevel());cow.setHealth(0);
+        LyaAdvancements.combatHit(p,dog,cow,true,false,true);
+        h.assertTrue(!LyaAdvancements.has(p,LyaAdvancements.Milestone.KILL)&&!LyaAdvancements.has(p,LyaAdvancements.Milestone.TEAM),"Passive animal awarded combat milestone");
+        var zombie=net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
+        var other=player(h);LyaState.adopt(other);
+        LyaAdvancements.combatHit(other,dog,zombie,false,true,false);
+        h.assertTrue(!LyaAdvancements.has(other,LyaAdvancements.Milestone.DEFEND),"Foreign dog awarded combat milestone");
+        LyaAdvancements.combatHit(p,dog,zombie,false,true,false);
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.DEFEND)&&!LyaAdvancements.has(p,LyaAdvancements.Milestone.KILL),"Defensive hit confused with a kill");
+        zombie.setHealth(0);
+        LyaAdvancements.combatHit(p,dog,zombie,true,true,true);
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.KILL)&&LyaAdvancements.has(p,LyaAdvancements.Milestone.TEAM),"Joint hostile kill not recorded");
+        LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void advancementMigration(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);
+        var d=LyaState.data(p);
+        d.putInt("SkillProgressVersion",1);d.putLong("ExperienceLevel",136);d.putInt("ExperienceProgress",22);
+        for(var skill:LyaSkill.values())LyaSkills.ranks(p).putInt(skill.key(),3);
+        d.putInt("Masteries",15);d.putLong("XpCooldown_Feed",1);d.putLong("XpCooldown_Defense",1);
+        LyaAdvancements.tick(p);
+        for(var m:new LyaAdvancements.Milestone[]{LyaAdvancements.Milestone.ROOT,LyaAdvancements.Milestone.HOME,
+                LyaAdvancements.Milestone.SKILL,LyaAdvancements.Milestone.MAX_SKILL,LyaAdvancements.Milestone.LEVEL_25,
+                LyaAdvancements.Milestone.TREE,LyaAdvancements.Milestone.PRESTIGE,LyaAdvancements.Milestone.MASTERIES,
+                LyaAdvancements.Milestone.FEED,LyaAdvancements.Milestone.DEFEND}){
+            h.assertTrue(LyaAdvancements.has(p,m),"Could not migrate proven milestone "+m.id);
+        }
+        for(var m:new LyaAdvancements.Milestone[]{LyaAdvancements.Milestone.DRINK,LyaAdvancements.Milestone.WALK,LyaAdvancements.Milestone.RETURN,
+                LyaAdvancements.Milestone.GUIDE,LyaAdvancements.Milestone.REST,LyaAdvancements.Milestone.TREASURE,LyaAdvancements.Milestone.RARE,
+                LyaAdvancements.Milestone.KILL,LyaAdvancements.Milestone.TEAM})h.assertTrue(!LyaAdvancements.has(p,m),"Invented historical event "+m.id);
+        h.assertTrue(LyaProgress.level(p)==136&&LyaProgress.experience(p)==22&&LyaSkills.masterMask(p)==15,"Migration reset old progression");
+        var nativePlayer=nativeAdvancementPlayer(h);
+        LyaState.copyOnClone(p,nativePlayer);
+        LyaAdvancements.tick(nativePlayer);
+        h.assertTrue(nativePlayer.getAdvancements().getOrStartProgress(advancement(h,LyaAdvancements.Milestone.HOME)).isDone()
+            &&nativePlayer.getAdvancements().getOrStartProgress(advancement(h,LyaAdvancements.Milestone.MASTERIES)).isDone()
+            &&!nativePlayer.getAdvancements().getOrStartProgress(advancement(h,LyaAdvancements.Milestone.RARE)).isDone(),"Vanilla advancement progress disagrees with proven milestones");
+        nativePlayer.getAdvancements().stopListening();
+        var saved=p.saveWithoutId(new net.minecraft.nbt.CompoundTag());p.load(saved);
+        h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.MASTERIES)&&!LyaAdvancements.has(p,LyaAdvancements.Milestone.RARE),"Lost evidence after save/load");
         h.succeed();
     }
 }

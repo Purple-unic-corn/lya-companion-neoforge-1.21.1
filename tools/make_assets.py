@@ -228,3 +228,7 @@ make_skill_assets(a)
 # Survival adoption and bowls; runs after custom charm art has been installed.
 from make_home_assets import make_home_assets
 make_home_assets(r)
+
+# The native advancement tree and display-only models use the final icon assets.
+from make_advancement_assets import make_advancement_assets
+make_advancement_assets(r)

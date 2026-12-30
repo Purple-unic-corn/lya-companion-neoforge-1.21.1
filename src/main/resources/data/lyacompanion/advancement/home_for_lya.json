@@ -1,7 +1,8 @@
 {
   "display": {
     "icon": {
-      "id": "lyacompanion:lya_charm"
+      "id": "lyacompanion:lya_charm",
+      "count": 1
     },
     "title": {
       "translate": "advancement.lyacompanion.home.title"
@@ -9,7 +10,6 @@
     "description": {
       "translate": "advancement.lyacompanion.home.description"
     },
-    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,
@@ -24,5 +24,7 @@
     [
       "adopted"
     ]
-  ]
+  ],
+  "sends_telemetry_event": false,
+  "parent": "lyacompanion:root"
 }

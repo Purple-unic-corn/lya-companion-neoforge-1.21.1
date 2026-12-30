@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:water_bucket",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.lyacompanion.first_drink.title"
+    },
+    "description": {
+      "translate": "advancement.lyacompanion.first_drink.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "sends_telemetry_event": false,
+  "parent": "lyacompanion:first_feed"
+}

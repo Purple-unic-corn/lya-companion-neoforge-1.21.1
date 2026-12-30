@@ -68,3 +68,13 @@ Sestavení a příkaz `build runGameTestServer -x downloadAssets` na Minecraft 1
 - Sestavení a všech 20 povinných serverových GameTests na Minecraft 1.21.1 / NeoForge 21.1.269 prošly.
 - Všechny zkompilované třídy a herní prostředky pod assets/lyacompanion a data/lyacompanion jsou po bajtech totožné s vydáním 2.1.0. Zobrazení v grafickém klientu zůstává k ověření.
 - JAR obsahuje neoforge.mods.toml s verzí 2.1.1 a GPL-3.0-only; META-INF/LICENSE s přesným textem GPLv3, META-INF/NOTICE.txt a META-INF/TEMPLATE_LICENSE.txt (MIT NeoForge).
+
+
+## Změny 2.2.0 – advancementy
+
+- Všech 24 povinných serverových GameTests prošlo (BUILD SUCCESSFUL). Finální balicí sestavení pouze vylučuje také vnitřní testovací třídu, herní kód se po testech nemění.
+- Ověřeno 19 nativních definic, existující ID/criterion `home_for_lya/adopted`, rodičovské vazby, 12 vlastních zobrazovacích modelů a pevné umístění všech čtyř větví podle schváleného návrhu.
+- Skutečný trigger `minecraft:recipe_crafted` odemkne kořenovou odměnu po výrobě neaktivního přívěsku. Nativní `PlayerAdvancements` je v testu ověřen nezapojeným skutečným ServerPlayerem; NeoForge FakePlayer úmyslně používá no-op advancement manager.
+- Péče, skutečný příjem potravy/vody, přirozený odpočinek, návrat do pelíšku, počet ušlých bloků, běžné/vzácné nálezy, dovedení až po příchodu majitele, společný boj a ochrana byly ověřeny serverovými testy. Smrt hospodářského zvířete sama bojový milestone nedává a cizí Lya nemůže připsat úspěch jinému majiteli.
+- Ověřeny skutečně odemčené nativní milníky a jejich evidence při migraci dosavadního hráče, včetně zachování levelu, XP a mistrovství. Neprokazatelné historické události se nevymýšlejí.
+- Grafický klient nebyl živě spuštěn. Zkontrolovány zdrojové modelové odkazy na existující PNG, komponenty ikon, nativní záznamy serverového advancement tree a schválené souřadnice. Přiložený vizuální náhled je návrh, nikoli screenshot z reálného klienta.

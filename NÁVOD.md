@@ -5,7 +5,7 @@ Lya je australská ovčačka red merle, má hnědé oči, huňatou náprsenku a 
 
 ## Instalace
 1. Použij Minecraft Java 1.21.1 s NeoForge 21.1.x a Java 21.
-2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyacompanion-2.1.1.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
+2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyacompanion-2.2.0.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
 3. Mod nejprve vyzkoušej v novém světě; před změnou existujícího světa si udělej zálohu.
 4. V kreativním inventáři se objeví záložka Lya – parťačka. Vezmi si její vajíčko. V survivalu lze získat vajíčko pomocí povoleného příkazu `/give @s lyacompanion:lya_egg`. Lya se ve světě přirozeně negeneruje.
 
@@ -140,3 +140,37 @@ Strom zachovává čtyři sloupce a všechny původní karty. Obě záložky pou
 ## Licence (2.1.1)
 
 Vlastní mod včetně kódu a vlastní grafiky je nyní pod GNU GPLv3 (GPL-3.0-only). Plné znění je v souboru LICENSE; původní šablona NeoForge má samostatné oznámení TEMPLATE_LICENSE.txt. Verze 2.1.1 nemění herní funkce.
+
+
+## Advancementy Lyi (2.2.0)
+
+V Minecraft Advancements (obvykle klávesa L) se objeví vlastní záložka **Lya Companion** po vyrobení neaktivního přívěsku nebo získání Lyi. Klasické ikony a rámečky ukazují odemčené a dosud neodemčené milníky; název a popis zobrazí najetí na ikonu. Další uzly se odhalují podle standardního chování vanilla advancementů.
+
+| Větev | Milník | Podmínka |
+|---|---|---|
+| Domov | První krok | První krok: vyrob neaktivní přívěsek. |
+| Domov | Domov pro Lyu | Připrav pelíšek, vodu a jídlo a aktivuj Lyin přívěsek. |
+| Péče | Dobrou chuť! | Poprvé nakrm Lyu. |
+| Péče | Na zdraví! | Lya se poprvé napije z misky. |
+| Péče | Chvilka odpočinku | Lya si dobrovolně odpočine u svého majitele. |
+| Péče | Vždy se vrátím | Lya se zotaví ve svém pelíšku. |
+| Dobrodružství | Společná cesta | Ujděte společně 1 000 bloků. |
+| Dobrodružství | Co to tu je? | Lya přinese první poklad. |
+| Dobrodružství | Vzácný čmuchal | Lya přinese diamant nebo emerald. |
+| Dobrodružství | Za čenichem | Lya tě dovede k zajímavému místu. |
+| Boj | První vítězství | Lya porazí nepřítele. |
+| Boj | Dobrý tým | Společně s Lyou porazíte označeného nepřítele. |
+| Boj | Tvá ochránkyně | Lya poprvé úspěšně brání hráče. |
+| Dovednosti | Rosteš! | Odemkni první schopnost. |
+| Dovednosti | Specialistka | Vylepši libovolnou schopnost na stupeň III. |
+| Dovednosti | Zkušená parťačka | Dosáhni levelu 25. |
+| Dovednosti | Mistryně | Odemkni všech 48 stupňů běžného stromu. |
+| Dovednosti | Nová kapitola | Dosáhni první prestiže. |
+| Dovednosti | Legendární Lya | Odemkni všechny čtyři mistrovské schopnosti. |
+
+
+- Vlastní záložka má standardní rozměry a čtyři větve, uspořádané podle schváleného návrhu. Zlaté rámečky označují splnění. Úkoly, cíle a výzvy poznáš podle tvaru rámečku.
+- Poklad se počítá pouze skutečně nalezeným předmětem od Lyi; vzácný poklad je diamant nebo emerald. Dovedení vyžaduje, aby majitel došel do šesti bloků od místa (nejdéle do 60 sekund po příchodu Lyi). Chůze se sčítá od této verze, bez teleportování, mountů nebo létání.
+- Bojové milníky se neodemknou za bezbranná hospodářská zvířata. Společný boj vyžaduje skutečné zásahy obou parťáků do stejného nepřítele. Obrana vyžaduje úspěšný úder proti nepříteli, který nedávno zranil majitele.
+- Aktualizace existujícího světa zachovává starý advancement Domov pro Lyu, level, zkušenosti a schopnosti. Pokud už Lyu vlastníš, dostaneš úvodní milníky a odměny za prokazatelně dosažené úrovně, schopnosti a mistrovství. Staré události, které nebyly zaznamenány (například počet ušlých bloků a vzácný nález), se začnou počítat od nové verze.
+- Advancementy nemění ekonomiku XP; jsou odměnou za hraní bez dodatečných předmětů a zkušeností.

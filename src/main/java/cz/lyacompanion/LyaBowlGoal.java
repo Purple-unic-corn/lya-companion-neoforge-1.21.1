@@ -41,6 +41,7 @@ final class LyaBowlGoal extends Goal {
         if(kind==PetBowlBlock.Content.FOOD){
             dog.heal(5);LyaProgress.feed(p);LyaProgress.activity(p,"Feed",1,120);
         }else dog.heal(2);
+        LyaAdvancements.record(p,dog,kind==PetBowlBlock.Content.FOOD?LyaAdvancements.Milestone.FEED:LyaAdvancements.Milestone.DRINK);
         LyaState.update(p,dog);
         LyaState.data(p).putLong("NextBowlUse",LyaState.now(p)+COOLDOWN);
         l.playSound(null,pos,kind==PetBowlBlock.Content.FOOD?SoundEvents.GENERIC_EAT:SoundEvents.GENERIC_DRINK,SoundSource.NEUTRAL,.65F,1F);

@@ -2,7 +2,7 @@
 
 **A loyal, fluffy red merle Australian Shepherd companion for Minecraft Java Edition 1.21.1 (NeoForge).**
 
-[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.1.1](https://img.shields.io/badge/Version-2.1.1-blue)](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
+[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.2.0](https://img.shields.io/badge/Version-2.2.0-blue)](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
 
 [Download the latest JAR](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) • [Installation](INSTALLATION.md) • [Český návod](NÁVOD.md) • [Changelog](CHANGELOG.md)
 
@@ -23,13 +23,14 @@ Lya Companion adds one personal dog companion per player. Lya follows and protec
 ✅ **Exploration** — occasional treasure finds and guidance to nearby points of interest  
 ✅ **Care and recovery** — refillable bowls, hunger, health, home respawn and pendant replacement  
 ✅ **Vanilla-style interface** — native XP bar, gray inventory panels and custom 32×32 pixel-art icons  
+✅ **19 native advancements** — home, care, exploration, combat and skill milestones
 ✅ **Czech and English** — localized names and tooltips
 
 ---
 
 ## 🚀 Quick Start
 
-1. Download `lyacompanion-2.1.1.jar` from [Releases](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest).
+1. Download `lyacompanion-2.2.0.jar` from [Releases](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest).
 2. Install Minecraft Java 1.21.1 with NeoForge 21.1.269.
 3. Place the JAR in the instance's `mods/` directory.
 4. Launch Minecraft and open a world.
@@ -37,7 +38,7 @@ Lya Companion adds one personal dog companion per player. Lya follows and protec
 ```text
 <minecraft instance>/
 └── mods/
-    └── lyacompanion-2.1.1.jar
+    └── lyacompanion-2.2.0.jar
 ```
 
 **Updating?** Back up your world, close Minecraft and remove the old Lya Companion JAR before installing the new one. On multiplayer, use the same mod version on the server and each client.
@@ -112,6 +113,24 @@ The skill tree has four independent branches: Combat, Defense, Support and Explo
 
 *Design preview; in-game text uses the Minecraft font. The actual graphical client has not yet been visually verified.*
 
+## 🏆 Advancements
+
+Lya Companion has its own native Minecraft Advancements tab. Craft a dormant pendant to open the tab, then welcome Lya and follow four branches.
+
+![Lya advancement design](design/Lya-advancementy-navrh.png)
+
+*Labelled design overview. In the actual vanilla window, the title and description appear on hover, and nodes are revealed as usual by Minecraft.*
+
+| Branch | Milestones |
+|---|---|
+| Home | First steps; A Home for Lya |
+| Care | Bon Appétit!, Cheers!, A Moment of Rest, Always Coming Home |
+| Exploration | A Shared Journey (1,000 blocks), What Is This?, Rare Nose, Follow Her Nose |
+| Combat | First Victory, A Good Team, Your Protector |
+| Skills | Growing Up!, Specialist, Experienced Companion (level 25), Master of Skills, A New Chapter, Legendary Lya |
+
+Achievements award only genuine server-side events. Proven progression is backfilled for existing companions, including already unlocked skill ranks and prestige. Events that were never recorded are not invented. Existing advancement **A Home for Lya** retains its identity and progress. No extra XP or items are granted for milestones.
+
 ## 💧 Care
 
 - Each bowl can hold up to four portions of food **or** water.
@@ -142,7 +161,7 @@ Not a Forge, Fabric, Bedrock, or KubeJS addon.
 
 ## ✅ Verification
 
-The 2.1.1 release contains the same gameplay code as 2.1.0, with updated license metadata and notices. All **20 required server GameTests passed**, including survival adoption, bowl capacity and consumption, home ownership, safe pendant recovery, legacy migration and existing companion progression. A live graphical-client walkthrough is still pending. Test in a backup world before updating your primary save.
+The 2.2.0 release adds native advancements while preserving the previous care, inventory and progression systems. All **24 required server GameTests passed**, including native crafting-trigger unlocks, exact advancement positions, combat/exploration criteria, data migration and prior companion functionality. A live graphical-client walkthrough is still pending. Test in a backup world before updating your primary save.
 
 ## 🔧 For Developers
 
@@ -167,6 +186,8 @@ src/main/java/cz/lyacompanion/
 ├── PetBowlBlock.java       # Bowl content and portions
 ├── LyaBowlGoal.java        # Care behavior
 ├── LyaSkills.java          # Skill ranks and prestige
+├── LyaAdvancements.java    # Persisted milestones and native grants
+├── LyaAdvancementLayout.java # Approved vanilla node coordinates
 └── client/                 # Model, renderer, inventory and skills GUI
 
 src/main/resources/         # Models, textures, language files and recipes
@@ -176,6 +197,7 @@ design/                     # GUI design references
 
 ## 📝 Version History
 
+- **2.2.0** — Native Lya Companion tab and 19 advancements.
 - **2.1.1** — GNU GPLv3 licensing for the original mod and artwork (no gameplay changes).
 - **2.1.0** — A Home for Lya: Survival adoption, bowls and pendant recovery.
 - **2.0.1** — Custom 32px icons and vanilla-style skill tree.
@@ -197,4 +219,4 @@ The original Lya Companion code and custom artwork are licensed under the [GNU G
 
 Report bugs and suggestions in [Issues](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/issues). Please include your Minecraft, NeoForge and mod versions, steps to reproduce, and any relevant sanitized log excerpt.
 
-**Current version:** 2.1.1 • **Development status:** Active development
+**Current version:** 2.2.0 • **Development status:** Active development

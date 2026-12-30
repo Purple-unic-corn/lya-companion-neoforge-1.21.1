@@ -65,6 +65,7 @@ final class LyaProgress {
         if(lv>previous)LyaState.message(owner,"level_up",lv);
         long after=LyaSkills.prestige(owner);
         if(after>before)LyaSkills.celebrate(owner,after);
+        LyaAdvancements.progression(owner);
     }
     /** Timers survive hiding, resummoning and relogging. */
     static boolean activity(ServerPlayer owner,String key,int amount,int cooldownSeconds){
@@ -76,6 +77,7 @@ final class LyaProgress {
     }
     static void walking(ServerPlayer owner,double meters){
         if(!(meters>0&&meters<=2)||LyaState.status(owner)!=LyaState.ACTIVE)return;
+        LyaAdvancements.walking(owner,meters);
         CompoundTag d=LyaState.data(owner);
         double total=d.getDouble("WalkMeters");
         if(!Double.isFinite(total)||total<0||total>=100)total=0;

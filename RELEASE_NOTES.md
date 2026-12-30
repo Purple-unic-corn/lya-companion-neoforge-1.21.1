@@ -1,3 +1,23 @@
+# Lya Companion 2.2.0 – Lya's Milestones
+
+## What's new
+
+- A dedicated vanilla Lya Companion Advancements tab with 19 milestones.
+- Four approved branches: care, exploration, combat and skill progression, plus the crafting/adoption milestones.
+- Native task, goal and challenge frames with custom pixel-art and vanilla item icons.
+- Server-validated care, walking, treasure, guide, battle, skill and prestige events.
+- Existing owners retain their companion and current progression, and proven skill milestones are backfilled. Historical events with no reliable record are not fabricated.
+- The previous **A Home for Lya** advancement retains its ID and existing criterion.
+- GNU GPLv3 for the original project, with the original NeoForge MIT notice preserved.
+
+Minecraft Java 1.21.1 • NeoForge 21.1.269 • Java 21.
+
+Back up your world and install `lyacompanion-2.2.0.jar` in place of the older JAR.
+
+**24/24 server GameTests passed**, including genuine native crafting and advancement grants, fixed node positions and existing progression migration. The graphical-client walkthrough is still pending.
+
+---
+
 # Lya Companion 2.1.1 – GNU GPLv3
 
 ## License update

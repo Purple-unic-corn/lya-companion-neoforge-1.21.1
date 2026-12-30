@@ -2,7 +2,6 @@ package cz.lyacompanion;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -41,8 +40,7 @@ final class LyaHome {
         p.getCooldowns().addCooldown(LyaMod.CHARM.get(),12);
         level.sendParticles(ParticleTypes.HEART,bed.getX()+.5,bed.getY()+.8,bed.getZ()+.5,16,.45,.4,.45,.03);
         level.playSound(null,bed,SoundEvents.WOLF_AMBIENT,SoundSource.NEUTRAL,1.0F,1.25F);
-        var advancement=p.getServer().getAdvancements().get(ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"home_for_lya"));
-        if(advancement!=null)p.getAdvancements().award(advancement,"adopted");
+        LyaAdvancements.adopted(p);
         LyaState.message(p,first?"home_adopted":"home_replaced");
         return true;
     }

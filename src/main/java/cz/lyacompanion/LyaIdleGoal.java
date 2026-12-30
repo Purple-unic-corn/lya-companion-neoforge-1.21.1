@@ -23,6 +23,7 @@ final class LyaIdleGoal extends Goal {
     private void rest(){
         dog.getNavigation().stop();
         dog.setIdlePose(LyaEntity.IDLE_REST);
+        LyaAdvancements.record(dog.idleOwner(),dog,LyaAdvancements.Milestone.REST);
         remaining=120+dog.getRandom().nextInt(121);
     }
     private void sniff(){

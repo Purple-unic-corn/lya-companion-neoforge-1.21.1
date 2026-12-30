@@ -2,7 +2,7 @@
 
 **A loyal, fluffy red merle Australian Shepherd companion for Minecraft Java Edition 1.21.1 (NeoForge).**
 
-[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.2.0](https://img.shields.io/badge/Version-2.2.0-blue)](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
+[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.3.0](https://img.shields.io/badge/Version-2.3.0-blue)](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
 
 [Download the latest JAR](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) • [Installation](INSTALLATION.md) • [Český návod](NÁVOD.md) • [Changelog](CHANGELOG.md)
 
@@ -30,7 +30,7 @@ Lya Companion adds one personal dog companion per player. Lya follows and protec
 
 ## 🚀 Quick Start
 
-1. Download `lyacompanion-2.2.0.jar` from [Releases](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest).
+1. Download `lyacompanion-2.3.0.jar` from [Releases](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest).
 2. Install Minecraft Java 1.21.1 with NeoForge 21.1.269.
 3. Place the JAR in the instance's `mods/` directory.
 4. Launch Minecraft and open a world.
@@ -38,7 +38,7 @@ Lya Companion adds one personal dog companion per player. Lya follows and protec
 ```text
 <minecraft instance>/
 └── mods/
-    └── lyacompanion-2.2.0.jar
+    └── lyacompanion-2.3.0.jar
 ```
 
 **Updating?** Back up your world, close Minecraft and remove the old Lya Companion JAR before installing the new one. On multiplayer, use the same mod version on the server and each client.
@@ -95,6 +95,7 @@ The bed becomes her home. A lost pendant may be replaced by crafting another dor
 | Equip the activated pendant in its dedicated inventory slot | Enable companion controls |
 | **R** | Summon / recall |
 | **Shift + R** | Ask Lya to search |
+| Hold **G**, point and release | Open the command wheel and issue an order |
 | **B** or paw button | Open her equipment/skills tabs |
 | Right-click Lya with empty hand | Pet |
 | Shift + right-click Lya with empty hand | Sit / follow |
@@ -104,6 +105,25 @@ The bed becomes her home. A lost pendant may be replaced by crafting another dor
 | Shift + right-click a bowl with empty hand | Empty the bowl |
 
 The saddlebag unlocks twelve cargo slots. The mouth slot can visibly carry an item; torches provide temporary lighting and swords provide an attack bonus. Lya naturally rests or sniffs when the owner is idle, can eat and drink near her home, and recovers at her registered bed after defeat.
+
+## 🐾 Command wheel and personality
+
+![Command wheel design preview](design/Lya-povelove-kolecko-navrh.png)
+
+*Approved design concept; in-game interface uses the native Minecraft font and is overlaid on gameplay.*
+
+With the activated pendant equipped and Lya within 24 blocks, hold the configurable **G** key, point toward one of the six orders, and release. The center or Escape cancels. The wheel does not pause the game.
+
+| Order | Effect |
+|---|---|
+| Follow | Cancel the previous order and follow your player. |
+| Stay | Sit and wait. |
+| Guard | Stay near an eight-block guard area; the current combat stance still applies. |
+| Go home | Walk to the registered, loaded and reachable bed within 64 blocks in the same dimension, then sit. |
+| Fetch | Carry one real item attributed to your drop within eight blocks; requires an empty mouth slot. |
+| Search | The existing skill-adjusted guided search, with its normal cooldown. |
+
+Guard and home orders persist across saves; recalling and resummoning via **R** clears them. Fetch respects item ownership and reservation, returns one item to your inventory, and leaves it safely in Lya's existing mouth slot if your inventory is full or the order is interrupted. There is no generated loot or extra XP from fetch. Petting and reunions trigger a happy reaction; her idle sequence now alternates resting, stretching, sniffing and tilting her head.
 
 ## 🌳 Progression
 
@@ -161,7 +181,7 @@ Not a Forge, Fabric, Bedrock, or KubeJS addon.
 
 ## ✅ Verification
 
-The 2.2.0 release adds native advancements while preserving the previous care, inventory and progression systems. All **24 required server GameTests passed**, including native crafting-trigger unlocks, exact advancement positions, combat/exploration criteria, data migration and prior companion functionality. A live graphical-client walkthrough is still pending. Test in a backup world before updating your primary save.
+The 2.3.0 release extends the existing companion and preserves all previous care, inventory, progression and advancement systems. All **31 required server GameTests passed**, including command authorization, guard persistence, home arrival, real-item fetch, full-inventory and recall safety, behavior reactions, wheel direction mapping, and prior milestone/migration tests. A live graphical-client walkthrough is still pending. Test in a backup world before updating your primary save. Update both client and server when playing multiplayer.
 
 ## 🔧 For Developers
 
@@ -180,6 +200,7 @@ The generated JAR appears in `build/libs/`. Run the GameTests with `python tools
 ```text
 src/main/java/cz/lyacompanion/
 ├── LyaEntity.java          # Companion and AI
+├── LyaOrders.java          # Guard, home, and real-item fetch orders
 ├── LyaState.java           # Owner-side persistent data
 ├── LyaHome.java            # Adoption and home requirements
 ├── LyaCharmBinding.java    # Single current pendant token
@@ -197,6 +218,7 @@ design/                     # GUI design references
 
 ## 📝 Version History
 
+- **2.3.0** — Command wheel, guard, return home, fetch and richer idle reactions.
 - **2.2.0** — Native Lya Companion tab and 19 advancements.
 - **2.1.1** — GNU GPLv3 licensing for the original mod and artwork (no gameplay changes).
 - **2.1.0** — A Home for Lya: Survival adoption, bowls and pendant recovery.
@@ -219,4 +241,4 @@ The original Lya Companion code and custom artwork are licensed under the [GNU G
 
 Report bugs and suggestions in [Issues](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/issues). Please include your Minecraft, NeoForge and mod versions, steps to reproduce, and any relevant sanitized log excerpt.
 
-**Current version:** 2.2.0 • **Development status:** Active development
+**Current version:** 2.3.0 • **Development status:** Active development

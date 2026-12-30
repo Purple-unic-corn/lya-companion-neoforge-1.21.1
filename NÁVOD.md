@@ -5,7 +5,7 @@ Lya je australská ovčačka red merle, má hnědé oči, huňatou náprsenku a 
 
 ## Instalace
 1. Použij Minecraft Java 1.21.1 s NeoForge 21.1.x a Java 21.
-2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyacompanion-2.2.0.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
+2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyacompanion-2.3.0.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
 3. Mod nejprve vyzkoušej v novém světě; před změnou existujícího světa si udělej zálohu.
 4. V kreativním inventáři se objeví záložka Lya – parťačka. Vezmi si její vajíčko. V survivalu lze získat vajíčko pomocí povoleného příkazu `/give @s lyacompanion:lya_egg`. Lya se ve světě přirozeně negeneruje.
 
@@ -19,6 +19,23 @@ Lya je australská ovčačka red merle, má hnědé oči, huňatou náprsenku a 
 - **Maso (vlčí potrava), pravý klik na Lyu**: pokud je zraněná nebo má hlad, vyléčí až 5 bodů zdraví a doplní až 4 body sytosti. Není určena k rozmnožování.
 - **Přikrčení a pravý klik přívěskem**: požádej Lyu o hledání. Pokud objeví cestou dostupný zajímavý blok v blízkém okolí, dovede tě k němu. Na krátký průzkum má 90sekundový interval. Hledá např. truhly, spawner, drahé rudy a další zajímavé bloky, ne tajemně vzdálené struktury přes celý svět.
 - **Pelíšek**: najdeš v záložce nebo vyrobíš z pěti vln a tří prken (libovolné barvy a typy). Polož jej a klikni pravým tlačítkem prázdnou rukou, aby se uložil jako její domov. Po porážce se za 30 sekund (nebo dříve po vylepšení) vrátí zdravá do tohoto pelíšku, kde čeká vsedě; pokud pelíšek není dostupný, zotaví se v přívěsku. Přivolej ji znovu nebo jí dej povel následuj.
+
+## Povelové kolečko (2.3.0)
+
+![Navržené povelové kolečko](design/Lya-povelove-kolecko-navrh.png)
+
+S platným vybaveným přívěskem a Lyou do 24 bloků podrž **G**. Najeď myší na směr povelu a klávesu uvolni. Střed kolečka nebo Escape volbu zruší. Klávesu můžeš změnit v nastavení ovládání; hra se během volby nezastaví.
+
+| Povel | Chování |
+|---|---|
+| Následuj | Ukončí dosavadní povel; Lya tě následuje. |
+| Zůstaň | Sedne si a čeká. |
+| Hlídej | Drží se v oblasti 8 bloků kolem místa vydání povelu. Bojový postoj zůstává platný. |
+| Domů | Po dostupné cestě se vrátí ke svému pelíšku v téže dimenzi (nejvýše 64 bloků), kde zůstane sedět. |
+| Přines | Vyhledá předmět odhozený tebou do 8 bloků od tebe. Zvedne jeden kus do volné tlamy a přinese jej zpět. |
+| Hledej | Použije stávající hledání pokladů, stejný dosah a cooldown. |
+
+Hlídej a Domů se uloží. Pokud Lyu odvoláš přes R a znovu přivoláš, začne tě následovat. Běžné sedni / následuj zůstává dostupné i přes pravý klik. Aport nebere cizí věci ani předměty vyhrazené jinému hráči. Pokud je tvůj inventář plný nebo povel přerušíš po zvednutí, předmět bezpečně zůstane v tlamě a můžeš ho vyjmout přes B. Aport nepřidává XP ani nevytváří další předměty.
 
 ## Inventář Lyi
 - Nasaď **Lyin přívěsek s tlapkou** do vyhrazeného slotu. Stiskni **B** (lze přemapovat) nebo klikni na tlačítko s tlapkou přímo v běžném inventáři hráče nad vybaveným přívěskem. Tlačítko se zobrazí jen při nasazeném přívěsku. Funguje pouze pro vlastníka Lyi s vybaveným přívěskem, také když je Lya schovaná nebo odpočívá. V GUI je živý náhled Lyi, pokud je načtená v aktuální dimenzi. Prázdný slot v tlamě má šedou ikonu otevřené tlamy; slot brašny šedou ikonu brašny. Nadpis je lokalizovaný podle jazyka hry.
@@ -47,14 +64,14 @@ Lya je australská ovčačka red merle, má hnědé oči, huňatou náprsenku a 
 ## Volný průchod, ochrana a odpočinek
 - Hráči mohou projít skrz Lyu bez vzájemného odstrkování. S pevnými bloky a ostatními moby má stále běžné kolize. Stále ji lze hladit, krmit, ovládat a zaměřit.
 - Její majitel jí nemůže ublížit přímým útokem, střelou ani jiným poškozením, které hra přímo připíše majiteli. Ostatní hráči, mobové a prostředí ji mohou zranit jako dřív.
-- Když se hráč alespoň 30 sekund nehýbe, nerozhlíží ani nedělá herní akce a Lya je bezpečně nablízku, střídá ležení s jemným dýcháním (6–12 s) a čmuchání s pomalým průzkumem (5–9 s). Cesty vybírá nejvýše 3 bloky od hráče a přeruší je, pokud se vzdálí. Pohyb, rozhlédnutí, použití předmětu, boj nebo nebezpečí ji probudí. Povel sedni a hledání pokladů mají přednost; idle není povel sedni a neukládá se.
+- Když se hráč alespoň 30 sekund nehýbe, nerozhlíží ani nedělá herní akce a Lya je bezpečně nablízku, střídá ležení s jemným dýcháním (6–12 s), protažení (2 s), čmuchání s pomalým průzkumem (5–9 s) a naklánění hlavy (2,25 s). Při pohlazení nebo setkání po delším odloučení reaguje srdíčky, zvukem a nakloněním hlavy. Cesty vybírá nejvýše 3 bloky od hráče a přeruší je, pokud se vzdálí. Pohyb, rozhlédnutí, použití předmětu, boj nebo nebezpečí ji probudí. Povel sedni a hledání pokladů mají přednost; idle není povel sedni a neukládá se.
 - Ležení a čmuchání mají vlastní vizuální pózy, brašna i předmět v tlamě jsou dále viditelné.
 
 ## Automatické schopnosti
 - Věrná ochočená parťačka: následuje tě, chrání tě a pomáhá útočit na tvůj cíl.
 - V blízkosti hráče a pokud nesedí: Lya nabízí **jen odemčené** podpůrné schopnosti. Všechny čtyři se v nové verzi odemykají za dovednostní bod; jejich úroveň určuje sílu i délku bonusu.
 - První možnost najít poklad po 3 minutách, potom náhodně mezi 4 a 8 minutami (s vylepšením až 2–4 minuty), pokud je Lya aktivní nablízku. Může přinést jídlo, suroviny, vzácně smaragd či diamant, případně tě vést k dostupnému zajímavému místu. Má-li plný inventář hráč, předmět se objeví u něj.
-- Pokud se hodně vzdálí nebo změníš dimenzi a Lya nesedí, přivolá se k tobě. Záznam vlastníka umožní starou kopii odstavit při načtení.
+- Pokud se hodně vzdálí nebo změníš dimenzi a Lya nesedí, nehlídá a není na cestě domů, přivolá se k tobě. Záznam vlastníka umožní starou kopii odstavit při načtení.
 
 ## Levelování a strom schopností (2.0.0)
 Otevři inventář Lyi klávesou **B** a zvol druhou záložku **Schopnosti**. Čtyři barevné větve obsahují 16 nezávislých schopností; jednotlivé stupně se učí postupně, bez povinné specializace. Kliknutím na kartu utratíš body, pokud jich máš dost. Nápověda ukazuje aktuální bonus, další stupeň a cenu. Po přechodu na Výbavu zůstávají všechny předměty v příslušných slotech. Dovedností se nelze učit v menu bez přívěsku.

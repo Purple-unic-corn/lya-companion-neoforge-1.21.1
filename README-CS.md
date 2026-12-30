@@ -25,3 +25,5 @@ Verze 2.1.0 „Domov pro Lyu“ přidává získání mazlíčka v survivalu, un
 Verze 2.1.1: GNU GPLv3 (GPL-3.0-only) pro vlastní mod a grafiku, bez herních změn.
 
 Verze 2.2.0 přidává vlastní záložku 19 advancementů, bez změny dosavadního postupu hráčů.
+
+Verze 2.3.0: povelové kolečko G, hlídání, návrat domů, aport a nové přirozené reakce.

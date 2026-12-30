@@ -34,7 +34,12 @@ final class LyaIdleGoal extends Goal {
     @Override public void tick(){
         if(!canContinueToUse()) return;
         if(--remaining<=0){
-            if(dog.idlePose()==LyaEntity.IDLE_REST) sniff(); else rest();
+            switch(dog.idlePose()){
+                case LyaEntity.IDLE_REST -> {dog.setIdlePose(LyaEntity.IDLE_STRETCH);remaining=40;}
+                case LyaEntity.IDLE_STRETCH -> sniff();
+                case LyaEntity.IDLE_SNIFF -> {dog.getNavigation().stop();dog.setIdlePose(LyaEntity.IDLE_TILT);remaining=45;}
+                default -> rest();
+            }
         }
         if(dog.idlePose()!=LyaEntity.IDLE_SNIFF) return;
         if(--retryPath>0) return;

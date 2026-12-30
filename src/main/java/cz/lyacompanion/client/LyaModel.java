@@ -76,6 +76,12 @@ public final class LyaModel extends HierarchicalModel<LyaEntity> {
             leftBack.z=5.0f;rightBack.z=5.0f;
             leftBack.xRot=1.38f;rightBack.xRot=1.38f;
             leftBack.zRot=-.15f;rightBack.zRot=.15f;
+        }else if(e.idlePose()==LyaEntity.IDLE_STRETCH){
+            // A natural play-bow stretch: chest low, rear upright and forepaws extended.
+            body.y=15.5f;body.xRot=-.28f;head.y=13.0f;head.xRot=.24f;
+            leftFront.y=19.5f;rightFront.y=19.5f;
+            leftFront.xRot=-1.05f;rightFront.xRot=-1.05f;
+            leftBack.xRot=.18f;rightBack.xRot=.18f;
         }else{
             float s=Mth.cos(limbSwing*0.6662F)*1.3F*limbSwingAmount;
             leftFront.xRot=s; rightBack.xRot=s;
@@ -85,7 +91,11 @@ public final class LyaModel extends HierarchicalModel<LyaEntity> {
                 head.y=10.4f+Mth.sin(age*.45f)*.28f;
                 head.xRot=.55f+Mth.sin(age*.33f)*.10f;
                 head.yRot=Mth.sin(age*.16f)*.30f;
-            }else if(limbSwingAmount<.05F) head.zRot=Mth.sin(age*0.06F)*0.035F;
+            }else if(e.idlePose()==LyaEntity.IDLE_TILT){head.zRot=.25f*Mth.sin(age*.12f);head.xRot=-.12f;}
+            else if(limbSwingAmount<.05F) head.zRot=Mth.sin(age*0.06F)*0.035F;
+        }
+        if(e.happyPose()&&limbSwingAmount<.15f&&e.idlePose()!=LyaEntity.IDLE_REST){
+            head.zRot=.20f*Mth.sin(age*.28f);head.xRot-=.10f;
         }
     }
 }

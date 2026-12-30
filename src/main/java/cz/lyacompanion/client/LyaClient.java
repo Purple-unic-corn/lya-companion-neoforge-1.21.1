@@ -27,6 +27,7 @@ public final class LyaClient {
     public static final ModelLayerLocation LAYER=new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"lya"),"main");
     private static final KeyMapping CHARM_KEY=new KeyMapping("key.lyacompanion.charm",KeyConflictContext.IN_GAME,InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_R,"key.categories.lyacompanion");
     private static final KeyMapping SEARCH_KEY=new KeyMapping("key.lyacompanion.search",KeyConflictContext.IN_GAME,KeyModifier.SHIFT,InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_R,"key.categories.lyacompanion");
+    private static final KeyMapping ORDER_KEY=new KeyMapping("key.lyacompanion.orders",KeyConflictContext.IN_GAME,InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_G,"key.categories.lyacompanion");
     private static final KeyMapping INVENTORY_KEY=new KeyMapping("key.lyacompanion.inventory",KeyConflictContext.IN_GAME,InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_B,"key.categories.lyacompanion");
     public LyaClient(IEventBus bus) {
         bus.addListener(this::layers);
@@ -39,10 +40,18 @@ public final class LyaClient {
         NeoForge.EVENT_BUS.addListener(this::keyTick);
         NeoForge.EVENT_BUS.addListener(LyaWarningRenderer::render);
     }
-    private void keys(RegisterKeyMappingsEvent event){event.register(CHARM_KEY);event.register(SEARCH_KEY);event.register(INVENTORY_KEY);}
+    private void keys(RegisterKeyMappingsEvent event){event.register(CHARM_KEY);event.register(SEARCH_KEY);event.register(INVENTORY_KEY);event.register(ORDER_KEY);}
     private void keyTick(ClientTickEvent.Post event){
         Minecraft mc=Minecraft.getInstance();
         boolean canSend=mc.player!=null && mc.getConnection()!=null && mc.screen==null;
+        while(ORDER_KEY.consumeClick()){
+            if(!canSend||!ORDER_KEY.isDown()||mc.level==null)continue;
+            var dogs=mc.level.getEntitiesOfClass(LyaEntity.class,mc.player.getBoundingBox().inflate(24),
+                d->d.isAlive()&&mc.player.getUUID().equals(d.getOwnerUUID())&&d.distanceToSqr(mc.player)<=24*24);
+            var dog=dogs.stream().min(java.util.Comparator.comparingDouble(mc.player::distanceToSqr)).orElse(null);
+            if(dog==null)mc.player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.lyacompanion.call_first"),true);
+            else {mc.setScreen(new LyaOrderScreen(ORDER_KEY,dog));canSend=false;}
+        }
         while(INVENTORY_KEY.consumeClick()) if(canSend) PacketDistributor.sendToServer(new cz.lyacompanion.LyaInventoryPayload());
         boolean searched=false;
         while(SEARCH_KEY.consumeClick()){

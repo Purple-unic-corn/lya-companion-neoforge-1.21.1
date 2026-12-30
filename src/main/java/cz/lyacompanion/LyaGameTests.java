@@ -364,8 +364,12 @@ public final class LyaGameTests {
         goal.start();
         h.assertTrue(dog.idlePose()==LyaEntity.IDLE_REST&&!dog.isOrderedToSit(),"Relaxation permanently changed sit command");
         h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.REST),"Natural rest did not award advancement");
-        for(int i=0;i<245&&dog.idlePose()!=LyaEntity.IDLE_SNIFF;i++) goal.tick();
-        h.assertTrue(dog.idlePose()==LyaEntity.IDLE_SNIFF,"Rest did not alternate with sniff");
+        for(int i=0;i<245&&dog.idlePose()!=LyaEntity.IDLE_STRETCH;i++) goal.tick();
+        h.assertTrue(dog.idlePose()==LyaEntity.IDLE_STRETCH,"Rest did not transition to stretch");
+        for(int i=0;i<45&&dog.idlePose()!=LyaEntity.IDLE_SNIFF;i++)goal.tick();
+        h.assertTrue(dog.idlePose()==LyaEntity.IDLE_SNIFF,"Stretch did not transition to sniff");
+        for(int i=0;i<185&&dog.idlePose()!=LyaEntity.IDLE_TILT;i++)goal.tick();
+        h.assertTrue(dog.idlePose()==LyaEntity.IDLE_TILT,"Sniff did not transition to tilt");
         var path=dog.getNavigation().getPath();
         if(path!=null) h.assertTrue(p.distanceToSqr(Vec3.atBottomCenterOf(path.getTarget()))<=9,"Sniff target too far from owner");
         p.setPos(p.getX()+.2,p.getY(),p.getZ());
@@ -733,5 +737,126 @@ public final class LyaGameTests {
         var saved=p.saveWithoutId(new net.minecraft.nbt.CompoundTag());p.load(saved);
         h.assertTrue(LyaAdvancements.has(p,LyaAdvancements.Milestone.MASTERIES)&&!LyaAdvancements.has(p,LyaAdvancements.Milestone.RARE),"Lost evidence after save/load");
         h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void orderAuthorizationAndStay(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        h.assertTrue(!LyaOrderPayload.activate(p,LyaOrder.STAY.ordinal()),"No equipped charm accepted");
+        var other=player(h);LyaState.adopt(other);LyaState.summon(other);
+        var otherCharm=LyaCharmBinding.issue(other);
+        p.setData(LyaMod.CHARM_EQUIPMENT,otherCharm);
+        h.assertTrue(!LyaOrderPayload.activate(p,LyaOrder.STAY.ordinal()),"Foreign charm accepted");
+        p.setData(LyaMod.CHARM_EQUIPMENT,LyaCharmBinding.issue(p));
+        h.assertTrue(!LyaOrderPayload.activate(p,99),"Invalid order accepted");
+        h.assertTrue(LyaOrderPayload.activate(p,LyaOrder.STAY.ordinal())&&dog.isOrderedToSit()&&dog.currentOrder()==LyaOrder.STAY,"Stay order failed");
+        h.assertTrue(!LyaOrderPayload.activate(p,LyaOrder.FOLLOW.ordinal()),"Packet cooldown bypassed");
+        LyaState.data(p).remove("NextOrderPacket");
+        h.assertTrue(LyaOrderPayload.activate(p,LyaOrder.FOLLOW.ordinal())&&!dog.isOrderedToSit()&&dog.currentOrder()==LyaOrder.FOLLOW,"Follow order failed");
+        h.assertTrue(LyaState.active(other).currentOrder()==LyaOrder.FOLLOW,"Altered foreign companion");
+        LyaState.store(other);LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void orderGuardAndRecall(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        h.assertTrue(dog.orders().command(p,LyaOrder.GUARD)&&LyaOrders.parked(p),"Guard did not persist");
+        var guard=new LyaOrders(dog);guard.restore(p);
+        h.assertTrue(guard.mode()==LyaOrder.GUARD,"Guard reload lost order");
+        var zombie=net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
+        zombie.setPos(dog.getX()+4,dog.getY(),dog.getZ());
+        h.assertTrue(guard.allowsTarget(zombie),"Guard refused nearby target");
+        zombie.setPos(dog.getX()+12,dog.getY(),dog.getZ());
+        h.assertTrue(!guard.allowsTarget(zombie),"Guard chased beyond area");
+        LyaGear.setStance(p,LyaGear.PEACEFUL);dog.setTarget(zombie);
+        h.assertTrue(dog.getTarget()==null,"Guard ignored peaceful stance");
+        var id=dog.getUUID();p.tickCount=200;LyaState.data(p).putLong("LastSpawn",LyaState.now(p)-200);
+        Vec3 original=p.position();
+        p.setPos(p.getX()+80,p.getY(),p.getZ());LyaState.tick(p);
+        h.assertTrue(LyaState.current(p,dog)&&dog.getUUID().equals(id),"Guard was teleported to owner");
+        p.setPos(original.x,original.y,original.z);
+        LyaState.store(p);
+        h.assertTrue(!LyaOrders.parked(p),"Recall failed to clear guard");
+        h.assertTrue(LyaState.summon(p)&&!LyaState.active(p).isOrderedToSit(),"Recall did not resume following");
+        LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void orderHome(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        h.assertTrue(!dog.orders().command(p,LyaOrder.HOME),"Accepted missing home");
+        BlockPos bed=h.absolutePos(new BlockPos(2,1,2));
+        h.getLevel().setBlockAndUpdate(bed,LyaMod.PET_BED.get().defaultBlockState());
+        LyaState.setBed(p,h.getLevel(),bed);
+        Vec3 at=Vec3.atBottomCenterOf(bed).add(0,.32,0);dog.setPos(at.x,at.y,at.z);
+        h.assertTrue(dog.orders().command(p,LyaOrder.HOME),"Reachable own home refused");
+        dog.orders().tickFor(p);
+        h.assertTrue(dog.isOrderedToSit()&&dog.currentOrder()==LyaOrder.HOME&&LyaOrders.parked(p),"Did not stay at home");
+        h.assertTrue(dog.orders().command(p,LyaOrder.FOLLOW)&&!LyaOrders.parked(p)&&!dog.isOrderedToSit(),"Cannot leave home");
+        LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void orderFetchNoDuplication(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        dog.setPos(p.getX()+1,p.getY(),p.getZ());
+        var other=player(h);
+        var item=new net.minecraft.world.entity.item.ItemEntity(h.getLevel(),dog.getX(),dog.getY(),dog.getZ(),new ItemStack(net.minecraft.world.item.Items.STICK,3));
+        item.setThrower(other);item.setNoPickUpDelay();
+        h.getLevel().addFreshEntity(item);
+        h.assertTrue(!LyaOrders.ownDrop(p,item)&&!dog.orders().pickUp(p,item),"Picked up other player's item");
+        item.setThrower(p);item.setTarget(other.getUUID());
+        h.assertTrue(!dog.orders().pickUp(p,item),"Picked up reserved item");
+        item.setTarget(null);
+        new LyaGear(p).setItem(LyaGear.MOUTH,new ItemStack(net.minecraft.world.item.Items.TORCH));
+        h.assertTrue(!dog.orders().command(p,LyaOrder.FETCH)&&!dog.orders().pickUp(p,item),"Fetch overwrote torch");
+        new LyaGear(p).setItem(LyaGear.MOUTH,ItemStack.EMPTY);
+        h.assertTrue(dog.orders().command(p,LyaOrder.FETCH),"Own dropped item was not found");
+        dog.orders().tickFor(p);
+        h.assertTrue(item.getItem().getCount()==2&&new LyaGear(p).getItem(LyaGear.MOUTH).is(net.minecraft.world.item.Items.STICK),"Did not take exactly one real item");
+        dog.orders().tickFor(p);
+        h.assertTrue(new LyaGear(p).getItem(LyaGear.MOUTH).isEmpty()&&p.getInventory().countItem(net.minecraft.world.item.Items.STICK)==1,"Fetch did not return one item");
+        h.assertTrue(!dog.orders().giveBack(p)&&item.getItem().getCount()==2,"Duplicated fetched item");
+        item.discard();LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void orderFetchFullInventoryAndRecall(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        dog.setPos(p.getX()+1,p.getY(),p.getZ());
+        for(int i=0;i<36;i++)p.getInventory().setItem(i,new ItemStack(net.minecraft.world.item.Items.COBBLESTONE,64));
+        p.getAbilities().instabuild=true; // Creative inventory overflow must not delete the fetched item.
+        var item=new net.minecraft.world.entity.item.ItemEntity(h.getLevel(),dog.getX(),dog.getY(),dog.getZ(),new ItemStack(net.minecraft.world.item.Items.STICK));
+        item.setThrower(p);item.setNoPickUpDelay();h.getLevel().addFreshEntity(item);
+        h.assertTrue(dog.orders().command(p,LyaOrder.FETCH),"Fetch refused real item");
+        dog.orders().tickFor(p);dog.orders().tickFor(p);
+        h.assertTrue(item.isRemoved()&&new LyaGear(p).getItem(LyaGear.MOUTH).is(net.minecraft.world.item.Items.STICK),"Full inventory lost fetched item");
+        LyaState.store(p);h.assertTrue(LyaState.summon(p),"Could not recall after fetching");
+        h.assertTrue(LyaState.active(p).mouthItem().is(net.minecraft.world.item.Items.STICK),"Recall lost fetched item");
+        LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void orderPetReaction(GameTestHelper h){
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        dog.mobInteract(p,InteractionHand.MAIN_HAND);
+        h.assertTrue(dog.happyPose(),"Petting did not trigger happy reaction");
+        var zombie=net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
+        dog.setTarget(zombie);
+        h.assertTrue(!dog.happyPose(),"Combat did not interrupt happy reaction");
+        LyaState.store(p);h.succeed();
+    }
+
+    @GameTest(template="pet_test")
+    public static void wheelDirectionsAndSearchCooldown(GameTestHelper h){
+        h.assertTrue(LyaOrder.fromDirection(0,0)==null&&LyaOrder.fromDirection(10,10)==null&&LyaOrder.fromDirection(Double.NaN,0)==null,"Wheel dead zone failed");
+        int[] xs={0,76,76,0,-76,-76},ys={-69,-31,31,69,31,-31};
+        for(int i=0;i<6;i++)h.assertTrue(LyaOrder.fromDirection(xs[i],ys[i])==LyaOrder.fromId(i),"Wheel points to wrong command");
+        var p=player(h);LyaState.adopt(p);LyaState.summon(p);var dog=LyaState.active(p);
+        LyaState.data(p).putLong("NextSearch",LyaState.now(p)+100);
+        h.assertTrue(!dog.orders().command(p,LyaOrder.SEARCH)&&!dog.guiding(),"Wheel bypassed search cooldown");
+        h.assertTrue(LyaState.data(p).getLong("NextSearch")==LyaState.now(p)+100,"Wheel changed existing cooldown");
+        LyaState.store(p);h.succeed();
     }
 }

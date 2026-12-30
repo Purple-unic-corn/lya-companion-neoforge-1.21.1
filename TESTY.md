@@ -78,3 +78,11 @@ Sestavení a příkaz `build runGameTestServer -x downloadAssets` na Minecraft 1
 - Péče, skutečný příjem potravy/vody, přirozený odpočinek, návrat do pelíšku, počet ušlých bloků, běžné/vzácné nálezy, dovedení až po příchodu majitele, společný boj a ochrana byly ověřeny serverovými testy. Smrt hospodářského zvířete sama bojový milestone nedává a cizí Lya nemůže připsat úspěch jinému majiteli.
 - Ověřeny skutečně odemčené nativní milníky a jejich evidence při migraci dosavadního hráče, včetně zachování levelu, XP a mistrovství. Neprokazatelné historické události se nevymýšlejí.
 - Grafický klient nebyl živě spuštěn. Zkontrolovány zdrojové modelové odkazy na existující PNG, komponenty ikon, nativní záznamy serverového advancement tree a schválené souřadnice. Přiložený vizuální náhled je návrh, nikoli screenshot z reálného klienta.
+
+## Změny 2.3.0 – povelové kolečko a osobnost
+
+- Všech 31 povinných serverových GameTests prošlo včetně sedmi nových testů a rozšířeného testu idle. Navíc ověřeny směry kolečka a mrtvá zóna; neplatná čísla či cizí přívěsek jsou serverem odmítnuté.
+- Hlídání respektuje osmi­blokový dosah a bojový postoj; zůstává uloženo a nepřivolá psa automaticky k vzdálenému majiteli. Domů kontroluje platný dostupný vlastní pelíšek, příchod a návrat k povelu následuj.
+- Aport používá skutečný ItemEntity, který hra připisuje majiteli, a skutečný persistentní slot tlamy. Nevezme předmět připisovaný jinému hráči nebo vyhrazený jinému hráči. Přenáší jeden kus, nepřepíše vybavenou pochodeň, dodá jeden kus bez duplikace a při plném inventáři (včetně kreativního režimu) zachová předmět v tlamě i po přivolání.
+- Pohlazení spustí synchronizovanou radost, boj ji přeruší; idle přechází z ležení přes protažení, čmuchání a naklánění hlavy. Hledání z kolečka neobchází cooldown.
+- Stávajících 24 testů (včetně advancementů a migrace) stále prochází. Grafické ovládání, kresba a animace v reálném klientu zůstávají k ručnímu ověření; návrh není herní screenshot.

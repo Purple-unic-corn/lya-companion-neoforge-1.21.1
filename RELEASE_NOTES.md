@@ -1,3 +1,21 @@
+# Lya Companion 2.3.0 – Commands & Personality
+
+## What's new
+
+- Configurable **G** hold-and-release command wheel in classic Minecraft style: Follow, Stay, Guard, Go Home, Fetch, and Search.
+- Guard within an eight-block radius, respecting the currently selected combat stance.
+- Return to a registered, loaded and reachable bed in the same dimension, up to 64 blocks away.
+- Fetch one actual item attributed to your own drop within eight blocks, with an empty mouth slot. No loot creation, no XP farming, and no loss on a full inventory or recall; the carried item stays in the mouth slot if it cannot be delivered.
+- Happy reactions when petted or reunited, stretching and head tilting during idle cycles.
+- Existing pets, gear, recipes, skills, XP and all 19 vanilla advancements are preserved.
+- English and Czech localization. GNU GPLv3 preserved.
+
+**Minecraft Java 1.21.1 · NeoForge 21.1.269 · Java 21.** Replace the old JAR after backing up your world. Update both client and server in multiplayer.
+
+**31/31 required server GameTests passed.** The live graphical client has not yet been visually verified.
+
+---
+
 # Lya Companion 2.2.0 – Lya's Milestones
 
 ## What's new

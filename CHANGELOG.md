@@ -1,3 +1,11 @@
+# 2.3.0 – Lya's Commands & Personality
+
+- Nastavitelné povelové kolečko na G: následuj, zůstaň, hlídej, domů, přines a hledej. Uvolnění klávesy provede vybraný povel, střed či Escape jej zruší.
+- Hlídání v okruhu osmi bloků respektuje bojový postoj; návrat k dostupnému pelíšku v téže dimenzi do 64 bloků. Hlídání a domov přetrvají uložení; přivolání přívěskem je ukončí.
+- Aport jednoho skutečného předmětu odhozeného majitelem do osmi bloků. Prázdná tlama je nutná, nebere cizí předměty. Při plném inventáři zůstane předmět v tlamě, včetně při schování.
+- Vítání a radost při pohlazení, protažení a naklánění hlavy při nečinnosti. Nebezpečí přeruší odpočinek a aport.
+- Zachovány entity, inventář, dovednosti, 19 advancementů, recepty, model a GNU GPLv3. V multiplayeru aktualizuj obě strany.
+
 # 2.2.0 – Lya's Milestones
 
 - Nativní záložka „Lya Companion“ ve vanilla Advancements s 19 milníky a čtyřmi větvemi: péče, dobrodružství, boj a dovednosti.

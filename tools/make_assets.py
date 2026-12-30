@@ -232,3 +232,7 @@ make_home_assets(r)
 # The native advancement tree and display-only models use the final icon assets.
 from make_advancement_assets import make_advancement_assets
 make_advancement_assets(r)
+
+# Command wheel translations and new pause icon.
+from make_order_assets import make_order_assets
+make_order_assets(a)

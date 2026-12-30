@@ -34,7 +34,9 @@ public final class LyaEntity extends Wolf {
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> BAG=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> STANCE=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> FOOD_LEVEL=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
-    public static final int IDLE_NONE=0, IDLE_REST=1, IDLE_SNIFF=2;
+    public static final int IDLE_NONE=0, IDLE_REST=1, IDLE_SNIFF=2, IDLE_STRETCH=3, IDLE_TILT=4;
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> ORDER=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> HAPPY=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> IDLE_POSE=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> PRESTIGE=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
     private final int[] skillRanks=new int[LyaSkill.values().length];
@@ -47,6 +49,9 @@ public final class LyaEntity extends Wolf {
     private final LyaIdleTracker idleTracker=new LyaIdleTracker();
     private ServerPlayer idleOwner;
     private LyaIdleGoal idleGoal;
+    private LyaOrders orders;
+    private int happyTicks;
+    private boolean wasAway=true;
     private BlockPos lightPosition;
     private BlockPos discovery;
     private BlockPos destination;
@@ -55,7 +60,7 @@ public final class LyaEntity extends Wolf {
 
     @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder){
         super.defineSynchedData(builder);
-        builder.define(MOUTH,ItemStack.EMPTY).define(BAG,false).define(STANCE,LyaGear.NORMAL).define(FOOD_LEVEL,LyaProgress.MAX_FOOD).define(IDLE_POSE,IDLE_NONE).define(PRESTIGE,0);
+        builder.define(MOUTH,ItemStack.EMPTY).define(BAG,false).define(STANCE,LyaGear.NORMAL).define(FOOD_LEVEL,LyaProgress.MAX_FOOD).define(IDLE_POSE,IDLE_NONE).define(PRESTIGE,0).define(ORDER,0).define(HAPPY,false);
     }
     public ItemStack mouthItem(){return entityData.get(MOUTH);}
     public boolean hasSaddlebag(){return entityData.get(BAG);}
@@ -83,6 +88,37 @@ public final class LyaEntity extends Wolf {
     void setIdlePose(int pose){entityData.set(IDLE_POSE,pose);}
     ServerPlayer idleOwner(){return idleOwner;}
     LyaIdleGoal idleGoal(){return idleGoal;}
+    LyaOrders orders(){return orders;}
+    public LyaOrder currentOrder(){
+        LyaOrder order=LyaOrder.fromId(entityData.get(ORDER));
+        return order==null?LyaOrder.FOLLOW:order;
+    }
+    void setOrderDisplay(LyaOrder order){entityData.set(ORDER,order.ordinal());}
+    public boolean happyPose(){return entityData.get(HAPPY);}
+    boolean guiding(){return destination!=null;}
+    void cancelGuide(){
+        if(destination!=null){
+            // Stop the wrapped goal before a new search can assign its destination.
+            for(var wrapped:goalSelector.getAvailableGoals())if(wrapped.getGoal() instanceof GuideGoal&&wrapped.isRunning())wrapped.stop();
+            manualGuide=false;discovery=null;destination=null;
+        }
+    }
+    void wakeForOrder(){wakeIdle();}
+    void happyReaction(){
+        if(level() instanceof ServerLevel){
+            hearts();playSound(SoundEvents.WOLF_AMBIENT,.7f,1.35f);
+            happyTicks=35;entityData.set(HAPPY,true);
+        }
+    }
+    private void greet(ServerPlayer owner){
+        if(owner==null||owner.level()!=level()||distanceToSqr(owner)>64){wasAway=true;return;}
+        if(!wasAway||distanceToSqr(owner)>16||getTarget()!=null||hurtTime>0||isOrderedToSit()||!orders.following())return;
+        wasAway=false;
+        long now=LyaState.now(owner);
+        if(now>=LyaState.data(owner).getLong("NextGreeting")){
+            LyaState.data(owner).putLong("NextGreeting",now+2400);happyReaction();
+        }
+    }
 
     // LivingEntity.doPush calls the other entity's push(this); override both directions.
     // Keep normal block collision, targeting, interaction, and other mob collisions.
@@ -103,7 +139,7 @@ public final class LyaEntity extends Wolf {
         if(!source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY))
             amount*=1-.05f*skill(LyaSkill.ARMOR);
         boolean hurt=super.hurt(source,amount);
-        if(hurt && !level().isClientSide) wakeIdle();
+        if(hurt && !level().isClientSide) {wakeIdle();happyTicks=0;entityData.set(HAPPY,false);}
         return hurt;
     }
 
@@ -111,7 +147,7 @@ public final class LyaEntity extends Wolf {
         return owner!=null&&owner.isAlive()&&!owner.isSpectator()&&owner.level()==level()
             &&distanceToSqr(owner)<16 && isAlive()&&!isOrderedToSit()&&!isInWaterOrBubble()
             &&!isInLava()&&!isOnFire()&&!isLeashed()&&!isPassenger()&&getTarget()==null&&destination==null
-            &&hurtTime==0&&owner.hurtTime==0;
+            &&hurtTime==0&&owner.hurtTime==0&&orders.following();
     }
     boolean canRelax(){return idleTracker.ready()&&safeToRelax(idleOwner);}
     void observeIdle(ServerPlayer owner){
@@ -122,7 +158,7 @@ public final class LyaEntity extends Wolf {
         // Count the owner's inactivity even if Lya briefly wanders or follows back.
         // Combat, danger, explicit sitting and guidance restart the countdown.
         boolean busy=owner.swinging||owner.isUsingItem()||owner.isPassenger()||owner.isSleeping()||owner.hurtTime>0
-            ||hurtTime>0||getTarget()!=null||destination!=null||isOrderedToSit()||isOnFire()||isInWaterOrBubble()||isInLava();
+            ||hurtTime>0||getTarget()!=null||destination!=null||!orders.following()||isOrderedToSit()||isOnFire()||isInWaterOrBubble()||isInLava();
         boolean quiet=idleTracker.observe(owner.position(),owner.getYRot(),owner.getXRot(),owner.getLastActionTime(),busy);
         if((!quiet||!safeToRelax(owner))&&idlePose()!=IDLE_NONE) interruptIdlePose();
     }
@@ -147,12 +183,12 @@ public final class LyaEntity extends Wolf {
         getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(5+skill(LyaSkill.BITE)+Math.max(0,bonus[0]));
     }
     @Override public void setTarget(LivingEntity target){
-        if(target!=null && (stance()==LyaGear.PEACEFUL || target==getOwner() || isAlliedTo(target))) return;
+        if(target!=null && (stance()==LyaGear.PEACEFUL || target==getOwner() || isAlliedTo(target)||orders!=null&&!orders.allowsTarget(target))) return;
         super.setTarget(target);
-        if(target!=null&&!level().isClientSide) wakeIdle();
+        if(target!=null&&!level().isClientSide){wakeIdle();happyTicks=0;entityData.set(HAPPY,false);}
     }
     @Override public boolean canAttack(LivingEntity target){
-        return stance()!=LyaGear.PEACEFUL && target!=getOwner() && !isAlliedTo(target) && super.canAttack(target);
+        return stance()!=LyaGear.PEACEFUL && target!=getOwner() && !isAlliedTo(target) && (orders==null||orders.allowsTarget(target)) && super.canAttack(target);
     }
     private static boolean xpTarget(Entity e){return e instanceof Mob;}
     private static boolean defending(ServerPlayer p,Entity target){
@@ -248,12 +284,23 @@ public final class LyaEntity extends Wolf {
         this.goalSelector.removeAllGoals(g->g instanceof net.minecraft.world.entity.ai.goal.MeleeAttackGoal);
         this.goalSelector.addGoal(5,new LyaMeleeGoal(this));
         this.goalSelector.addGoal(4,new GuideGoal());
-        this.goalSelector.addGoal(6,new net.minecraft.world.entity.ai.goal.FollowOwnerGoal(this,1.15D,4.0F,1.5F));
+        this.goalSelector.removeAllGoals(g->g instanceof net.minecraft.world.entity.ai.goal.FollowOwnerGoal||
+            g instanceof net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal);
+        orders=new LyaOrders(this);
+        this.goalSelector.addGoal(6,orders);
+        this.goalSelector.addGoal(6,new net.minecraft.world.entity.ai.goal.FollowOwnerGoal(this,1.15D,4.0F,1.5F){
+            @Override public boolean canUse(){return orders.following()&&super.canUse();}
+            @Override public boolean canContinueToUse(){return orders.following()&&super.canContinueToUse();}
+        });
+        this.goalSelector.addGoal(8,new net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal(this,1.0){
+            @Override public boolean canUse(){return orders.following()&&super.canUse();}
+            @Override public boolean canContinueToUse(){return orders.following()&&super.canContinueToUse();}
+        });
         this.goalSelector.addGoal(6,new LyaBowlGoal(this));
         idleGoal=new LyaIdleGoal(this);
         this.goalSelector.addGoal(7,idleGoal);
     }
-    private ServerPlayer ownerPlayer() {
+    ServerPlayer ownerPlayer() {
         if(level() instanceof ServerLevel l && getOwnerUUID()!=null) return l.getServer().getPlayerList().getPlayer(getOwnerUUID());
         return null;
     }
@@ -265,7 +312,11 @@ public final class LyaEntity extends Wolf {
             discard(); return;
         }
         if(owner!=null && isAlive() && tickCount%20==0) LyaGear.sync(owner);
-        if(!level().isClientSide){observeIdle(owner);observeWalk(owner);}
+        if(!level().isClientSide){
+            orders.serverTick(owner);observeIdle(owner);observeWalk(owner);
+            if(happyTicks>0&&--happyTicks==0)entityData.set(HAPPY,false);
+            if(tickCount%20==0)greet(owner);
+        }
         if(level() instanceof ServerLevel l && tickCount%2==0) updateLight(l);
         super.tick();
         if(owner==null || !isAlive() || tickCount%20!=0) return;
@@ -283,7 +334,7 @@ public final class LyaEntity extends Wolf {
             d.putLong("NextPrestigeSpark",now+20L*12);
             l.sendParticles(prestigeBadge()>=10?ParticleTypes.END_ROD:ParticleTypes.ENCHANT,getX(),getY()+.8,getZ(),3,.25,.25,.25,.01);
         }
-        if(now>=d.getLong("NextFind") && getTarget()==null && destination==null) {
+        if(orders.following()&&now>=d.getLong("NextFind") && getTarget()==null && destination==null) {
             int rank=skill(LyaSkill.TREASURE),min=LyaSkills.findMin(rank),max=LyaSkills.findMax(rank);
             d.putLong("NextFind", now+20L*(min+random.nextInt(max-min+1)));
             if (random.nextInt(4)==0 && beginSearch(owner)) return;
@@ -291,7 +342,7 @@ public final class LyaEntity extends Wolf {
         }
     }
     private void observeWalk(ServerPlayer owner){
-        if(owner==null||owner.level()!=level()||distanceToSqr(owner)>256||isOrderedToSit()||owner.isPassenger()
+        if(owner==null||owner.level()!=level()||distanceToSqr(owner)>256||!orders.following()||isOrderedToSit()||owner.isPassenger()
             ||owner.isSpectator()||owner.getAbilities().flying||!owner.isAlive()){
             previousWalkPosition=null;walkOwner=null;return;
         }
@@ -359,15 +410,9 @@ public final class LyaEntity extends Wolf {
         if(stack.isEmpty()) {
             if(player instanceof ServerPlayer p) {
                 if(player.isShiftKeyDown()) {
-                    setOrderedToSit(!isOrderedToSit());
-                    setInSittingPose(isOrderedToSit());
-                    setTarget(null); getNavigation().stop();
-                    discovery=null; destination=null;
-                    LyaState.update(p,this);
-                    LyaState.message(p,isOrderedToSit()?"sit":"follow");
-                    if(LyaState.current(p,this))LyaProgress.activity(p,"Command",1,120);
+                    orders.command(p,isOrderedToSit()?LyaOrder.FOLLOW:LyaOrder.STAY);
                 } else {
-                    hearts(); playSound(SoundEvents.WOLF_AMBIENT,0.7F,1.25F);
+                    happyReaction();
                     LyaState.message(p,"petted");
                 }
             }
@@ -412,7 +457,7 @@ public final class LyaEntity extends Wolf {
         wakeIdle();
         long now=LyaState.now(owner);
         CompoundTag d=LyaState.data(owner);
-        if(isOrderedToSit() || getTarget()!=null) { LyaState.message(owner,"search_busy"); return; }
+        if(isOrderedToSit() || getTarget()!=null||!orders.following()||destination!=null) { LyaState.message(owner,"search_busy"); return; }
         if(now<d.getLong("NextSearch")) {
             LyaState.message(owner,"search_cooldown",(d.getLong("NextSearch")-now+19)/20); return;
         }

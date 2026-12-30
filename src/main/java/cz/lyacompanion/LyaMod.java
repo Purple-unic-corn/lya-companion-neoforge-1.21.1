@@ -67,8 +67,9 @@ public final class LyaMod {
     }
 
     private void payloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("7").playToServer(LyaCharmKeyPayload.TYPE,LyaCharmKeyPayload.CODEC,LyaCharmKeyPayload::handle)
-            .playToServer(LyaInventoryPayload.TYPE,LyaInventoryPayload.CODEC,LyaInventoryPayload::handle);
+        event.registrar("8").playToServer(LyaCharmKeyPayload.TYPE,LyaCharmKeyPayload.CODEC,LyaCharmKeyPayload::handle)
+            .playToServer(LyaInventoryPayload.TYPE,LyaInventoryPayload.CODEC,LyaInventoryPayload::handle)
+            .playToServer(LyaOrderPayload.TYPE,LyaOrderPayload.CODEC,LyaOrderPayload::handle);
     }
     private void attributes(EntityAttributeCreationEvent event) {
         event.put(LYA.get(), LyaEntity.createLyaAttributes().build());

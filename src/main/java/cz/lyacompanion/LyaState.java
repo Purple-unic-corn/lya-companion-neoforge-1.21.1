@@ -161,6 +161,8 @@ final class LyaState {
         CompoundTag d=data(p);
         LyaEntity dog=active(p);
         if(dog!=null) update(p,dog);
+        if(LyaOrders.parked(p)) d.putBoolean("Sitting",false);
+        LyaOrders.clearPersisted(p);
         d.putInt("State",STORED);
         d.remove("Entity");
         if(dog!=null) dog.discard();
@@ -180,6 +182,7 @@ final class LyaState {
     static void died(ServerPlayer p,LyaEntity dog) {
         if(!current(p,dog)) return;
         CompoundTag d=data(p);
+        LyaOrders.clearPersisted(p);
         d.putInt("State",RESTING);
         d.remove("Entity");
         d.putFloat("Health",LyaSkills.maxHealth(p));
@@ -213,7 +216,7 @@ final class LyaState {
             d.putInt("State",STORED);
             message(p,"recovered");
         }
-        if(d.getInt("State")!=ACTIVE || d.getBoolean("Sitting") || now(p)-d.getLong("LastSpawn")<100 || p.tickCount<100) return;
+        if(d.getInt("State")!=ACTIVE || LyaOrders.parked(p) || d.getBoolean("Sitting") || now(p)-d.getLong("LastSpawn")<100 || p.tickCount<100) return;
         LyaEntity dog=active(p);
         if(dog==null || dog.level()!=p.level() || dog.distanceToSqr(p)>64*64) {
             // Let the authoritative owner record retire the previous UUID, including unloaded copies.

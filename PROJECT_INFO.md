@@ -2,10 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Name | Lya Companion |
-| Repository | Purple-unic-corn/lya-companion-neoforge-1.21.1 |
+| Name | Lya - Dog Companion |
+| Repository | Purple-unic-corn/lya-dog-companion-neoforge-1.21.1 |
 | Mod ID | lyacompanion |
 | Project version | 2.4.0 |
+| New build filename | lyadogcompanion-&lt;version&gt;.jar |
+| Persistent mod ID | lyacompanion |
 | Minecraft | Java Edition 1.21.1 |
 | Loader | NeoForge 21.1.269 |
 | Language | Java 21 |

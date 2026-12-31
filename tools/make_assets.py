@@ -103,7 +103,7 @@ write_json(a/'models/item/pet_bed.json',{'parent':'lyacompanion:block/pet_bed'})
 write_json(r/'data/lyacompanion/recipe/pet_bed.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':['W W','WWW','PPP'],'key':{'W':{'tag':'minecraft:wool'},'P':{'tag':'minecraft:planks'}},'result':{'id':'lyacompanion:pet_bed','count':1}})
 write_json(r/'data/lyacompanion/loot_table/blocks/pet_bed.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':'lyacompanion:pet_bed'}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
 labels={
-'itemGroup.lyacompanion':('Lya – companion','Lya – parťačka'),
+'itemGroup.lyacompanion':('Lya - Dog Companion','Lya - Dog Companion'),
 'entity.lyacompanion.lya':('Lya','Lya'),
 'item.lyacompanion.lya_egg':('Lya’s spawn egg','Lyino spawnovací vajíčko'),
 'item.lyacompanion.lya_charm':('Lya’s paw charm','Lyin přívěsek s tlapkou'),
@@ -135,7 +135,7 @@ labels={
 'message.lyacompanion.found_place':('Lya found something at %s, %s, %s!','Lya našla něco zajímavého na %s, %s, %s!')
 }
 labels.update({
-'key.categories.lyacompanion':('Lya Companion','Lya – parťačka'),
+'key.categories.lyacompanion':('Lya - Dog Companion','Lya - Dog Companion'),
 'key.lyacompanion.charm':('Summon / put away Lya','Přivolat / schovat Lyu'),
 'key.lyacompanion.search':('Ask Lya to search','Povel hledej'),
 'message.lyacompanion.slot_empty':('Equip Lya’s paw charm in the paw slot first.','Nejdřív vlož Lyin přívěsek do slotu s tlapkou.'),

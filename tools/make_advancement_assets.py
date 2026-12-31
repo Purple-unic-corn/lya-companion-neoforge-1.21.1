@@ -4,7 +4,7 @@ import json
 
 PLAN=Path(__file__).with_name('advancement_plan.json')
 EN={
- 'root':('Lya Companion','First steps: craft a dormant pendant.'),
+ 'root':('Lya - Dog Companion','First steps: craft a dormant pendant.'),
  'home_for_lya':('A Home for Lya','Prepare a bed, food and water and welcome Lya.'),
  'first_feed':('Bon Appétit!','Feed Lya for the first time.'),
  'first_drink':('Cheers!','Lya drinks from a water bowl for the first time.'),

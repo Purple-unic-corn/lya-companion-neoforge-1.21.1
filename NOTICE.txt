@@ -1,4 +1,4 @@
-Lya Companion
+Lya - Dog Companion (formerly Lya Companion)
 Copyright (c) 2026 Purple-unic-corn
 
 The original Lya Companion source code, models, textures, custom icons and

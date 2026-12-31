@@ -1,11 +1,11 @@
 {
-  "title": "Lya Companion",
+  "title": "Lya - Dog Companion",
   "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
   "existingAdvancement": "home_for_lya",
   "nodes": [
     {
       "id": "root",
-      "title": "Lya Companion",
+      "title": "Lya - Dog Companion",
       "label": "První krok",
       "description": "První krok: vyrob neaktivní přívěsek.",
       "parent": null,
@@ -251,5 +251,5 @@
       "sample_obtained": false
     }
   ],
-  "note": "Design preview; displayed earned states are illustrative. První krok is the root description/milestone; native tab title uses Lya Companion. Native frame positions calculated as depth×28 and row×27."
+  "note": "Design preview; displayed earned states are illustrative. První krok is the root description/milestone; native tab title uses Lya - Dog Companion. Native frame positions calculated as depth×28 and row×27."
 }

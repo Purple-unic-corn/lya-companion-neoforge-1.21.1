@@ -1,10 +1,10 @@
-# Lya Companion 🐾 - Complete Guide
+# Lya - Dog Companion 🐾 - Complete Guide
 
 **A loyal, fluffy red merle Australian Shepherd companion for Minecraft Java Edition 1.21.1 (NeoForge).**
 
-[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.4.0](https://img.shields.io/badge/Version-2.4.0-blue)](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
+[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.4.0](https://img.shields.io/badge/Version-2.4.0-blue)](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
 
-[Download the latest JAR](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest) • [Installation](INSTALLATION.md) • [Český návod](NÁVOD.md) • [Changelog](CHANGELOG.md)
+[Download the latest JAR](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest) • [Installation](INSTALLATION.md) • [Český návod](NÁVOD.md) • [Changelog](CHANGELOG.md)
 
 ![Lya red merle model preview](Lya-model-nahled.png)
 
@@ -12,7 +12,7 @@
 
 ## 🐶 Overview
 
-Lya Companion adds one personal dog companion per player. Lya follows and protects her owner, learns skills, searches for treasure and can travel inside her pendant. Create a cozy home with a dog bed and two refillable bowls to welcome her in Survival.
+Lya - Dog Companion adds one personal dog companion per player. Lya follows and protects her owner, learns skills, searches for treasure and can travel inside her pendant. Create a cozy home with a dog bed and two refillable bowls to welcome her in Survival.
 
 ### Key features
 
@@ -28,9 +28,13 @@ Lya Companion adds one personal dog companion per player. Lya follows and protec
 
 ---
 
+## Project name
+
+Lya Companion has been renamed **Lya - Dog Companion**. New builds use the `lyadogcompanion-<version>.jar` filename; existing published release assets keep their original names. The internal mod ID remains `lyacompanion` for compatibility with existing worlds and saves.
+
 ## 🚀 Quick Start
 
-1. Download `lyacompanion-2.4.0.jar` from [Releases](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/releases/latest).
+1. Download `lyacompanion-2.4.0.jar` from [Releases](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest).
 2. Install Minecraft Java 1.21.1 with NeoForge 21.1.269.
 3. Place the JAR in the instance's `mods/` directory.
 4. Launch Minecraft and open a world.
@@ -41,7 +45,7 @@ Lya Companion adds one personal dog companion per player. Lya follows and protec
     └── lyacompanion-2.4.0.jar
 ```
 
-**Updating?** Back up your world, close Minecraft and remove the old Lya Companion JAR before installing the new one. On multiplayer, use the same mod version on the server and each client.
+**Updating?** Back up your world, close Minecraft and remove the old Lya - Dog Companion JAR before installing the new one. On multiplayer, use the same mod version on the server and each client.
 
 ## 🏠 Obtain Lya in Survival
 
@@ -148,7 +152,7 @@ The skill tree has four independent branches: Combat, Defense, Support and Explo
 
 ## 🏆 Advancements
 
-Lya Companion has its own native Minecraft Advancements tab. Craft a dormant pendant to open the tab, then welcome Lya and follow four branches.
+Lya - Dog Companion has its own native Minecraft Advancements tab. Craft a dormant pendant to open the tab, then welcome Lya and follow four branches.
 
 ![Lya advancement design](design/Lya-advancementy-navrh.png)
 
@@ -190,7 +194,7 @@ Not a Forge, Fabric, Bedrock, or KubeJS addon.
 - **Lya does not appear:** check the bed's ownership, room above it and both filled bowls within two blocks. Use the dormant pendant directly on the bed; the game displays the missing condition.
 - **R or B does not work:** check the pendant slot, ownership and keybindings. A replaced pendant is no longer valid.
 - **Bowl won't fill:** the bowl may already contain the other type or all four portions. Empty it first if you need to change its contents.
-- **Game will not start:** use NeoForge for Minecraft 1.21.1, Java 21 and exactly one Lya Companion JAR in that instance. Check `logs/latest.log` and the crash report.
+- **Game will not start:** use NeoForge for Minecraft 1.21.1, Java 21 and exactly one Lya - Dog Companion JAR in that instance. Check `logs/latest.log` and the crash report.
 
 ## ✅ Verification
 
@@ -235,7 +239,7 @@ design/                     # GUI design references
 
 - **2.4.0** — Targeted tracking, category and exact-target choices, rank locks and scent particles.
 - **2.3.0** — Command wheel, guard, return home, fetch and richer idle reactions.
-- **2.2.0** — Native Lya Companion tab and 19 advancements.
+- **2.2.0** — Native Lya - Dog Companion tab and 19 advancements.
 - **2.1.1** — GNU GPLv3 licensing for the original mod and artwork (no gameplay changes).
 - **2.1.0** — A Home for Lya: Survival adoption, bowls and pendant recovery.
 - **2.0.1** — Custom 32px icons and vanilla-style skill tree.
@@ -251,10 +255,10 @@ See [CHANGELOG.md](CHANGELOG.md) for all changes and [RELEASE_NOTES.md](RELEASE_
 
 ## 📜 License
 
-The original Lya Companion code and custom artwork are licensed under the [GNU General Public License version 3](LICENSE) (GPL-3.0-only). Original NeoForge template files retain their separate [MIT license](TEMPLATE_LICENSE.txt). See [NOTICE](NOTICE.txt) for third-party acknowledgements. This independent fan-made mod is not affiliated with Mojang or Microsoft.
+The original Lya - Dog Companion code and custom artwork are licensed under the [GNU General Public License version 3](LICENSE) (GPL-3.0-only). Original NeoForge template files retain their separate [MIT license](TEMPLATE_LICENSE.txt). See [NOTICE](NOTICE.txt) for third-party acknowledgements. This independent fan-made mod is not affiliated with Mojang or Microsoft.
 
 ## 🤝 Feedback
 
-Report bugs and suggestions in [Issues](https://github.com/Purple-unic-corn/lya-companion-neoforge-1.21.1/issues). Please include your Minecraft, NeoForge and mod versions, steps to reproduce, and any relevant sanitized log excerpt.
+Report bugs and suggestions in [Issues](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/issues). Please include your Minecraft, NeoForge and mod versions, steps to reproduce, and any relevant sanitized log excerpt.
 
 **Current version:** 2.4.0 • **Development status:** Active development

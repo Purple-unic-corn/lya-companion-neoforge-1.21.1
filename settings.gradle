@@ -5,4 +5,4 @@ pluginManagement {
         mavenCentral()
     }
 }
-rootProject.name = 'LyaCompanion'
+rootProject.name = 'lyadogcompanion'

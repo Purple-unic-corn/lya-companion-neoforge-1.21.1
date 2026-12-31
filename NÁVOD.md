@@ -3,6 +3,10 @@
 Samostatný mod pro **NeoForge řady 21.1.x**, bez dalších modů. Testovaný vývojový build: NeoForge 21.1.269.
 Lya je australská ovčačka red merle, má hnědé oči, huňatou náprsenku a nemá ocásek. Její model i pixelová textura jsou vlastní.
 
+## Název modu
+
+Nový název: **Lya - Dog Companion**. Nově sestavené JARy mají název `lyadogcompanion-<verze>.jar`. Starší vydání zůstávají pod původními názvy. Interní ID `lyacompanion` je zachováno kvůli kompatibilitě se světy.
+
 ## Instalace
 1. Použij Minecraft Java 1.21.1 s NeoForge 21.1.x a Java 21.
 2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyacompanion-2.4.0.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
@@ -180,7 +184,7 @@ Vlastní mod včetně kódu a vlastní grafiky je nyní pod GNU GPLv3 (GPL-3.0-o
 
 ## Advancementy Lyi (2.2.0)
 
-V Minecraft Advancements (obvykle klávesa L) se objeví vlastní záložka **Lya Companion** po vyrobení neaktivního přívěsku nebo získání Lyi. Klasické ikony a rámečky ukazují odemčené a dosud neodemčené milníky; název a popis zobrazí najetí na ikonu. Další uzly se odhalují podle standardního chování vanilla advancementů.
+V Minecraft Advancements (obvykle klávesa L) se objeví vlastní záložka **Lya - Dog Companion** po vyrobení neaktivního přívěsku nebo získání Lyi. Klasické ikony a rámečky ukazují odemčené a dosud neodemčené milníky; název a popis zobrazí najetí na ikonu. Další uzly se odhalují podle standardního chování vanilla advancementů.
 
 | Větev | Milník | Podmínka |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Lya Companion
+# Lya - Dog Companion
 
 A friendly red merle Australian Shepherd that joins your Minecraft adventures.
 

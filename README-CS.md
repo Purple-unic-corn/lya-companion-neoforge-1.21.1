@@ -1,4 +1,4 @@
-# Lya Companion
+# Lya - Dog Companion
 
 Vlastní australská ovčačka red merle pro Minecraft Java Edition 1.21.1 a NeoForge. Návod k instalaci a ovládání: [NÁVOD.md](NÁVOD.md).
 

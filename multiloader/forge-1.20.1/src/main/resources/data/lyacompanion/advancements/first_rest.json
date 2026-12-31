@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "item": "lyacompanion:lya_charm",
+      "nbt": "{CustomModelData:22004}"
+    },
+    "title": {
+      "translate": "advancement.lyacompanion.first_rest.title"
+    },
+    "description": {
+      "translate": "advancement.lyacompanion.first_rest.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "parent": "lyacompanion:first_drink"
+}

@@ -1,0 +1,158 @@
+{
+  "width": 288,
+  "height": 224,
+  "tab": "skills",
+  "sample": {
+    "level": 14,
+    "xp": 17,
+    "xpRequired": 35,
+    "points": 3,
+    "spent": 11,
+    "unlockedRanks": 9
+  },
+  "branchColumns": [
+    {
+      "name": "BOJ",
+      "color": "#777777",
+      "nodes": [
+        {
+          "label": "Kousnutí",
+          "icon": "bite",
+          "previewRank": 2
+        },
+        {
+          "label": "Rychlost\nútoku",
+          "icon": "swiftness",
+          "previewRank": 1
+        },
+        {
+          "label": "Kritický\nzásah",
+          "icon": "critical",
+          "previewRank": 0
+        },
+        {
+          "label": "Obranný\ninstinkt",
+          "icon": "guard",
+          "previewRank": 0
+        }
+      ]
+    },
+    {
+      "name": "OCHRANA",
+      "color": "#777777",
+      "nodes": [
+        {
+          "label": "Zdraví",
+          "icon": "health",
+          "previewRank": 2
+        },
+        {
+          "label": "Regenerace",
+          "icon": "regen",
+          "previewRank": 1
+        },
+        {
+          "label": "Odolnost",
+          "icon": "armor",
+          "previewRank": 0
+        },
+        {
+          "label": "Zotavení",
+          "icon": "bed",
+          "previewRank": 0
+        }
+      ]
+    },
+    {
+      "name": "PODPORA",
+      "color": "#777777",
+      "nodes": [
+        {
+          "label": "Léčení",
+          "icon": "heal",
+          "previewRank": 1
+        },
+        {
+          "label": "Rychlost",
+          "icon": "speed",
+          "previewRank": 1
+        },
+        {
+          "label": "Štěstí",
+          "icon": "luck",
+          "previewRank": 0
+        },
+        {
+          "label": "Ochrana\nhráče",
+          "icon": "resist",
+          "previewRank": 0
+        }
+      ]
+    },
+    {
+      "name": "PRŮZKUM",
+      "color": "#777777",
+      "nodes": [
+        {
+          "label": "Dosah",
+          "icon": "range",
+          "previewRank": 1
+        },
+        {
+          "label": "Poklady",
+          "icon": "chest",
+          "previewRank": 0
+        },
+        {
+          "label": "Vzácnost",
+          "icon": "gem",
+          "previewRank": 0
+        },
+        {
+          "label": "Hledání",
+          "icon": "timer",
+          "previewRank": 0
+        }
+      ]
+    }
+  ],
+  "node": {
+    "width": 64,
+    "height": 29,
+    "x": 8,
+    "y": 73,
+    "columnGap": 5,
+    "rowGap": 3
+  },
+  "rankCosts": [
+    1,
+    2,
+    3
+  ],
+  "prestigeUnlockSpent": 96,
+  "prestigeUnlockRanks": 48,
+  "prestigePointEveryLevels": 10,
+  "palette": {
+    "panel": "#c6c6c6",
+    "slot": "#8b8b8b",
+    "card": "#c6c6c6",
+    "locked": "#b8b8b8",
+    "hover": "#dddddd",
+    "rank": "#80ba3a"
+  },
+  "experienceBar": {
+    "background": "minecraft:hud/experience_bar_background",
+    "progress": "minecraft:hud/experience_bar_progress",
+    "x": 8,
+    "y": 41,
+    "width": 182,
+    "height": 5,
+    "level": "green outlined at center, 11 px above"
+  },
+  "assets": {
+    "resolution": 32,
+    "source": "tools/custom_icons",
+    "buttonSize": 18,
+    "skillIconSize": 16
+  }
+}

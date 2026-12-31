@@ -1,0 +1,17 @@
+{
+  "platform": "neoforge-1.21.1",
+  "jar": "lyadogcompanion-2.5.3.jar",
+  "bytes": 400681,
+  "sha256": "a3b5f4dd6ee49487d2e8100221c7fa82d897610a3353d39a6840e7ac15de6f93",
+  "metadata_and_assets_ok": true,
+  "mod_id": "lyacompanion",
+  "mod_version": "2.5.3",
+  "declared_minecraft": "[1.21.1]",
+  "common_asset_count": 136,
+  "common_asset_identical": 136,
+  "datapack_resources_present": 33,
+  "core_classes_present": 15,
+  "errors": [],
+  "notices": [],
+  "scope": "Static JAR checks only; separate server/client validation required."
+}

@@ -1,0 +1,17 @@
+{
+  "platform": "forge-1.20.1",
+  "jar": "lyadogcompanion-2.5.3-forge-1.20.1-alpha.jar",
+  "bytes": 408566,
+  "sha256": "99410e4cace9db19c7e6a6d2f5d9206b2421c9f6d43a1c2c7edb2a8c099eae97",
+  "metadata_and_assets_ok": true,
+  "mod_id": "lyacompanion",
+  "mod_version": "2.5.3",
+  "declared_minecraft": "[1.20.1]",
+  "common_asset_count": 136,
+  "common_asset_identical": 136,
+  "datapack_resources_present": 33,
+  "core_classes_present": 15,
+  "errors": [],
+  "notices": [],
+  "scope": "Static JAR checks only; separate server/client validation required."
+}

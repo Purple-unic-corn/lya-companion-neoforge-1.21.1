@@ -1,0 +1,8 @@
+Forge 47.4.32 / Minecraft 1.20.1 / Java 17.0.21.1
+Official ForgeGradle build + renameJar + GameTestServer: exit 0.
+First run: 48/49, growthPuppyRecoveryAndEntitySave failed because of Wolf/TamableAnimal health reset after NBT load. Fixed in port; original test retained.
+Final run: 49 GAME TESTS COMPLETE; All 49 required tests passed :); BUILD SUCCESSFUL.
+Source archive SHA-256 fb21da8503a599ff9acb733f7a1e34bce7dd43134075fedbbfb50882e1219538
+JAR SHA-256 99410e4cace9db19c7e6a6d2f5d9206b2421c9f6d43a1c2c7edb2a8c099eae97
+Original full GameTest log SHA-256 28da81e1f20df7608f62b66267e25bb5544fbf17f5eb4fea4c6fc55f30f7e79a
+Client visual/multiplayer and cross-loader save migration not tested.

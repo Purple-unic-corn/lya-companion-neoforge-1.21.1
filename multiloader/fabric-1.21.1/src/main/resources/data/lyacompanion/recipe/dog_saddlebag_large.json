@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "lyacompanion:dog_saddlebag_small"
+    },
+    {
+      "item": "lyacompanion:dog_saddlebag_small"
+    },
+    {
+      "item": "lyacompanion:dog_saddlebag_small"
+    }
+  ],
+  "result": {
+    "id": "lyacompanion:dog_saddlebag",
+    "count": 1
+  }
+}

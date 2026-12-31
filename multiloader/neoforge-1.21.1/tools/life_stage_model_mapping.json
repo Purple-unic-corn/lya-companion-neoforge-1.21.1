@@ -1,0 +1,3720 @@
+{
+  "body": {
+    "puppy": [
+      {
+        "path": "body",
+        "name": "body",
+        "lo": [
+          -3.5,
+          -4,
+          -5
+        ],
+        "size": [
+          7,
+          6,
+          10
+        ],
+        "offset": [
+          0,
+          17,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          0
+        ]
+      },
+      {
+        "path": "body/ruff",
+        "name": "ruff",
+        "lo": [
+          -4,
+          -4,
+          -2.5
+        ],
+        "size": [
+          8,
+          7,
+          5
+        ],
+        "offset": [
+          0,
+          -0.5,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          26
+        ]
+      },
+      {
+        "path": "body/chest_fluff",
+        "name": "chest_fluff",
+        "lo": [
+          -3,
+          -1.5,
+          -1.5
+        ],
+        "size": [
+          6,
+          4,
+          3
+        ],
+        "offset": [
+          0,
+          2,
+          -4.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          43
+        ]
+      },
+      {
+        "path": "body/hip_fluff",
+        "name": "hip_fluff",
+        "lo": [
+          -4,
+          -3,
+          -2.5
+        ],
+        "size": [
+          8,
+          6,
+          5
+        ],
+        "offset": [
+          0,
+          0,
+          3.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          92,
+          0
+        ]
+      },
+      {
+        "path": "body/bag_left",
+        "name": "bag_left",
+        "lo": [
+          -5,
+          -2,
+          -2
+        ],
+        "size": [
+          2,
+          5,
+          6
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          96
+        ]
+      },
+      {
+        "path": "body/bag_right",
+        "name": "bag_right",
+        "lo": [
+          3,
+          -2,
+          -2
+        ],
+        "size": [
+          2,
+          5,
+          6
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          24,
+          96
+        ]
+      },
+      {
+        "path": "body/bag_strap",
+        "name": "bag_strap",
+        "lo": [
+          -4,
+          -4.5,
+          -0.5
+        ],
+        "size": [
+          8,
+          1,
+          2
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          48,
+          96
+        ]
+      },
+      {
+        "path": "head",
+        "name": "head",
+        "lo": [
+          -3.5,
+          -4.5,
+          -3.5
+        ],
+        "size": [
+          7,
+          7,
+          7
+        ],
+        "offset": [
+          0,
+          12,
+          -6.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          56,
+          0
+        ]
+      },
+      {
+        "path": "head/muzzle",
+        "name": "muzzle",
+        "lo": [
+          -2,
+          -0.8,
+          -6.8
+        ],
+        "size": [
+          4,
+          3,
+          4
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          56,
+          18
+        ]
+      },
+      {
+        "path": "head/nose",
+        "name": "nose",
+        "lo": [
+          -1.5,
+          -0.7,
+          -7.7
+        ],
+        "size": [
+          3,
+          2,
+          2
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          80,
+          18
+        ]
+      },
+      {
+        "path": "head/left_ear",
+        "name": "left_ear",
+        "lo": [
+          -1,
+          -3,
+          -1.5
+        ],
+        "size": [
+          3,
+          4,
+          3
+        ],
+        "offset": [
+          2.6,
+          -3.3,
+          0.0
+        ],
+        "rotation": [
+          0.07,
+          0,
+          -0.3
+        ],
+        "uv": [
+          56,
+          32
+        ]
+      },
+      {
+        "path": "head/right_ear",
+        "name": "right_ear",
+        "lo": [
+          -2,
+          -3,
+          -1.5
+        ],
+        "size": [
+          3,
+          4,
+          3
+        ],
+        "offset": [
+          -2.6,
+          -3.3,
+          0
+        ],
+        "rotation": [
+          0.07,
+          0,
+          0.3
+        ],
+        "uv": [
+          72,
+          32
+        ]
+      },
+      {
+        "path": "head/left_ear_tip",
+        "name": "left_ear_tip",
+        "lo": [
+          -1.5,
+          -1,
+          -1.5
+        ],
+        "size": [
+          3,
+          2,
+          3
+        ],
+        "offset": [
+          3.3,
+          -5.7,
+          -0.8
+        ],
+        "rotation": [
+          0.72,
+          0,
+          -0.3
+        ],
+        "uv": [
+          88,
+          32
+        ]
+      },
+      {
+        "path": "head/right_ear_tip",
+        "name": "right_ear_tip",
+        "lo": [
+          -1.5,
+          -1,
+          -1.5
+        ],
+        "size": [
+          3,
+          2,
+          3
+        ],
+        "offset": [
+          -3.3,
+          -5.7,
+          -0.8
+        ],
+        "rotation": [
+          0.72,
+          0,
+          0.3
+        ],
+        "uv": [
+          104,
+          32
+        ]
+      },
+      {
+        "path": "left_front",
+        "name": "left_front",
+        "lo": [
+          -1.5,
+          0,
+          -1.5
+        ],
+        "size": [
+          3,
+          4,
+          3
+        ],
+        "offset": [
+          -2.35,
+          19,
+          -3.6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          64
+        ]
+      },
+      {
+        "path": "left_front/paw",
+        "name": "left_front_paw",
+        "lo": [
+          -1.5,
+          0,
+          -2.5
+        ],
+        "size": [
+          3,
+          2,
+          4
+        ],
+        "offset": [
+          0,
+          3,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          82
+        ]
+      },
+      {
+        "path": "right_front",
+        "name": "right_front",
+        "lo": [
+          -1.5,
+          0,
+          -1.5
+        ],
+        "size": [
+          3,
+          4,
+          3
+        ],
+        "offset": [
+          2.35,
+          19,
+          -3.6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          20,
+          64
+        ]
+      },
+      {
+        "path": "right_front/paw",
+        "name": "right_front_paw",
+        "lo": [
+          -1.5,
+          0,
+          -2.5
+        ],
+        "size": [
+          3,
+          2,
+          4
+        ],
+        "offset": [
+          0,
+          3,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          20,
+          82
+        ]
+      },
+      {
+        "path": "left_back",
+        "name": "left_back",
+        "lo": [
+          -1.5,
+          0,
+          -1.5
+        ],
+        "size": [
+          3,
+          4,
+          3
+        ],
+        "offset": [
+          -2.35,
+          19,
+          4.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          40,
+          64
+        ]
+      },
+      {
+        "path": "left_back/paw",
+        "name": "left_back_paw",
+        "lo": [
+          -1.5,
+          0,
+          -2.5
+        ],
+        "size": [
+          3,
+          2,
+          4
+        ],
+        "offset": [
+          0,
+          3,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          40,
+          82
+        ]
+      },
+      {
+        "path": "right_back",
+        "name": "right_back",
+        "lo": [
+          -1.5,
+          0,
+          -1.5
+        ],
+        "size": [
+          3,
+          4,
+          3
+        ],
+        "offset": [
+          2.35,
+          19,
+          4.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          60,
+          64
+        ]
+      },
+      {
+        "path": "right_back/paw",
+        "name": "right_back_paw",
+        "lo": [
+          -1.5,
+          0,
+          -2.5
+        ],
+        "size": [
+          3,
+          2,
+          4
+        ],
+        "offset": [
+          0,
+          3,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          60,
+          82
+        ]
+      }
+    ],
+    "teen": [
+      {
+        "path": "body",
+        "name": "body",
+        "lo": [
+          -4.5,
+          -4.5,
+          -7
+        ],
+        "size": [
+          9,
+          8,
+          14
+        ],
+        "offset": [
+          0,
+          15,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          0
+        ]
+      },
+      {
+        "path": "body/ruff",
+        "name": "ruff",
+        "lo": [
+          -5,
+          -4,
+          -2.5
+        ],
+        "size": [
+          10,
+          8,
+          5
+        ],
+        "offset": [
+          0,
+          -0.75,
+          -5.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          26
+        ]
+      },
+      {
+        "path": "body/chest_fluff",
+        "name": "chest_fluff",
+        "lo": [
+          -3.5,
+          -1.8,
+          -2
+        ],
+        "size": [
+          7,
+          5,
+          4
+        ],
+        "offset": [
+          0,
+          2.7,
+          -6.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          43
+        ]
+      },
+      {
+        "path": "body/hip_fluff",
+        "name": "hip_fluff",
+        "lo": [
+          -5,
+          -3.5,
+          -3
+        ],
+        "size": [
+          10,
+          7,
+          6
+        ],
+        "offset": [
+          0,
+          0.2,
+          4.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          92,
+          0
+        ]
+      },
+      {
+        "path": "body/bag_left",
+        "name": "bag_left",
+        "lo": [
+          -6.5,
+          -2.5,
+          -2.5
+        ],
+        "size": [
+          3,
+          6,
+          8
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          96
+        ]
+      },
+      {
+        "path": "body/bag_right",
+        "name": "bag_right",
+        "lo": [
+          3.5,
+          -2.5,
+          -2.5
+        ],
+        "size": [
+          3,
+          6,
+          8
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          24,
+          96
+        ]
+      },
+      {
+        "path": "body/bag_strap",
+        "name": "bag_strap",
+        "lo": [
+          -5,
+          -5,
+          -1
+        ],
+        "size": [
+          10,
+          1,
+          3
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          48,
+          96
+        ]
+      },
+      {
+        "path": "head",
+        "name": "head",
+        "lo": [
+          -4,
+          -5,
+          -4
+        ],
+        "size": [
+          8,
+          8,
+          8
+        ],
+        "offset": [
+          0,
+          10,
+          -8.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          56,
+          0
+        ]
+      },
+      {
+        "path": "head/muzzle",
+        "name": "muzzle",
+        "lo": [
+          -2.5,
+          -1,
+          -7.8
+        ],
+        "size": [
+          5,
+          4,
+          4
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          56,
+          18
+        ]
+      },
+      {
+        "path": "head/nose",
+        "name": "nose",
+        "lo": [
+          -2,
+          -0.7,
+          -8.9
+        ],
+        "size": [
+          4,
+          2,
+          2
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          80,
+          18
+        ]
+      },
+      {
+        "path": "head/left_ear",
+        "name": "left_ear",
+        "lo": [
+          -1,
+          -4,
+          -1.5
+        ],
+        "size": [
+          3,
+          5,
+          3
+        ],
+        "offset": [
+          3,
+          -3.8,
+          0
+        ],
+        "rotation": [
+          0.07,
+          0,
+          -0.3
+        ],
+        "uv": [
+          56,
+          32
+        ]
+      },
+      {
+        "path": "head/right_ear",
+        "name": "right_ear",
+        "lo": [
+          -2,
+          -4,
+          -1.5
+        ],
+        "size": [
+          3,
+          5,
+          3
+        ],
+        "offset": [
+          -3,
+          -3.8,
+          0
+        ],
+        "rotation": [
+          0.07,
+          0,
+          0.3
+        ],
+        "uv": [
+          72,
+          32
+        ]
+      },
+      {
+        "path": "head/left_ear_tip",
+        "name": "left_ear_tip",
+        "lo": [
+          -1.5,
+          -1.5,
+          -1.5
+        ],
+        "size": [
+          3,
+          3,
+          3
+        ],
+        "offset": [
+          3.8,
+          -6.5,
+          -1
+        ],
+        "rotation": [
+          0.55,
+          0,
+          -0.3
+        ],
+        "uv": [
+          88,
+          32
+        ]
+      },
+      {
+        "path": "head/right_ear_tip",
+        "name": "right_ear_tip",
+        "lo": [
+          -1.5,
+          -1.5,
+          -1.5
+        ],
+        "size": [
+          3,
+          3,
+          3
+        ],
+        "offset": [
+          -3.8,
+          -6.5,
+          -1
+        ],
+        "rotation": [
+          0.55,
+          0,
+          0.3
+        ],
+        "uv": [
+          104,
+          32
+        ]
+      },
+      {
+        "path": "left_front",
+        "name": "left_front",
+        "lo": [
+          -1.5,
+          0,
+          -1.5
+        ],
+        "size": [
+          3,
+          6,
+          3
+        ],
+        "offset": [
+          -2.85,
+          17,
+          -4.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          64
+        ]
+      },
+      {
+        "path": "left_front/paw",
+        "name": "left_front_paw",
+        "lo": [
+          -1.5,
+          0,
+          -2.7
+        ],
+        "size": [
+          3,
+          2,
+          4
+        ],
+        "offset": [
+          0,
+          5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          82
+        ]
+      },
+      {
+        "path": "right_front",
+        "name": "right_front",
+        "lo": [
+          -1.5,
+          0,
+          -1.5
+        ],
+        "size": [
+          3,
+          6,
+          3
+        ],
+        "offset": [
+          2.85,
+          17,
+          -4.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          20,
+          64
+        ]
+      },
+      {
+        "path": "right_front/paw",
+        "name": "right_front_paw",
+        "lo": [
+          -1.5,
+          0,
+          -2.7
+        ],
+        "size": [
+          3,
+          2,
+          4
+        ],
+        "offset": [
+          0,
+          5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          20,
+          82
+        ]
+      },
+      {
+        "path": "left_back",
+        "name": "left_back",
+        "lo": [
+          -1.5,
+          0,
+          -1.5
+        ],
+        "size": [
+          3,
+          6,
+          3
+        ],
+        "offset": [
+          -2.85,
+          17,
+          5.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          40,
+          64
+        ]
+      },
+      {
+        "path": "left_back/paw",
+        "name": "left_back_paw",
+        "lo": [
+          -1.5,
+          0,
+          -2.7
+        ],
+        "size": [
+          3,
+          2,
+          4
+        ],
+        "offset": [
+          0,
+          5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          40,
+          82
+        ]
+      },
+      {
+        "path": "right_back",
+        "name": "right_back",
+        "lo": [
+          -1.5,
+          0,
+          -1.5
+        ],
+        "size": [
+          3,
+          6,
+          3
+        ],
+        "offset": [
+          2.85,
+          17,
+          5.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          60,
+          64
+        ]
+      },
+      {
+        "path": "right_back/paw",
+        "name": "right_back_paw",
+        "lo": [
+          -1.5,
+          0,
+          -2.7
+        ],
+        "size": [
+          3,
+          2,
+          4
+        ],
+        "offset": [
+          0,
+          5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          60,
+          82
+        ]
+      }
+    ],
+    "adult": [
+      {
+        "path": "body",
+        "name": "body",
+        "lo": [
+          -5,
+          -5,
+          -8
+        ],
+        "size": [
+          10,
+          9,
+          16
+        ],
+        "offset": [
+          0,
+          13,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          0
+        ]
+      },
+      {
+        "path": "body/ruff",
+        "name": "ruff",
+        "lo": [
+          -5.5,
+          -5,
+          -3
+        ],
+        "size": [
+          11,
+          10,
+          6
+        ],
+        "offset": [
+          0,
+          -0.5,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          26
+        ]
+      },
+      {
+        "path": "body/chest_fluff",
+        "name": "chest_fluff",
+        "lo": [
+          -4,
+          -2,
+          -2
+        ],
+        "size": [
+          8,
+          6,
+          4
+        ],
+        "offset": [
+          0,
+          3,
+          -7.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          43
+        ]
+      },
+      {
+        "path": "body/hip_fluff",
+        "name": "hip_fluff",
+        "lo": [
+          -5.5,
+          -4,
+          -3.5
+        ],
+        "size": [
+          11,
+          8,
+          7
+        ],
+        "offset": [
+          0,
+          0.25,
+          5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          92,
+          0
+        ]
+      },
+      {
+        "path": "body/bag_left",
+        "name": "bag_left",
+        "lo": [
+          -7,
+          -3,
+          -3
+        ],
+        "size": [
+          3,
+          7,
+          9
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          96
+        ]
+      },
+      {
+        "path": "body/bag_right",
+        "name": "bag_right",
+        "lo": [
+          4,
+          -3,
+          -3
+        ],
+        "size": [
+          3,
+          7,
+          9
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          24,
+          96
+        ]
+      },
+      {
+        "path": "body/bag_strap",
+        "name": "bag_strap",
+        "lo": [
+          -5.4,
+          -5.5,
+          -1
+        ],
+        "size": [
+          10.8,
+          1,
+          3
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          48,
+          96
+        ]
+      },
+      {
+        "path": "head",
+        "name": "head",
+        "lo": [
+          -4,
+          -5,
+          -4
+        ],
+        "size": [
+          8,
+          8,
+          8
+        ],
+        "offset": [
+          0,
+          8,
+          -10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          56,
+          0
+        ]
+      },
+      {
+        "path": "head/muzzle",
+        "name": "muzzle",
+        "lo": [
+          -2.5,
+          -1,
+          -8.5
+        ],
+        "size": [
+          5,
+          4,
+          5
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          56,
+          18
+        ]
+      },
+      {
+        "path": "head/nose",
+        "name": "nose",
+        "lo": [
+          -2,
+          -0.7,
+          -9.6
+        ],
+        "size": [
+          4,
+          2,
+          2
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          80,
+          18
+        ]
+      },
+      {
+        "path": "head/left_ear",
+        "name": "left_ear",
+        "lo": [
+          -1,
+          -4,
+          -1.5
+        ],
+        "size": [
+          3,
+          5,
+          3
+        ],
+        "offset": [
+          3.1,
+          -4,
+          0
+        ],
+        "rotation": [
+          0.07,
+          0,
+          -0.3
+        ],
+        "uv": [
+          56,
+          32
+        ]
+      },
+      {
+        "path": "head/right_ear",
+        "name": "right_ear",
+        "lo": [
+          -2,
+          -4,
+          -1.5
+        ],
+        "size": [
+          3,
+          5,
+          3
+        ],
+        "offset": [
+          -3.1,
+          -4,
+          0
+        ],
+        "rotation": [
+          0.07,
+          0,
+          0.3
+        ],
+        "uv": [
+          72,
+          32
+        ]
+      },
+      {
+        "path": "head/left_ear_tip",
+        "name": "left_ear_tip",
+        "lo": [
+          -1.5,
+          -1.5,
+          -1.5
+        ],
+        "size": [
+          3,
+          3,
+          3
+        ],
+        "offset": [
+          4,
+          -7,
+          -1
+        ],
+        "rotation": [
+          0.55,
+          0,
+          -0.3
+        ],
+        "uv": [
+          88,
+          32
+        ]
+      },
+      {
+        "path": "head/right_ear_tip",
+        "name": "right_ear_tip",
+        "lo": [
+          -1.5,
+          -1.5,
+          -1.5
+        ],
+        "size": [
+          3,
+          3,
+          3
+        ],
+        "offset": [
+          -4,
+          -7,
+          -1
+        ],
+        "rotation": [
+          0.55,
+          0,
+          0.3
+        ],
+        "uv": [
+          104,
+          32
+        ]
+      },
+      {
+        "path": "left_front",
+        "name": "left_front",
+        "lo": [
+          -2,
+          0,
+          -2
+        ],
+        "size": [
+          4,
+          8,
+          4
+        ],
+        "offset": [
+          -3.25,
+          15,
+          -5.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          64
+        ]
+      },
+      {
+        "path": "left_front/paw",
+        "name": "left_front_paw",
+        "lo": [
+          -2,
+          0,
+          -3
+        ],
+        "size": [
+          4,
+          2,
+          5
+        ],
+        "offset": [
+          0,
+          7,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          0,
+          82
+        ]
+      },
+      {
+        "path": "right_front",
+        "name": "right_front",
+        "lo": [
+          -2,
+          0,
+          -2
+        ],
+        "size": [
+          4,
+          8,
+          4
+        ],
+        "offset": [
+          3.25,
+          15,
+          -5.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          20,
+          64
+        ]
+      },
+      {
+        "path": "right_front/paw",
+        "name": "right_front_paw",
+        "lo": [
+          -2,
+          0,
+          -3
+        ],
+        "size": [
+          4,
+          2,
+          5
+        ],
+        "offset": [
+          0,
+          7,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          20,
+          82
+        ]
+      },
+      {
+        "path": "left_back",
+        "name": "left_back",
+        "lo": [
+          -2,
+          0,
+          -2
+        ],
+        "size": [
+          4,
+          8,
+          4
+        ],
+        "offset": [
+          -3.25,
+          15,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          40,
+          64
+        ]
+      },
+      {
+        "path": "left_back/paw",
+        "name": "left_back_paw",
+        "lo": [
+          -2,
+          0,
+          -3
+        ],
+        "size": [
+          4,
+          2,
+          5
+        ],
+        "offset": [
+          0,
+          7,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          40,
+          82
+        ]
+      },
+      {
+        "path": "right_back",
+        "name": "right_back",
+        "lo": [
+          -2,
+          0,
+          -2
+        ],
+        "size": [
+          4,
+          8,
+          4
+        ],
+        "offset": [
+          3.25,
+          15,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          60,
+          64
+        ]
+      },
+      {
+        "path": "right_back/paw",
+        "name": "right_back_paw",
+        "lo": [
+          -2,
+          0,
+          -3
+        ],
+        "size": [
+          4,
+          2,
+          5
+        ],
+        "offset": [
+          0,
+          7,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "uv": [
+          60,
+          82
+        ]
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "stage": "puppy",
+      "capacity": 4,
+      "gear": [
+        {
+          "group": "bag_left",
+          "name": "left_pouch",
+          "lo": [
+            -5.32,
+            -2.6,
+            -0.8
+          ],
+          "size": [
+            2,
+            4,
+            5
+          ],
+          "material": "leather",
+          "uv": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_flap_top",
+          "lo": [
+            -6.119999999999999,
+            -3.6,
+            -1.3
+          ],
+          "size": [
+            3,
+            1,
+            6
+          ],
+          "material": "flap",
+          "uv": [
+            15,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_flap_outer",
+          "lo": [
+            -6.07,
+            -2.6,
+            -0.8
+          ],
+          "size": [
+            1,
+            2,
+            5
+          ],
+          "material": "flap",
+          "uv": [
+            34,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_outer_pocket",
+          "lo": [
+            -6.220000000000001,
+            -0.7000000000000001,
+            0.19999999999999996
+          ],
+          "size": [
+            1,
+            2,
+            3
+          ],
+          "material": "pocket",
+          "uv": [
+            47,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_closure_strap",
+          "lo": [
+            -6.92,
+            -2.3000000000000003,
+            1.2
+          ],
+          "size": [
+            1,
+            3,
+            1
+          ],
+          "material": "strap",
+          "uv": [
+            56,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_brass_buckle",
+          "lo": [
+            -7.12,
+            -1.6,
+            0.85
+          ],
+          "size": [
+            1,
+            1,
+            2
+          ],
+          "material": "buckle",
+          "uv": [
+            61,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_harness_link",
+          "lo": [
+            -4.25,
+            -4.55,
+            0.7
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            68,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_pouch",
+          "lo": [
+            3.32,
+            -2.6,
+            -0.8
+          ],
+          "size": [
+            2,
+            4,
+            5
+          ],
+          "material": "leather",
+          "uv": [
+            75,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_flap_top",
+          "lo": [
+            3.1199999999999997,
+            -3.6,
+            -1.3
+          ],
+          "size": [
+            3,
+            1,
+            6
+          ],
+          "material": "flap",
+          "uv": [
+            90,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_flap_outer",
+          "lo": [
+            5.07,
+            -2.6,
+            -0.8
+          ],
+          "size": [
+            1,
+            2,
+            5
+          ],
+          "material": "flap",
+          "uv": [
+            109,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_outer_pocket",
+          "lo": [
+            5.220000000000001,
+            -0.7000000000000001,
+            0.19999999999999996
+          ],
+          "size": [
+            1,
+            2,
+            3
+          ],
+          "material": "pocket",
+          "uv": [
+            0,
+            10
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_closure_strap",
+          "lo": [
+            5.92,
+            -2.3000000000000003,
+            1.2
+          ],
+          "size": [
+            1,
+            3,
+            1
+          ],
+          "material": "strap",
+          "uv": [
+            9,
+            10
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_brass_buckle",
+          "lo": [
+            6.12,
+            -1.6,
+            0.85
+          ],
+          "size": [
+            1,
+            1,
+            2
+          ],
+          "material": "buckle",
+          "uv": [
+            14,
+            10
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_harness_link",
+          "lo": [
+            3.25,
+            -4.55,
+            0.7
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            21,
+            10
+          ]
+        },
+        {
+          "group": "bag_straps",
+          "name": "top_harness",
+          "lo": [
+            -4.0,
+            -4.82,
+            0.7
+          ],
+          "size": [
+            8,
+            1,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            28,
+            10
+          ]
+        },
+        {
+          "group": "bag_straps",
+          "name": "rear_harness",
+          "lo": [
+            -4.0,
+            -4.7,
+            3.25
+          ],
+          "size": [
+            8,
+            1,
+            1
+          ],
+          "material": "binding",
+          "uv": [
+            49,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "teen",
+      "capacity": 4,
+      "gear": [
+        {
+          "group": "bag_left",
+          "name": "left_pouch",
+          "lo": [
+            -6.32,
+            -3.1,
+            -0.6000000000000001
+          ],
+          "size": [
+            2,
+            4,
+            5
+          ],
+          "material": "leather",
+          "uv": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_flap_top",
+          "lo": [
+            -7.12,
+            -4.1,
+            -1.1
+          ],
+          "size": [
+            3,
+            1,
+            6
+          ],
+          "material": "flap",
+          "uv": [
+            15,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_flap_outer",
+          "lo": [
+            -7.07,
+            -3.1,
+            -0.6000000000000001
+          ],
+          "size": [
+            1,
+            3,
+            5
+          ],
+          "material": "flap",
+          "uv": [
+            34,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_outer_pocket",
+          "lo": [
+            -7.220000000000001,
+            -1.2000000000000002,
+            0.3999999999999999
+          ],
+          "size": [
+            1,
+            2,
+            3
+          ],
+          "material": "pocket",
+          "uv": [
+            47,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_closure_strap",
+          "lo": [
+            -7.92,
+            -2.8000000000000003,
+            1.4
+          ],
+          "size": [
+            1,
+            3,
+            1
+          ],
+          "material": "strap",
+          "uv": [
+            56,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_brass_buckle",
+          "lo": [
+            -8.120000000000001,
+            -1.1,
+            1.0499999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "buckle",
+          "uv": [
+            61,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_harness_link",
+          "lo": [
+            -5.25,
+            -5.05,
+            0.8999999999999999
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            68,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_pouch",
+          "lo": [
+            4.32,
+            -3.1,
+            -0.6000000000000001
+          ],
+          "size": [
+            2,
+            4,
+            5
+          ],
+          "material": "leather",
+          "uv": [
+            75,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_flap_top",
+          "lo": [
+            4.12,
+            -4.1,
+            -1.1
+          ],
+          "size": [
+            3,
+            1,
+            6
+          ],
+          "material": "flap",
+          "uv": [
+            90,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_flap_outer",
+          "lo": [
+            6.07,
+            -3.1,
+            -0.6000000000000001
+          ],
+          "size": [
+            1,
+            3,
+            5
+          ],
+          "material": "flap",
+          "uv": [
+            109,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_outer_pocket",
+          "lo": [
+            6.220000000000001,
+            -1.2000000000000002,
+            0.3999999999999999
+          ],
+          "size": [
+            1,
+            2,
+            3
+          ],
+          "material": "pocket",
+          "uv": [
+            0,
+            10
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_closure_strap",
+          "lo": [
+            6.92,
+            -2.8000000000000003,
+            1.4
+          ],
+          "size": [
+            1,
+            3,
+            1
+          ],
+          "material": "strap",
+          "uv": [
+            9,
+            10
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_brass_buckle",
+          "lo": [
+            7.12,
+            -1.1,
+            1.0499999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "buckle",
+          "uv": [
+            14,
+            10
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_harness_link",
+          "lo": [
+            4.25,
+            -5.05,
+            0.8999999999999999
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            21,
+            10
+          ]
+        },
+        {
+          "group": "bag_straps",
+          "name": "top_harness",
+          "lo": [
+            -5.0,
+            -5.32,
+            0.8999999999999999
+          ],
+          "size": [
+            10,
+            1,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            28,
+            10
+          ]
+        },
+        {
+          "group": "bag_straps",
+          "name": "rear_harness",
+          "lo": [
+            -5.0,
+            -5.2,
+            3.45
+          ],
+          "size": [
+            10,
+            1,
+            2
+          ],
+          "material": "binding",
+          "uv": [
+            53,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "teen",
+      "capacity": 8,
+      "gear": [
+        {
+          "group": "bag_left",
+          "name": "left_pouch",
+          "lo": [
+            -7.32,
+            -3.1,
+            -1.6
+          ],
+          "size": [
+            3,
+            5,
+            7
+          ],
+          "material": "leather",
+          "uv": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_flap_top",
+          "lo": [
+            -8.120000000000001,
+            -4.1,
+            -2.1
+          ],
+          "size": [
+            4,
+            1,
+            8
+          ],
+          "material": "flap",
+          "uv": [
+            21,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_flap_outer",
+          "lo": [
+            -8.07,
+            -3.1,
+            -1.6
+          ],
+          "size": [
+            1,
+            3,
+            7
+          ],
+          "material": "flap",
+          "uv": [
+            46,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_outer_pocket",
+          "lo": [
+            -8.22,
+            -0.2000000000000001,
+            -0.10000000000000009
+          ],
+          "size": [
+            1,
+            2,
+            4
+          ],
+          "material": "pocket",
+          "uv": [
+            63,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_closure_strap",
+          "lo": [
+            -8.92,
+            -2.8000000000000003,
+            1.4
+          ],
+          "size": [
+            1,
+            4,
+            1
+          ],
+          "material": "strap",
+          "uv": [
+            74,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_brass_buckle",
+          "lo": [
+            -9.120000000000001,
+            -1.1,
+            1.0499999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "buckle",
+          "uv": [
+            79,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_harness_link",
+          "lo": [
+            -5.25,
+            -5.05,
+            0.8999999999999999
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            86,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_pouch",
+          "lo": [
+            4.32,
+            -3.1,
+            -1.6
+          ],
+          "size": [
+            3,
+            5,
+            7
+          ],
+          "material": "leather",
+          "uv": [
+            93,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_flap_top",
+          "lo": [
+            4.12,
+            -4.1,
+            -2.1
+          ],
+          "size": [
+            4,
+            1,
+            8
+          ],
+          "material": "flap",
+          "uv": [
+            0,
+            13
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_flap_outer",
+          "lo": [
+            7.07,
+            -3.1,
+            -1.6
+          ],
+          "size": [
+            1,
+            3,
+            7
+          ],
+          "material": "flap",
+          "uv": [
+            25,
+            13
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_outer_pocket",
+          "lo": [
+            7.220000000000001,
+            -0.2000000000000001,
+            -0.10000000000000009
+          ],
+          "size": [
+            1,
+            2,
+            4
+          ],
+          "material": "pocket",
+          "uv": [
+            42,
+            13
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_closure_strap",
+          "lo": [
+            7.92,
+            -2.8000000000000003,
+            1.4
+          ],
+          "size": [
+            1,
+            4,
+            1
+          ],
+          "material": "strap",
+          "uv": [
+            53,
+            13
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_brass_buckle",
+          "lo": [
+            8.120000000000001,
+            -1.1,
+            1.0499999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "buckle",
+          "uv": [
+            58,
+            13
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_harness_link",
+          "lo": [
+            4.25,
+            -5.05,
+            0.8999999999999999
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            65,
+            13
+          ]
+        },
+        {
+          "group": "bag_straps",
+          "name": "top_harness",
+          "lo": [
+            -5.0,
+            -5.32,
+            0.8999999999999999
+          ],
+          "size": [
+            10,
+            1,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            72,
+            13
+          ]
+        },
+        {
+          "group": "bag_straps",
+          "name": "rear_harness",
+          "lo": [
+            -5.0,
+            -5.2,
+            3.45
+          ],
+          "size": [
+            10,
+            1,
+            2
+          ],
+          "material": "binding",
+          "uv": [
+            97,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "adult",
+      "capacity": 4,
+      "gear": [
+        {
+          "group": "bag_left",
+          "name": "left_pouch",
+          "lo": [
+            -6.82,
+            -3.6,
+            -0.7000000000000002
+          ],
+          "size": [
+            2,
+            4,
+            5
+          ],
+          "material": "leather",
+          "uv": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_flap_top",
+          "lo": [
+            -7.62,
+            -4.6,
+            -1.2000000000000002
+          ],
+          "size": [
+            3,
+            1,
+            6
+          ],
+          "material": "flap",
+          "uv": [
+            15,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_flap_outer",
+          "lo": [
+            -7.57,
+            -3.6,
+            -0.7000000000000002
+          ],
+          "size": [
+            1,
+            3,
+            5
+          ],
+          "material": "flap",
+          "uv": [
+            34,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_outer_pocket",
+          "lo": [
+            -7.720000000000001,
+            -1.7000000000000002,
+            0.2999999999999998
+          ],
+          "size": [
+            1,
+            2,
+            3
+          ],
+          "material": "pocket",
+          "uv": [
+            47,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_closure_strap",
+          "lo": [
+            -8.42,
+            -3.3000000000000003,
+            1.2999999999999998
+          ],
+          "size": [
+            1,
+            3,
+            1
+          ],
+          "material": "strap",
+          "uv": [
+            56,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_brass_buckle",
+          "lo": [
+            -8.620000000000001,
+            -1.6,
+            0.9499999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "buckle",
+          "uv": [
+            61,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_harness_link",
+          "lo": [
+            -5.75,
+            -5.55,
+            0.7999999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            68,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_pouch",
+          "lo": [
+            4.82,
+            -3.6,
+            -0.7000000000000002
+          ],
+          "size": [
+            2,
+            4,
+            5
+          ],
+          "material": "leather",
+          "uv": [
+            75,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_flap_top",
+          "lo": [
+            4.62,
+            -4.6,
+            -1.2000000000000002
+          ],
+          "size": [
+            3,
+            1,
+            6
+          ],
+          "material": "flap",
+          "uv": [
+            90,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_flap_outer",
+          "lo": [
+            6.57,
+            -3.6,
+            -0.7000000000000002
+          ],
+          "size": [
+            1,
+            3,
+            5
+          ],
+          "material": "flap",
+          "uv": [
+            109,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_outer_pocket",
+          "lo": [
+            6.720000000000001,
+            -1.7000000000000002,
+            0.2999999999999998
+          ],
+          "size": [
+            1,
+            2,
+            3
+          ],
+          "material": "pocket",
+          "uv": [
+            0,
+            10
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_closure_strap",
+          "lo": [
+            7.42,
+            -3.3000000000000003,
+            1.2999999999999998
+          ],
+          "size": [
+            1,
+            3,
+            1
+          ],
+          "material": "strap",
+          "uv": [
+            9,
+            10
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_brass_buckle",
+          "lo": [
+            7.62,
+            -1.6,
+            0.9499999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "buckle",
+          "uv": [
+            14,
+            10
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_harness_link",
+          "lo": [
+            4.75,
+            -5.55,
+            0.7999999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            21,
+            10
+          ]
+        },
+        {
+          "group": "bag_straps",
+          "name": "top_harness",
+          "lo": [
+            -5.5,
+            -5.82,
+            0.7999999999999998
+          ],
+          "size": [
+            11,
+            1,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            28,
+            10
+          ]
+        },
+        {
+          "group": "bag_straps",
+          "name": "rear_harness",
+          "lo": [
+            -5.5,
+            -5.7,
+            3.3499999999999996
+          ],
+          "size": [
+            11,
+            1,
+            2
+          ],
+          "material": "binding",
+          "uv": [
+            55,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "adult",
+      "capacity": 8,
+      "gear": [
+        {
+          "group": "bag_left",
+          "name": "left_pouch",
+          "lo": [
+            -7.82,
+            -3.6,
+            -1.7000000000000002
+          ],
+          "size": [
+            3,
+            5,
+            7
+          ],
+          "material": "leather",
+          "uv": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_flap_top",
+          "lo": [
+            -8.620000000000001,
+            -4.6,
+            -2.2
+          ],
+          "size": [
+            4,
+            1,
+            8
+          ],
+          "material": "flap",
+          "uv": [
+            21,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_flap_outer",
+          "lo": [
+            -8.57,
+            -3.6,
+            -1.7000000000000002
+          ],
+          "size": [
+            1,
+            3,
+            7
+          ],
+          "material": "flap",
+          "uv": [
+            46,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_outer_pocket",
+          "lo": [
+            -8.72,
+            -0.7000000000000001,
+            -0.20000000000000018
+          ],
+          "size": [
+            1,
+            2,
+            4
+          ],
+          "material": "pocket",
+          "uv": [
+            63,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_closure_strap",
+          "lo": [
+            -9.42,
+            -3.3000000000000003,
+            1.2999999999999998
+          ],
+          "size": [
+            1,
+            4,
+            1
+          ],
+          "material": "strap",
+          "uv": [
+            74,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_brass_buckle",
+          "lo": [
+            -9.620000000000001,
+            -1.6,
+            0.9499999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "buckle",
+          "uv": [
+            79,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_harness_link",
+          "lo": [
+            -5.75,
+            -5.55,
+            0.7999999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            86,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_pouch",
+          "lo": [
+            4.82,
+            -3.6,
+            -1.7000000000000002
+          ],
+          "size": [
+            3,
+            5,
+            7
+          ],
+          "material": "leather",
+          "uv": [
+            93,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_flap_top",
+          "lo": [
+            4.62,
+            -4.6,
+            -2.2
+          ],
+          "size": [
+            4,
+            1,
+            8
+          ],
+          "material": "flap",
+          "uv": [
+            0,
+            13
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_flap_outer",
+          "lo": [
+            7.57,
+            -3.6,
+            -1.7000000000000002
+          ],
+          "size": [
+            1,
+            3,
+            7
+          ],
+          "material": "flap",
+          "uv": [
+            25,
+            13
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_outer_pocket",
+          "lo": [
+            7.720000000000001,
+            -0.7000000000000001,
+            -0.20000000000000018
+          ],
+          "size": [
+            1,
+            2,
+            4
+          ],
+          "material": "pocket",
+          "uv": [
+            42,
+            13
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_closure_strap",
+          "lo": [
+            8.42,
+            -3.3000000000000003,
+            1.2999999999999998
+          ],
+          "size": [
+            1,
+            4,
+            1
+          ],
+          "material": "strap",
+          "uv": [
+            53,
+            13
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_brass_buckle",
+          "lo": [
+            8.620000000000001,
+            -1.6,
+            0.9499999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "buckle",
+          "uv": [
+            58,
+            13
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_harness_link",
+          "lo": [
+            4.75,
+            -5.55,
+            0.7999999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            65,
+            13
+          ]
+        },
+        {
+          "group": "bag_straps",
+          "name": "top_harness",
+          "lo": [
+            -5.5,
+            -5.82,
+            0.7999999999999998
+          ],
+          "size": [
+            11,
+            1,
+            2
+          ],
+          "material": "strap",
+          "uv": [
+            72,
+            13
+          ]
+        },
+        {
+          "group": "bag_straps",
+          "name": "rear_harness",
+          "lo": [
+            -5.5,
+            -5.7,
+            3.3499999999999996
+          ],
+          "size": [
+            11,
+            1,
+            2
+          ],
+          "material": "binding",
+          "uv": [
+            99,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "adult",
+      "capacity": 12,
+      "gear": [
+        {
+          "group": "bag_left",
+          "name": "left_pouch",
+          "lo": [
+            -7.82,
+            -3.6,
+            -2.2
+          ],
+          "size": [
+            3,
+            6,
+            8
+          ],
+          "material": "leather",
+          "uv": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_flap_top",
+          "lo": [
+            -8.620000000000001,
+            -4.6,
+            -2.7
+          ],
+          "size": [
+            4,
+            1,
+            9
+          ],
+          "material": "flap",
+          "uv": [
+            23,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_flap_outer",
+          "lo": [
+            -8.57,
+            -3.6,
+            -2.2
+          ],
+          "size": [
+            1,
+            3,
+            8
+          ],
+          "material": "flap",
+          "uv": [
+            50,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_outer_pocket",
+          "lo": [
+            -8.72,
+            0.29999999999999993,
+            -0.7000000000000002
+          ],
+          "size": [
+            1,
+            2,
+            5
+          ],
+          "material": "pocket",
+          "uv": [
+            69,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_closure_strap",
+          "lo": [
+            -9.42,
+            -3.3000000000000003,
+            1.2999999999999998
+          ],
+          "size": [
+            1,
+            4,
+            1
+          ],
+          "material": "strap",
+          "uv": [
+            82,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_brass_buckle",
+          "lo": [
+            -9.620000000000001,
+            -1.6,
+            0.9499999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "buckle",
+          "uv": [
+            87,
+            0
+          ]
+        },
+        {
+          "group": "bag_left",
+          "name": "left_harness_link",
+          "lo": [
+            -5.75,
+            -5.55,
+            0.2999999999999998
+          ],
+          "size": [
+            1,
+            2,
+            3
+          ],
+          "material": "strap",
+          "uv": [
+            94,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_pouch",
+          "lo": [
+            4.82,
+            -3.6,
+            -2.2
+          ],
+          "size": [
+            3,
+            6,
+            8
+          ],
+          "material": "leather",
+          "uv": [
+            103,
+            0
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_flap_top",
+          "lo": [
+            4.62,
+            -4.6,
+            -2.7
+          ],
+          "size": [
+            4,
+            1,
+            9
+          ],
+          "material": "flap",
+          "uv": [
+            0,
+            15
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_flap_outer",
+          "lo": [
+            7.57,
+            -3.6,
+            -2.2
+          ],
+          "size": [
+            1,
+            3,
+            8
+          ],
+          "material": "flap",
+          "uv": [
+            27,
+            15
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_outer_pocket",
+          "lo": [
+            7.720000000000001,
+            0.29999999999999993,
+            -0.7000000000000002
+          ],
+          "size": [
+            1,
+            2,
+            5
+          ],
+          "material": "pocket",
+          "uv": [
+            46,
+            15
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_closure_strap",
+          "lo": [
+            8.42,
+            -3.3000000000000003,
+            1.2999999999999998
+          ],
+          "size": [
+            1,
+            4,
+            1
+          ],
+          "material": "strap",
+          "uv": [
+            59,
+            15
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_brass_buckle",
+          "lo": [
+            8.620000000000001,
+            -1.6,
+            0.9499999999999998
+          ],
+          "size": [
+            1,
+            2,
+            2
+          ],
+          "material": "buckle",
+          "uv": [
+            64,
+            15
+          ]
+        },
+        {
+          "group": "bag_right",
+          "name": "right_harness_link",
+          "lo": [
+            4.75,
+            -5.55,
+            0.2999999999999998
+          ],
+          "size": [
+            1,
+            2,
+            3
+          ],
+          "material": "strap",
+          "uv": [
+            71,
+            15
+          ]
+        },
+        {
+          "group": "bag_straps",
+          "name": "top_harness",
+          "lo": [
+            -5.5,
+            -5.82,
+            0.2999999999999998
+          ],
+          "size": [
+            11,
+            1,
+            3
+          ],
+          "material": "strap",
+          "uv": [
+            80,
+            15
+          ]
+        },
+        {
+          "group": "bag_straps",
+          "name": "rear_harness",
+          "lo": [
+            -5.5,
+            -5.7,
+            3.8499999999999996
+          ],
+          "size": [
+            11,
+            1,
+            2
+          ],
+          "material": "binding",
+          "uv": [
+            0,
+            27
+          ]
+        }
+      ]
+    }
+  ]
+}

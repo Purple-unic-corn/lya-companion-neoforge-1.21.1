@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "lyacompanion_test",
+  "version": "2.5.3-fabric-alpha.1",
+  "name": "Lya GameTests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "cz.lyacompanion.LyaGameTests"
+    ]
+  },
+  "depends": {
+    "lyacompanion": "*",
+    "fabric-api": "*"
+  }
+}

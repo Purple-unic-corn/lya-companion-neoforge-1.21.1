@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "lyacompanion",
+  "version": "${version}",
+  "name": "Lya - Dog Companion",
+  "description": "Lya, a loyal red-merle Australian Shepherd companion. Independent Fabric port.",
+  "license": "GPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "cz.lyacompanion.LyaMod"
+    ],
+    "client": [
+      "cz.lyacompanion.client.LyaClient"
+    ]
+  },
+  "mixins": [
+    "lyacompanion.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  }
+}

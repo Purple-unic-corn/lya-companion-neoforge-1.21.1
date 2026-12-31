@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "lyacompanion:dormant_charm"
+    },
+    "title": {
+      "translate": "advancement.lyacompanion.root.title"
+    },
+    "description": {
+      "translate": "advancement.lyacompanion.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png"
+  },
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:impossible"
+    },
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "crafted",
+      "earned"
+    ]
+  ]
+}

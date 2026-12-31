@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:cooked_chicken",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.lyacompanion.first_feed.title"
+    },
+    "description": {
+      "translate": "advancement.lyacompanion.first_feed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "sends_telemetry_event": false,
+  "parent": "lyacompanion:home_for_lya"
+}

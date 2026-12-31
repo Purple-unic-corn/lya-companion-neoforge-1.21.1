@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "item": "lyacompanion:lya_charm",
+      "nbt": "{CustomModelData:22020}"
+    },
+    "title": {
+      "translate": "advancement.lyacompanion.grown_adult.title"
+    },
+    "description": {
+      "translate": "advancement.lyacompanion.grown_adult.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "parent": "lyacompanion:grown_teen"
+}

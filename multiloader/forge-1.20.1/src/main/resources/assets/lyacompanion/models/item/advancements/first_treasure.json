@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lyacompanion:item/advancements/first_treasure"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "parent": "lyacompanion:item/lya_charm_3d",
+  "textures": {
+    "layer0": "lyacompanion:item/lya_charm"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 22004
+      },
+      "model": "lyacompanion:item/advancements/first_rest"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22005
+      },
+      "model": "lyacompanion:item/advancements/returned_home"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22006
+      },
+      "model": "lyacompanion:item/advancements/shared_walk"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22007
+      },
+      "model": "lyacompanion:item/advancements/first_treasure"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22008
+      },
+      "model": "lyacompanion:item/advancements/rare_treasure"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22009
+      },
+      "model": "lyacompanion:item/advancements/first_guide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22010
+      },
+      "model": "lyacompanion:item/advancements/first_kill"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22011
+      },
+      "model": "lyacompanion:item/advancements/team_kill"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22012
+      },
+      "model": "lyacompanion:item/advancements/defend_owner"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22013
+      },
+      "model": "lyacompanion:item/advancements/first_skill"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22014
+      },
+      "model": "lyacompanion:item/advancements/max_skill"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22018
+      },
+      "model": "lyacompanion:item/advancements/all_masteries"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22019
+      },
+      "model": "lyacompanion:item/advancements/grown_teen"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22020
+      },
+      "model": "lyacompanion:item/advancements/grown_adult"
+    }
+  ]
+}

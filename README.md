@@ -1,5 +1,7 @@
 # Lya - Dog Companion 🐾 - Complete Guide
 
+> **Multi-loader development branch:** see [multiloader/README-CZ.md](multiloader/README-CZ.md) for NeoForge 1.21.1, Fabric 1.21.1 and Forge 1.20.1 alpha source modules, build instructions and test evidence. The original root NeoForge project remains intact; this branch is development source, not a new release.
+
 **A loyal, fluffy red merle Australian Shepherd companion for Minecraft Java Edition 1.21.1 (NeoForge).**
 
 [![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.5.3](https://img.shields.io/badge/Version-2.5.3-blue)](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)

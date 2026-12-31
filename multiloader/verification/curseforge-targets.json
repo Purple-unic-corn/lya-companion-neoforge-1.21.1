@@ -1,0 +1,32 @@
+{
+  "projectId": 1923477,
+  "status": "planning-only; no upload or change to the live Authors MCP",
+  "verifiedSource": "CurseForge Authors GET /api/game/versions, 2026-12-31; select exact canonical version type instead of ambiguous name",
+  "targets": {
+    "neoforge-1.21.1": {
+      "minecraft": {"name":"1.21.1","id":11779,"gameVersionTypeID":77784},
+      "loader": {"name":"NeoForge","id":10150,"gameVersionTypeID":68441},
+      "java": {"name":"Java 21","id":11135,"gameVersionTypeID":2},
+      "environment": [{"name":"Client","id":9638,"gameVersionTypeID":75208},{"name":"Server","id":9639,"gameVersionTypeID":75208}]
+    },
+    "forge-1.20.1": {
+      "minecraft": {"name":"1.20.1","id":9990,"gameVersionTypeID":75125},
+      "loader": {"name":"Forge","id":7498,"gameVersionTypeID":68441},
+      "java": {"name":"Java 17","id":8326,"gameVersionTypeID":2},
+      "environment": [{"name":"Client","id":9638,"gameVersionTypeID":75208},{"name":"Server","id":9639,"gameVersionTypeID":75208}]
+    },
+    "fabric-1.21.1": {
+      "minecraft": {"name":"1.21.1","id":11779,"gameVersionTypeID":77784},
+      "loader": {"name":"Fabric","id":7499,"gameVersionTypeID":68441},
+      "java": {"name":"Java 21","id":11135,"gameVersionTypeID":2},
+      "environment": [{"name":"Client","id":9638,"gameVersionTypeID":75208},{"name":"Server","id":9639,"gameVersionTypeID":75208}]
+    }
+  },
+  "publicationRules": [
+    "Revalidate each ID against the live API before publishing; never allow guesses.",
+    "One file per exact Minecraft + loader + mod version; distinguish target in filename and display name.",
+    "Current MCP deduplication remains locked to 1.21.1 NeoForge; future multi-loader support must scope version uniqueness to (project, Minecraft, loader, mod version) but retain global binary-hash duplicate protection.",
+    "The existing file 10769385 and released JAR remain unchanged.",
+    "Explicit local preview confirmation and user approval before any moderation submission."
+  ]
+}

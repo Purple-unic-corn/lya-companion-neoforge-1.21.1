@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "item": "lyacompanion:lya_charm",
+      "nbt": "{CustomModelData:22018}"
+    },
+    "title": {
+      "translate": "advancement.lyacompanion.all_masteries.title"
+    },
+    "description": {
+      "translate": "advancement.lyacompanion.all_masteries.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "parent": "lyacompanion:first_prestige"
+}

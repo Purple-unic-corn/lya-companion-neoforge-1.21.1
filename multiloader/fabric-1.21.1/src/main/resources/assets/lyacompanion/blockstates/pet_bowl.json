@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "content=empty,portions=0": {
+      "model": "lyacompanion:block/pet_bowl_empty"
+    },
+    "content=empty,portions=1": {
+      "model": "lyacompanion:block/pet_bowl_empty"
+    },
+    "content=empty,portions=2": {
+      "model": "lyacompanion:block/pet_bowl_empty"
+    },
+    "content=empty,portions=3": {
+      "model": "lyacompanion:block/pet_bowl_empty"
+    },
+    "content=empty,portions=4": {
+      "model": "lyacompanion:block/pet_bowl_empty"
+    },
+    "content=water,portions=0": {
+      "model": "lyacompanion:block/pet_bowl_empty"
+    },
+    "content=water,portions=1": {
+      "model": "lyacompanion:block/pet_bowl_water_1"
+    },
+    "content=water,portions=2": {
+      "model": "lyacompanion:block/pet_bowl_water_2"
+    },
+    "content=water,portions=3": {
+      "model": "lyacompanion:block/pet_bowl_water_3"
+    },
+    "content=water,portions=4": {
+      "model": "lyacompanion:block/pet_bowl_water_4"
+    },
+    "content=food,portions=0": {
+      "model": "lyacompanion:block/pet_bowl_empty"
+    },
+    "content=food,portions=1": {
+      "model": "lyacompanion:block/pet_bowl_food_1"
+    },
+    "content=food,portions=2": {
+      "model": "lyacompanion:block/pet_bowl_food_2"
+    },
+    "content=food,portions=3": {
+      "model": "lyacompanion:block/pet_bowl_food_3"
+    },
+    "content=food,portions=4": {
+      "model": "lyacompanion:block/pet_bowl_food_4"
+    }
+  }
+}

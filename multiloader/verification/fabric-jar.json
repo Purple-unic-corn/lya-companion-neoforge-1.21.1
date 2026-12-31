@@ -1,0 +1,17 @@
+{
+  "platform": "fabric-1.21.1",
+  "jar": "lyadogcompanion-2.5.3-fabric-alpha.1-1.21.1.jar",
+  "bytes": 400056,
+  "sha256": "f574223b2ed7c13a75dc4f926535733b41bb14e801498789bf244fff223541e8",
+  "metadata_and_assets_ok": true,
+  "mod_id": "lyacompanion",
+  "mod_version": "2.5.3-fabric-alpha.1",
+  "declared_minecraft": "1.21.1",
+  "common_asset_count": 136,
+  "common_asset_identical": 136,
+  "datapack_resources_present": 33,
+  "core_classes_present": 15,
+  "errors": [],
+  "notices": [],
+  "scope": "Static JAR checks only; separate server/client validation required."
+}

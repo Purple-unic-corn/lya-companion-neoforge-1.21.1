@@ -1,0 +1,425 @@
+{
+  "java/cz/lyacompanion/LyaMastery.java": [
+    "ee663d674a6486d7d9ecb94e057e09ae0c3f9f2b826f8e2d9c5483690417d155"
+  ],
+  "java/cz/lyacompanion/LyaOrder.java": [
+    "c60affaeef593e33f2c7b675fd37d95398ae7aa25e144da094078f62bcd12537"
+  ],
+  "java/cz/lyacompanion/LyaPawLayout.java": [
+    "28162511e3d1d467789aa0e1223ba1f38159489bb7b75cf0a2b917c5c67ea56a"
+  ],
+  "java/cz/lyacompanion/LyaSkill.java": [
+    "a6e4d9191e5f21df15c1ae4d2f9cfb411c53574adb1e258648f1a882714f523e"
+  ],
+  "java/cz/lyacompanion/LyaWarnings.java": [
+    "bfc27327c463fe3529f11718938d27bcb7e18fb508dfe4830c4ca08cf8b7ee7d"
+  ],
+  "resources/assets/lyacompanion/blockstates/pet_bed.json": [
+    "d5c7a1ef1a44d202f6ab1962e5ea326c8b61bc86548dd05fb25edbf740ed299a"
+  ],
+  "resources/assets/lyacompanion/blockstates/pet_bowl.json": [
+    "1c7a8cf622208c15e97d4635b87a116a5e25c43d8a62cc2986e6ec5d0abd759c"
+  ],
+  "resources/assets/lyacompanion/blockstates/pet_light.json": [
+    "cbc051190a78adffa29f7dfeb549fc8de4ac93ffc78676dc66add26fef98175b"
+  ],
+  "resources/assets/lyacompanion/lang/cs_cz.json": [
+    "7534cf53498b15306baea8bd7d174a9bbfd3b1bf2507f252aa8e89d2caaff445"
+  ],
+  "resources/assets/lyacompanion/lang/en_us.json": [
+    "13d4c24ba5c0c4d744c8890498bab1ac839581e7cb845b5468358dcc4e31b23e"
+  ],
+  "resources/assets/lyacompanion/models/block/pet_bed.json": [
+    "a5df531cee4ebf6055ef4a54140504ea0903e79a07e5d8694edad03ef781a869"
+  ],
+  "resources/assets/lyacompanion/models/block/pet_bowl_empty.json": [
+    "ba623673a405014398e90e82f937f122e1f5af58848767d91474d5ee21bb9160"
+  ],
+  "resources/assets/lyacompanion/models/block/pet_bowl_food_1.json": [
+    "96f001701e7461afa5411067ef213ccebcfdc05af4c804e44be78136f9528983"
+  ],
+  "resources/assets/lyacompanion/models/block/pet_bowl_food_2.json": [
+    "e1b358c54d8288e1f928b90e095a3683b60cf64ab859a1e5d46649a7c1f24db1"
+  ],
+  "resources/assets/lyacompanion/models/block/pet_bowl_food_3.json": [
+    "eefd4aeeba65a43397dab69839ae195d91451d3ec50f16e5eadf5895282c129b"
+  ],
+  "resources/assets/lyacompanion/models/block/pet_bowl_food_4.json": [
+    "328437a345495c58e4bed87a03583007e8026420dfd5e3130f0ac960ec277042"
+  ],
+  "resources/assets/lyacompanion/models/block/pet_bowl_water_1.json": [
+    "e4895abe81a6bb801fbd5ca51ab7973ff81fdf21cc4fec944ef81e17f7b646ee"
+  ],
+  "resources/assets/lyacompanion/models/block/pet_bowl_water_2.json": [
+    "ccfc25946fe99d37f9b5eef32aacdb7d01d4851fc7cce8be83c84482b8d6c687"
+  ],
+  "resources/assets/lyacompanion/models/block/pet_bowl_water_3.json": [
+    "69ff03ee824e04148ed8f0dc51cd9d3cba9606512146e52d747757fc49fb519a"
+  ],
+  "resources/assets/lyacompanion/models/block/pet_bowl_water_4.json": [
+    "02bb7b09e91767c6ed5a751457d57f8842d4c09f7bc719fead2a979e7ccd1924"
+  ],
+  "resources/assets/lyacompanion/models/block/pet_light.json": [
+    "6a9eeec572372e702aeaa921774a692d9a411b1acf3035603c7e03cbbd2e58a0"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/all_masteries.json": [
+    "ad73b270f1140aa697666c222a7071c140c38519f2604d800dffdd9cb1f8ac8e"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/defend_owner.json": [
+    "db98adb98803c0feb709153084bbc0d2c05bf65f8dfd9d9ff31d9f79c6344abb"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/first_guide.json": [
+    "ea59e9871b47816e9ca9a9c37263f154c293b1b94478a165611eec5900a54da1"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/first_kill.json": [
+    "0ec040b8e6b8ed4be527c86012ddccf1404d2c672ec6c03495040ffe2d51a7ea"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/first_rest.json": [
+    "85be264a185c423b68d68dbb7e955c81c12d2722e14627e1dce7ac3a8e8ced2d"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/first_skill.json": [
+    "d8dd7d928bfb3e577473c055ccec7492dc742e450d14da7d33486c834426caab"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/first_treasure.json": [
+    "02fe41c36e26d6abe0f0cbfa63a40e84290114601506120ec3555b2a5ff8c07f"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/grown_adult.json": [
+    "2ef89254718e80f6baeb573e78880b3385d6b44268c29dda5fbec884dc8f485e"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/grown_teen.json": [
+    "de2b64bcf36671b0704e70b6ca3b970d19c08d7e4b1b46ac12cc43ae36b15e44"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/max_skill.json": [
+    "682753b77f906049a124886d06df1500c44a1d643e811ef6ddae3f7c86c5f9c9"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/rare_treasure.json": [
+    "93e4c16377a2b6c9a4a52008aa1d8b94f3b4166dc8f28963c5834f5f4873fe3b"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/returned_home.json": [
+    "35d29d7e3278e18e55dbb02c740d28f81072c221fbf7e145cf23b94d7d1521b4"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/shared_walk.json": [
+    "45d92e0e803f06e8790fb6bb842dd16a0c77f8843dd9509e7074744bcb2f6e26"
+  ],
+  "resources/assets/lyacompanion/models/item/advancements/team_kill.json": [
+    "d66529d52769c9cde7f6672f3657e93389128a324e0fa85f6782be8a38e56f0d"
+  ],
+  "resources/assets/lyacompanion/models/item/dog_saddlebag.json": [
+    "5e5dbad33c28ce5345bb17c7016a95d1f02bb940c102ada61d3e4588e641c556"
+  ],
+  "resources/assets/lyacompanion/models/item/dog_saddlebag_medium.json": [
+    "c2c3f308946c0227148ec3954369eb767b0b8c5973862c7bca1fe913e73f2389"
+  ],
+  "resources/assets/lyacompanion/models/item/dog_saddlebag_small.json": [
+    "d668c16db254549faf757f64eca24a92fd5bd994f08162bbbc109679917c68a1"
+  ],
+  "resources/assets/lyacompanion/models/item/dormant_charm.json": [
+    "d60e4cfa45b5bd2d4febce5cd06f8df24a81c6f2a806765f18b502b4e9d000a6"
+  ],
+  "resources/assets/lyacompanion/models/item/lya_charm.json": [
+    "4de2ee9cd9c0a1c041e3ad5ad259d5178a22606ed845776dd9fcf51ae9395191"
+  ],
+  "resources/assets/lyacompanion/models/item/lya_charm_3d.json": [
+    "63e046756d12e7630a3a19507f73c3a2975489e9da11adfc858953ab79b35c3c"
+  ],
+  "resources/assets/lyacompanion/models/item/lya_egg.json": [
+    "5152749309bf1186b37ec4aa11189377bad307efdcd1bcd0e70df97f22a2d737"
+  ],
+  "resources/assets/lyacompanion/models/item/pet_bed.json": [
+    "8acb7f339bb36c854441cb1c9dd6193a082792a185908f16dff45a7dcfae4ed9"
+  ],
+  "resources/assets/lyacompanion/models/item/pet_bowl.json": [
+    "17866b4391781f4652c2d3f7db5b1e9eaaa70e2e78d7a5747f9af9ddddc931ab"
+  ],
+  "resources/assets/lyacompanion/textures/block/bed_base.png": [
+    "47c382f466e2386f9f8c5ca1be22eccdc0efc0ece9e5eccdde62c2b75549baad"
+  ],
+  "resources/assets/lyacompanion/textures/block/bed_bolster.png": [
+    "f4ced440b3736377f3d110b40911eda9a1e494703e9a552c79bf2e70580e6ef9"
+  ],
+  "resources/assets/lyacompanion/textures/block/bed_border.png": [
+    "8ef0caf34d2883ac7980d3317d4dbdef706c7b0b4aec19c8ffb34ea348b18342"
+  ],
+  "resources/assets/lyacompanion/textures/block/bed_brass.png": [
+    "010ece242a1c0de8a760f2c9bd62d6ad25738a0148a37d826c750becc4375ad6"
+  ],
+  "resources/assets/lyacompanion/textures/block/bed_cushion.png": [
+    "f1f4e47594aae9c0984f2fd4710849a100c2d02623c31230dbeae6565da9895d"
+  ],
+  "resources/assets/lyacompanion/textures/block/bed_frame.png": [
+    "1312c2adf942bbd110df1f9e39f699e608cc2937243e2edd3d3478d732e0bef1"
+  ],
+  "resources/assets/lyacompanion/textures/block/bed_quilt.png": [
+    "2ab4745dec6c14a8c0daffbd1034fc94adc4687c104780e90513389c83560e56"
+  ],
+  "resources/assets/lyacompanion/textures/block/bowl_food.png": [
+    "13331d68b019bdd4d405965eabd1437e44f44961a9b320e526826ed6bf02870d"
+  ],
+  "resources/assets/lyacompanion/textures/block/bowl_metal.png": [
+    "288db740a105b3285771b36a782e8d56b7319efe550b7706d72c2423663c8950"
+  ],
+  "resources/assets/lyacompanion/textures/block/bowl_water.png": [
+    "d1a43e1eb62b30a9c904267fc73e0a07e93625e4f7384cb5d531d42ea15f9bfb"
+  ],
+  "resources/assets/lyacompanion/textures/entity/lya.png": [
+    "5ffa5db36047ce400b37da2dc3de610894b41f35bf2f05d10d72df654eb640a9"
+  ],
+  "resources/assets/lyacompanion/textures/entity/lya_adult_12.png": [
+    "8b4543928aebb84c02ad107af35b321766a7ed4aa91d597be3ba076115be6f20"
+  ],
+  "resources/assets/lyacompanion/textures/entity/lya_adult_4.png": [
+    "64ccd799ad308ff4086448259f6a891fd15fb592665047640eb49967bb369e62"
+  ],
+  "resources/assets/lyacompanion/textures/entity/lya_adult_8.png": [
+    "f128d0fa908f141f95a754d5a0702500b6e8c0192e566e84de4a3fd7fc79935f"
+  ],
+  "resources/assets/lyacompanion/textures/entity/lya_puppy_4.png": [
+    "6e065b684ba5d75aed6c1b8a8011e3368b17d097eb6ae9e77d5a91c22195be24"
+  ],
+  "resources/assets/lyacompanion/textures/entity/lya_teen_4.png": [
+    "94c53f356a647ce91d3d3983b62efdf11e0f9fa0d9bf000aeb441f2c731ad777"
+  ],
+  "resources/assets/lyacompanion/textures/entity/lya_teen_8.png": [
+    "177fa54a300b2bfb849e6c6ac2377f7003ecae8995e0ab848910269437a8abd0"
+  ],
+  "resources/assets/lyacompanion/textures/gui/bag_slot.png": [
+    "50ddfa3cfc575c98292dd467f7826b5dca92f5a361e219b4fc77d6d03495ec8b"
+  ],
+  "resources/assets/lyacompanion/textures/gui/commands/stay.png": [
+    "f8aba8defe224013dc33a4b1b8863b1c1560dff5e4324a70b58e4248d984996d"
+  ],
+  "resources/assets/lyacompanion/textures/gui/inventory_button.png": [
+    "d2d409ef681ed1ead7379a9e58feadeab0637d0d16066972ee8d8b7c4d947690"
+  ],
+  "resources/assets/lyacompanion/textures/gui/inventory_button_hover.png": [
+    "b77b0c7da2c4ea62592fc01509d1cc4a3ec118f7228fac565e48b36f5ac6322a"
+  ],
+  "resources/assets/lyacompanion/textures/gui/inventory_paw_glyph.png": [
+    "0ba2f438dcb20289f37e0d539393922eee0cfee71c85b3bbaa713b5b01475148"
+  ],
+  "resources/assets/lyacompanion/textures/gui/mouth_slot.png": [
+    "9221b3a60dea6de850671cefe7edafbe064b4b67f678c7f18fd4125d70c1a4c6"
+  ],
+  "resources/assets/lyacompanion/textures/gui/paw_placeholder.png": [
+    "3542d38464f4d83d00a07b9af99247b2dafcc9108794448c6da39f63e5ba0d35"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/armor.png": [
+    "8a157991739f5c40dcd5c0279277168601e58e01726028d932d6c863209ef76d"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/armor_muted.png": [
+    "714dc7fb204cb5c89b0171773d22e7efbf3009d10b8ee2a3e8688377d9b1267d"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/bed.png": [
+    "4628cd3defbf4122daf7d40b36e32412db92a4dfbde71bd51b8886b55512b124"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/bed_muted.png": [
+    "2ccc26c857ad266332fdaca4bf9b3af069df93c6131bec10bf90554862cbbe6d"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/bite.png": [
+    "ce59376fb6757854b60c6786ebc38d7753786711bc90c2f84c8d505bcec7ad9e"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/bite_muted.png": [
+    "cf9da12f93985631d2a3dedb56d25b35ef6149f72317a1a6f5c015cff0491064"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/chest.png": [
+    "9eb2f0dccc401815d1e41dd60a43ae750dd744f1a92a37a98cfac35b8def0566"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/chest_muted.png": [
+    "6f3afe7a28f84e3a45a6f6e7f6f7c94abe8645f40d93bbd7328576a7dc4f1ef9"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/critical.png": [
+    "d9743f4de7d4144be8d54a2cd7a8cf27e7ded8a1f4038fd508ab02bd19aaef89"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/critical_muted.png": [
+    "3e35c1198c539f1a5987d5474ad9bc159816ac8cc615a78327fb4bf312903240"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/gem.png": [
+    "6077262e2e00e4bc26c624c68378f98a54b36e5fc2a92dacb2bb7e753a5d39e2"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/gem_muted.png": [
+    "000047bc4f786fa0a833de61f323891deffff3848e6bcee90b433a9231438137"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/grown_adult.png": [
+    "9d2ca0118b3e1005c5a0021aad5f3584ec643d52b86f6bde30a1aa3377199424"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/grown_teen.png": [
+    "772891715ee475afa9e4662e88967cf9536dc14638cd936d67f9ce4452453532"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/guard.png": [
+    "f8716660b77bc34c2de50dc037d70ab0ada37deda866eee26655ad9f3d666d7b"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/guard_muted.png": [
+    "0303a029eea2e3f5e6a97a74a79e8a4a70e92c7f19bbf16c3684dcb10ed1f868"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/heal.png": [
+    "c663e59f4aa75759b32b05607a6b9991ceed68486669a65f41d74e41f091aef5"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/heal_muted.png": [
+    "56d1a163a1ecc3ce3b33c9745cb793d62146e848e1ed7847d9b0a7a316b7e3a2"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/health.png": [
+    "a437e02f40c110899547553846e6eafcce4d38e303165455d278ae39a89e04e7"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/health_muted.png": [
+    "69c9d5c5dba15045147f2c6c8738eb80d006474204a88b5490c48dc6ab4280ed"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/lock.png": [
+    "109bb48f82927b371d4dacd1161328272c9bcea4c1e5754754c1bdb492369b91"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/lock_muted.png": [
+    "8cba432ab35c1770df486983f1d0037b7a1d7192d522b79e0403e379cb2de2c4"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/luck.png": [
+    "0551140b06b7463f6664f5509ebfcf2039b82f6d76f9b1723a3489fcdd0ccabe"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/luck_muted.png": [
+    "9518a3f3c8cc6f352060e2b568b575ac4633d5279d525cfcf33b8b65713ee75a"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/master_angel.png": [
+    "0f874d25ea9c5c1f96cba438096ef8e478bb272a4680b0fbca6c04aab657f9f3"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/master_angel_muted.png": [
+    "0fd2be0511e442e36b55835dd53263cdb852b115c8095b7e1a043dc015f4c1c6"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/master_second_chance.png": [
+    "c9b7208db7ad1e8bad6b3fea893ca4bc7208947761d5a57ce9c4564e05f7cd0e"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/master_second_chance_muted.png": [
+    "3b0b26059da4902dd6cc5ced02c67ef3bfd27b3b29aef281ef6b6873ae1716fc"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/master_teamwork.png": [
+    "8ea69e8db97ec0381afebfb1ee302c98c29b6e65564151244d27c76ed41774c7"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/master_teamwork_muted.png": [
+    "1bb1ef09161e6f0d5b76ee1c37811a4e09d78da64361c4d3eb20aa33ff6cea10"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/master_tracker.png": [
+    "d1852db8973213b22745e66df935188712a7c4842b6b5e3574a065992fce7c97"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/master_tracker_muted.png": [
+    "4c312295ecb7f3122374f06611504a21838511b06759ca307f5b95a2aae74f4d"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/range.png": [
+    "7d855dd8fbd947b88d740f659587d0548e873409badad56c6a6bdf6cd814cba8"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/range_muted.png": [
+    "ab84f0946577fdbf931fcdcf34f0cea0a2043dc43b7806bef67a66f643622ce6"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/regen.png": [
+    "28bd67b830d4b891e9c04e6b5040622b22f93e2c4094041bf3b4d4e50515caf9"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/regen_muted.png": [
+    "2f9b2f8ac90f12bd1ee59c8745774c9e05c64a04573f231f0cf0e517376a778a"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/resist.png": [
+    "e515523152c27f10ef70ab465e370d3fed51d00a8da2e53b7779aed56481de8a"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/resist_muted.png": [
+    "9457295e94a05b1289d94727dd22e234622faded96bfc71e78fb64df66e0eb34"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/speed.png": [
+    "603bf648737545f26add539b77cf47092ce641bc146127ef07b54698e71743ac"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/speed_muted.png": [
+    "4cfebcf4a6caf2fc5481921e38c262c23850b07839315b74098648f198d9d6ca"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/swiftness.png": [
+    "e36e69d7ba010a24d624d03c491f12d0b73b9ded37e21c73149c55f5761a72cb"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/swiftness_muted.png": [
+    "a1b76ccd27934e8ec1feae3c28bca340b98276d6a284a4fc6f4dbcd4967d65db"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/timer.png": [
+    "dad834188b2fd1f7874f2fdc6359d6d9f98a281029b3fb9cffb578a1da622c15"
+  ],
+  "resources/assets/lyacompanion/textures/gui/skills/timer_muted.png": [
+    "bc16010c305780215e902202f6939e7f09d71c39fbed6e1f70b930fd8df878e1"
+  ],
+  "resources/assets/lyacompanion/textures/gui/status/bubble_0_1.png": [
+    "e41be2694d2d36861f2a568c75735624050b72fc35c0829806d293c6a5307513"
+  ],
+  "resources/assets/lyacompanion/textures/gui/status/bubble_0_2.png": [
+    "0b707d093e767d9b926baacad7ff288d31f1783c01979bbe2a2297e174142e1a"
+  ],
+  "resources/assets/lyacompanion/textures/gui/status/bubble_1_0.png": [
+    "63b6b68ff6bdc1d10a226766f412d39812ce4b60980dc3b311ab1f098776f58e"
+  ],
+  "resources/assets/lyacompanion/textures/gui/status/bubble_1_1.png": [
+    "bff366c4a3b01168de1d6d672d93199c30b97a7a4e0903b39d58470be8c98a08"
+  ],
+  "resources/assets/lyacompanion/textures/gui/status/bubble_1_2.png": [
+    "c1b3284921501931c7a225b4b3d54a99da12d1122ffc173d0e2aa1d0831d7e7d"
+  ],
+  "resources/assets/lyacompanion/textures/gui/status/bubble_2_0.png": [
+    "659670af02e56e5829a221652be20b1b88db47d3938405817bb211c24e5b9201"
+  ],
+  "resources/assets/lyacompanion/textures/gui/status/bubble_2_1.png": [
+    "90a71a904b051ac1372f625bb771703e0c1949e25f1389b485cc566acb3012f7"
+  ],
+  "resources/assets/lyacompanion/textures/gui/status/bubble_2_2.png": [
+    "ef7e0ce8c81dfa2bf64f0b1fa602d9c3bcf934ced43966f5dbe73cf9c8d803ef"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/all_masteries.png": [
+    "0f874d25ea9c5c1f96cba438096ef8e478bb272a4680b0fbca6c04aab657f9f3"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/defend_owner.png": [
+    "f8716660b77bc34c2de50dc037d70ab0ada37deda866eee26655ad9f3d666d7b"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/first_guide.png": [
+    "d1852db8973213b22745e66df935188712a7c4842b6b5e3574a065992fce7c97"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/first_kill.png": [
+    "ce59376fb6757854b60c6786ebc38d7753786711bc90c2f84c8d505bcec7ad9e"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/first_rest.png": [
+    "4628cd3defbf4122daf7d40b36e32412db92a4dfbde71bd51b8886b55512b124"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/first_skill.png": [
+    "0ba2f438dcb20289f37e0d539393922eee0cfee71c85b3bbaa713b5b01475148"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/first_treasure.png": [
+    "9eb2f0dccc401815d1e41dd60a43ae750dd744f1a92a37a98cfac35b8def0566"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/grown_adult.png": [
+    "9d2ca0118b3e1005c5a0021aad5f3584ec643d52b86f6bde30a1aa3377199424"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/grown_teen.png": [
+    "772891715ee475afa9e4662e88967cf9536dc14638cd936d67f9ce4452453532"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/max_skill.png": [
+    "d9743f4de7d4144be8d54a2cd7a8cf27e7ded8a1f4038fd508ab02bd19aaef89"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/rare_treasure.png": [
+    "6077262e2e00e4bc26c624c68378f98a54b36e5fc2a92dacb2bb7e753a5d39e2"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/returned_home.png": [
+    "c9b7208db7ad1e8bad6b3fea893ca4bc7208947761d5a57ce9c4564e05f7cd0e"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/shared_walk.png": [
+    "603bf648737545f26add539b77cf47092ce641bc146127ef07b54698e71743ac"
+  ],
+  "resources/assets/lyacompanion/textures/item/advancements/team_kill.png": [
+    "8ea69e8db97ec0381afebfb1ee302c98c29b6e65564151244d27c76ed41774c7"
+  ],
+  "resources/assets/lyacompanion/textures/item/dog_saddlebag.png": [
+    "dcb320234e7c71d22339f54e1901bf0aac6bd4cd977926ccd9ab77fe4a679506"
+  ],
+  "resources/assets/lyacompanion/textures/item/dog_saddlebag_medium.png": [
+    "5357282eab425a23714be9db523fd767d32bb0c2e855ffdb8239a6a6c4f281f7"
+  ],
+  "resources/assets/lyacompanion/textures/item/dog_saddlebag_small.png": [
+    "6faeaf925970e14bea3c1f595aa7d1d8b5f1d2c080d1db7a680a7f3be5c96420"
+  ],
+  "resources/assets/lyacompanion/textures/item/dormant_charm.png": [
+    "f13ea5fe596efe914ebd5ca8a7622aa02cd6af87caa8223ffefd517cd9ce1067"
+  ],
+  "resources/assets/lyacompanion/textures/item/lya_charm.png": [
+    "8e958deaaad0a2df824484872014ddf7fe090d4520f01766f63c8e5e8c932c77"
+  ],
+  "resources/assets/lyacompanion/textures/item/lya_charm_3d.png": [
+    "d478e60e7822e6e346b623746a26643f3284a4f7ee7674f0c7fded2ea41c18b0"
+  ],
+  "resources/assets/lyacompanion/textures/item/lya_egg.png": [
+    "b4ce36a1959aaf6ee92db888af9e3a2b59b71d3314a16fb06d905eb6d2255609"
+  ]
+}

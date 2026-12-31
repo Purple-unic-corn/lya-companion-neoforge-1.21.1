@@ -1,0 +1,8 @@
+# Ověření multi-loader základu Lyi
+
+- **NeoForge 1.21.1**: nová oddělená vývojová kopie, 49/49 GameTests, Gradle build prošel. Původní publikovaný JAR a tag 2.5.3 beze změny. Testovací rebuild není náhradou za publikovanou binárku.
+- **Fabric 1.21.1 alpha.1**: Java 21, Fabric Loader 0.20.1, Fabric API 0.116.19. Gradle build a skutečný `runGametest` 49/49. Doplňková samostatná dev-only kontrola ukládání a obnovy dat hráče a přívěsku po respawnu prošla také (50/50). Produkční JAR nezměněn: `lyadogcompanion-2.5.3-fabric-alpha.1-1.21.1.jar`, 400056 B, SHA256 `f574223b2ed7c13a75dc4f926535733b41bb14e801498789bf244fff223541e8`.
+- **Forge 1.20.1 alpha**: Forge 47.4.32, Java 17, skutečný Gradle build včetně Mixin AP a renameJar prošel. První běh 48/49 odhalil rozdíl v obnově uloženého zdraví štěněte ve Forge 1.20.1; opraveno obnovením atributů a zdraví po načtení. Druhý skutečný GameTestServer: **49/49**, exit 0. JAR `lyadogcompanion-2.5.3-forge-1.20.1-alpha.jar`, 408566 B, SHA256 `99410e4cace9db19c7e6a6d2f5d9206b2421c9f6d43a1c2c7edb2a8c099eae97`.
+- Společný základ: 72/72 čistých pravidel Java 17, 136/136 identických assetů ve všech třech JAR, všech 33 produkčních datapack zdrojů, 15/15 kontrolovaných klíčových tříd. Statický audit 72 JSON (7 receptů / 24 advancement záznamů včetně 3 recipe unlocků) v každém zdrojovém modulu.
+
+**Omezení:** vizuální test klienta nové platformy a živý multiplayer zbývají, migrace existujících save dat mezi loadery/verzemi není zaručena. Používat oddělenou testovací instanci. Při těchto testech nebyly publikovány žádné nové JAR ani soubory na CurseForge. Zdrojový strom je nyní určen pro samostatnou vývojovou větev multiloader.

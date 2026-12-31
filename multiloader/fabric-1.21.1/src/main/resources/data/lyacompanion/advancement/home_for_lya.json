@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "lyacompanion:lya_charm",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.lyacompanion.home.title"
+    },
+    "description": {
+      "translate": "advancement.lyacompanion.home.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "adopted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "adopted"
+    ]
+  ],
+  "sends_telemetry_event": false,
+  "parent": "lyacompanion:root"
+}

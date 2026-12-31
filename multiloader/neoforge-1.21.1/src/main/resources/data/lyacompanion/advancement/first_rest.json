@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "lyacompanion:lya_charm",
+      "count": 1,
+      "components": {
+        "minecraft:custom_model_data": 22004
+      }
+    },
+    "title": {
+      "translate": "advancement.lyacompanion.first_rest.title"
+    },
+    "description": {
+      "translate": "advancement.lyacompanion.first_rest.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "earned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ],
+  "sends_telemetry_event": false,
+  "parent": "lyacompanion:first_drink"
+}

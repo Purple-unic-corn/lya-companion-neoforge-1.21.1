@@ -1,0 +1,1 @@
+PASS: 72 common rules checks, compiled for Java 17

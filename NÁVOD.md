@@ -9,7 +9,7 @@ Nový název: **Lya - Dog Companion**. Nově sestavené JARy mají název `lyado
 
 ## Instalace
 1. Použij Minecraft Java 1.21.1 s NeoForge 21.1.x a Java 21.
-2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyacompanion-2.4.0.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
+2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyadogcompanion-2.5.0.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
 3. Mod nejprve vyzkoušej v novém světě; před změnou existujícího světa si udělej zálohu.
 4. V kreativním inventáři se objeví záložka Lya – parťačka. Vezmi si její vajíčko. V survivalu lze získat vajíčko pomocí povoleného příkazu `/give @s lyacompanion:lya_egg`. Lya se ve světě přirozeně negeneruje.
 
@@ -61,9 +61,10 @@ Lya vede k nejbližšímu vhodnému dostupnému nálezu v načtené oblasti. Nek
 Úspěšné skutečné dovedení k bloku/zvířeti nadále přidává 3 XP dle cooldownu opakovaného cíle; nalezení předmětu na zemi pouze případný dosavadní 1 XP za povel s dvouminutovým cooldownem, aby se nedal opakovaně vydělávat XP odhazováním věcí. Stávající advancement Za čenichem zůstává.
 
 ## Inventář Lyi
-- Nasaď **Lyin přívěsek s tlapkou** do vyhrazeného slotu. Stiskni **B** (lze přemapovat) nebo klikni na tlačítko s tlapkou přímo v běžném inventáři hráče nad vybaveným přívěskem. Tlačítko se zobrazí jen při nasazeném přívěsku. Funguje pouze pro vlastníka Lyi s vybaveným přívěskem, také když je Lya schovaná nebo odpočívá. V GUI je živý náhled Lyi, pokud je načtená v aktuální dimenzi. Prázdný slot v tlamě má šedou ikonu otevřené tlamy; slot brašny šedou ikonu brašny. Nadpis je lokalizovaný podle jazyka hry.
+- Nasaď **Lyin přívěsek s tlapkou** do vyhrazeného slotu. Stiskni **B** (lze přemapovat) nebo klikni na tlačítko s tlapkou vpravo vedle zelené knihy receptů. Bez přívěsku je tlapka viditelná šedě s nápovědou, při skutečně nasazeném přívěsku je aktivní. Když je místo obsazené viditelnými záložkami, widgety či sloty, tlačítko hledá volné umístění vedle knihy, nad inventářem nebo na jeho okraji. Při naprosto zaplněném rozhraní funguje B. Funguje pouze pro vlastníka Lyi s vybaveným přívěskem, také když je Lya schovaná nebo odpočívá. V GUI je živý náhled Lyi, pokud je načtená v aktuální dimenzi. Prázdný slot v tlamě má šedou ikonu otevřené tlamy; slot brašny šedou ikonu brašny. Nadpis je lokalizovaný podle jazyka hry.
+- Otevření tlapkou je překryv celého okna Lyi nad ztmaveným neinteraktivním inventářem hráče, i při přepínání Výbava/Schopnosti. Zavři křížkem, Escape nebo klávesou inventáře (obvykle E): vrátíš se do původního hráčova inventáře. B z herního světa se chová jako dřív a zavře se rovnou do hry. Kliknutí mimo překryv neovládá pozadí. Před otevřením polož předmět z kurzoru; při zavření server standardně vrátí nesený předmět do inventáře (případný přesah jako běžný předmět u hráče).
 - Levý slot: **tlama**, jeden kus libovolného předmětu. Nese ho viditelně. Meče jí přidávají své základní útočné poškození k jejím 5 bodům poškození; nejde o další nezávislé útoky ani o přenos očarování.
-- Pravý slot: **Psí brašna / Dog Saddlebag**. Brašna odemkne 12 slotů (4 × 3). Před sundáním je nutné úložné sloty vyprázdnit. Brašny jsou viditelné na těle Lyi. Předměty, brašna i postoj se uloží k vlastníku, takže přetrvají schování, opětovné přivolání, zotavení po smrti i uložení hry.
+- Pravý slot: **Psí brašna / Dog Saddlebag**. Malá brašna odemkne 4 sloty, střední 8 a velká 12 (4 × 3); věk určuje největší směnitelnou brašnu, ne kapacitu nasazené. Před sundáním je nutné úložné sloty vyprázdnit. Brašny jsou viditelné na těle Lyi. Předměty, brašna i postoj se uloží k vlastníku, takže přetrvají schování, opětovné přivolání, zotavení po smrti i uložení hry.
 - Recept brašny: 5 kůží, tyčka a 2 provázky. V crafting tabulce přesně takto:
 
   | Kůže | Kůže | Kůže |
@@ -184,6 +185,8 @@ Vlastní mod včetně kódu a vlastní grafiky je nyní pod GNU GPLv3 (GPL-3.0-o
 
 ## Advancementy Lyi (2.2.0)
 
+Ve verzi 2.4.1 jsou opravené vlastní ikonky (chybné fialovo-černé textury). Dříve dosažené advancementy se nemění.
+
 V Minecraft Advancements (obvykle klávesa L) se objeví vlastní záložka **Lya - Dog Companion** po vyrobení neaktivního přívěsku nebo získání Lyi. Klasické ikony a rámečky ukazují odemčené a dosud neodemčené milníky; název a popis zobrazí najetí na ikonu. Další uzly se odhalují podle standardního chování vanilla advancementů.
 
 | Větev | Milník | Podmínka |
@@ -214,3 +217,16 @@ V Minecraft Advancements (obvykle klávesa L) se objeví vlastní záložka **Ly
 - Bojové milníky se neodemknou za bezbranná hospodářská zvířata. Společný boj vyžaduje skutečné zásahy obou parťáků do stejného nepřítele. Obrana vyžaduje úspěšný úder proti nepříteli, který nedávno zranil majitele.
 - Aktualizace existujícího světa zachovává starý advancement Domov pro Lyu, level, zkušenosti a schopnosti. Pokud už Lyu vlastníš, dostaneš úvodní milníky a odměny za prokazatelně dosažené úrovně, schopnosti a mistrovství. Staré události, které nebyly zaznamenány (například počet ušlých bloků a vzácný nález), se začnou počítat od nové verze.
 - Advancementy nemění ekonomiku XP; jsou odměnou za hraní bez dodatečných předmětů a zkušeností.
+
+
+## Životní etapy (2.5.0)
+
+| Věk | Podmínky | Základní životy / poškození | Povolené brašny |
+|---|---|---|---|
+| Puppy | nová adopce | 12 / 2 | 4 |
+| Teen | level 5, 250 bloků, 3 péče | 18 / 3,5 | 4, 8 |
+| Adult | level 12, 1000 bloků, 8 péčí | 24 / 5 | 4, 8, 12 |
+
+Péče: platné krmení, pohlazení nebo použití misky, nejvýše jednou za 120 sekund pro všechny typy dohromady. V inventáři najeď na věk: tooltip ukáže všechny tři podmínky. Automatický růst vyžaduje bezpečné okolí a blízkost živého majitele. Růst zachovává naučené bonusy, poškození, brašnu, postup i pelíšek.
+
+Brašny: základní crafting = 4 sloty; 2 malé = 8; 3 malé nebo střední + malá = 12. Větší typ nasadíš až v daném věku, včetně ověření Shift+kliknutí. Existující brašny ze starší verze zůstávají velké. Vždy před výměnou vyprázdni náklad. Nově vzniklá Lya je štěně, dříve uložená Lya zůstává dospělá.

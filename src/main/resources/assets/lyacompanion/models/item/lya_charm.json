@@ -75,6 +75,18 @@
         "custom_model_data": 22018
       },
       "model": "lyacompanion:item/advancements/all_masteries"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22019
+      },
+      "model": "lyacompanion:item/advancements/grown_teen"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22020
+      },
+      "model": "lyacompanion:item/advancements/grown_adult"
     }
   ]
 }

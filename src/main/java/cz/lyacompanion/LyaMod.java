@@ -45,13 +45,15 @@ public final class LyaMod {
     public static final DeferredItem<BlockItem> BOWL_ITEM=ITEMS.registerSimpleBlockItem("pet_bowl",PET_BOWL);
     public static final DeferredItem<Item> DORMANT_CHARM=ITEMS.register("dormant_charm",()->new DormantCharm(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> EGG = ITEMS.register("lya_egg", () -> new LyaEgg(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> SADDLEBAG = ITEMS.register("dog_saddlebag", ()->new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> SADDLEBAG = ITEMS.register("dog_saddlebag", ()->new LyaBagItem(new Item.Properties().stacksTo(1),12));
+    public static final DeferredItem<Item> SADDLEBAG_SMALL = ITEMS.register("dog_saddlebag_small", ()->new LyaBagItem(new Item.Properties().stacksTo(1),4));
+    public static final DeferredItem<Item> SADDLEBAG_MEDIUM = ITEMS.register("dog_saddlebag_medium", ()->new LyaBagItem(new Item.Properties().stacksTo(1),8));
     public static final DeferredBlock<LyaLightBlock> PET_LIGHT=BLOCKS.register("pet_light",()->new LyaLightBlock(BlockBehaviour.Properties.of().noCollission().noOcclusion().replaceable().noLootTable().strength(-1,3600000).lightLevel(state->state.getValue(LyaLightBlock.LIGHT))));
     public static final DeferredItem<Item> CHARM = ITEMS.register("lya_charm", () -> new LyaCharm(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("lya",
         () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.lyacompanion"))
             .icon(() -> EGG.get().getDefaultInstance()).displayItems((p,out) -> {
-                out.accept(EGG.get()); out.accept(DORMANT_CHARM.get()); out.accept(BED_ITEM.get()); out.accept(BOWL_ITEM.get()); out.accept(SADDLEBAG.get());
+                out.accept(EGG.get()); out.accept(DORMANT_CHARM.get()); out.accept(BED_ITEM.get()); out.accept(BOWL_ITEM.get()); out.accept(SADDLEBAG_SMALL.get()); out.accept(SADDLEBAG_MEDIUM.get()); out.accept(SADDLEBAG.get());
             }).build());
 
     public LyaMod(IEventBus bus) {
@@ -60,6 +62,7 @@ public final class LyaMod {
         bus.addListener(this::payloads);
         NeoForge.EVENT_BUS.addListener(this::tickPlayer);
         NeoForge.EVENT_BUS.addListener(this::clonePlayer);
+        NeoForge.EVENT_BUS.addListener(this::loginPlayer);
         NeoForge.EVENT_BUS.addListener(this::assist);
         NeoForge.EVENT_BUS.addListener(this::protectionXp);
         NeoForge.EVENT_BUS.addListener(this::serverStarted);
@@ -67,8 +70,9 @@ public final class LyaMod {
     }
 
     private void payloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("9").playToServer(LyaCharmKeyPayload.TYPE,LyaCharmKeyPayload.CODEC,LyaCharmKeyPayload::handle)
+        event.registrar("11").playToServer(LyaCharmKeyPayload.TYPE,LyaCharmKeyPayload.CODEC,LyaCharmKeyPayload::handle)
             .playToServer(LyaInventoryPayload.TYPE,LyaInventoryPayload.CODEC,LyaInventoryPayload::handle)
+            .playToServer(LyaInventoryReturnPayload.TYPE,LyaInventoryReturnPayload.CODEC,LyaInventoryReturnPayload::handle)
             .playToServer(LyaOrderPayload.TYPE,LyaOrderPayload.CODEC,LyaOrderPayload::handle)
             .playToServer(LyaSearchPayload.TYPE,LyaSearchPayload.CODEC,LyaSearchPayload::handle);
     }
@@ -99,6 +103,9 @@ public final class LyaMod {
     }
     private void datapackSync(net.neoforged.neoforge.event.OnDatapackSyncEvent event){
         LyaAdvancementLayout.apply(event.getPlayerList().getServer());
+    }
+    private void loginPlayer(PlayerEvent.PlayerLoggedInEvent event){
+        if(event.getEntity() instanceof ServerPlayer player)LyaOfflineDeaths.reconcile(player);
     }
     private void clonePlayer(PlayerEvent.Clone event) {
         LyaState.copyOnClone(event.getOriginal(),event.getEntity());

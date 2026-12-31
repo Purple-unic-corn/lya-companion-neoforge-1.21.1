@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "lyacompanion:gui/skills/master_angel"
+    "layer0": "lyacompanion:item/advancements/all_masteries"
   }
 }

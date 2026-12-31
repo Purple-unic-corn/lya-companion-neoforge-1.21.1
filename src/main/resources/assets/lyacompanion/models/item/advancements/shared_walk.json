@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "lyacompanion:gui/skills/speed"
+    "layer0": "lyacompanion:item/advancements/shared_walk"
   }
 }

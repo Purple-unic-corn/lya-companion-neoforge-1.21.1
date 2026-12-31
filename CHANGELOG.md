@@ -1,3 +1,33 @@
+# 2.5.0 – Lya's Life Stages (testovací)
+
+- Nová Lya začíná jako Puppy (12 HP, základní útok 2), Teen dosáhne na levelu 5 po 250 blocích a 3 péčích (18 HP, útok 3,5) a Adult na levelu 12 po 1 000 blocích a 8 péčích (24 HP, útok 5). Všechny podmínky jsou kumulativní a serverové; platné krmení, pohlazení či použití misky mají společný 120s cooldown. Splnění čeká na bezpečný okamžik poblíž majitele mimo boj.
+- Růst probíhá na stejné entitě, s věkově odlišnou geometrií, velikostí kolize, animacemi a texturou Copper Red Merle. Stávající uložený mazlíček bez věkového údaje se migruje jako Adult; zdraví, schopnosti, XP, pelíšek, přívěsek a vybavení zůstávají. Schování, smrt, načtení ani odpojení věk nevrátí zpět.
+- Malá brašna má 4 sloty (původní základní recept), střední 8 (2 malé), velká 12 (3 malé nebo střední + malá). Existující `dog_saddlebag` zůstává velká, aby se neztratily uložené předměty. Puppy smí malou, Teen malou/střední a Adult všechny. Růst sám o sobě kapacitu nezvyšuje. Před vyjmutím brašny musí být náklad prázdný.
+- Tmavá kožená brašna má šest kombinací velikosti a věku; inventář zachovává 194×239 px, přidává věk s nápovědou růstu, velikost brašny a zamčené sloty. Dva nové advancementy využívají přesné vlastní PNG Kamila bez přečíslování předchozích ikon a kritérií.
+- 49/49 povinných serverových GameTests, 14/14 atlasová kontrola ikon, 6/6 vizuálních kombinací a 4/4 výstupy receptů. Grafický klient 2.5.0 ověřen v odděleném singleplayer testovacím světě (adopce, automatický růst po zrychlené přípravě hodnot, batohy, recepty, oba advancementy a respawn). Živý multiplayer dosud neověřen. Před aktualizací udělej zálohu světa; v multiplayeru aktualizuj obě strany.
+
+# 2.4.3 – Zotavení offline a ochrana XP (testovací)
+
+- Při úmrtí Lyi bez připojeného majitele server uloží čas smrti, UUID majitele a UUID konkrétní Lyi. Při dalším přihlášení se přenese do stavu zotavení; pokud už čas uplynul, vrátí se do registrovaného pelíšku. Stará/neplatná kopie nemůže ovlivnit jinou či aktuální Lyu.
+- Každý skutečný cíl má vlastní desetiminutový cooldown na XP bez ohledu na kategorii hledání. Střídání A–B–A jej neobejde. Zbylý cooldown z 2.4.0–2.4.2 se migruje, vypršené záznamy se uklízí.
+- 43/43 povinných serverových GameTests a kontrola 12/12 advancement ikon. Stejné herní ID, uložený postup, inventář, model, textury a recepty. Aktualizuj klient i server; jde o soukromou testovací verzi.
+
+# 2.4.2 – Překryv inventáře a adaptivní tlačítko (testovací)
+
+- Tlapka je v survivalovém inventáři vpravo vedle knihy receptů. Při kolizi s viditelnými widgety nebo sloty vybere druhé místo, volnou horní záložku či místo na okraji; zohledňuje otevřenou knihu i úzké GUI. Bez přívěsku je šedá s nápovědou.
+- Kliknutí otevře celé stávající okno Lyi nad ztmaveným, neinteraktivním inventářem hráče. Překryv si zachová kontext při přepínání Výbava/Schopnosti.
+- Křížek, Escape nebo dokonfigurovaná klávesa inventáře vrátí hráče do původního inventáře. Kliknutí mimo okno nepropadá do pozadí a neodhazuje předměty. B dál otevírá samostatné okno.
+- Server při otevření kontroluje skutečný přívěsek, aktivní menu i prázdný kurzor. Při návratu proběhne běžná serverová úschova neseného předmětu a úplná synchronizace hráčova inventáře; postup i crafting vstupy se zachovávají.
+- 39/39 serverových GameTests, 12/12 kontrola atlasu ikon. Jde o soukromou testovací verzi; grafické rozhraní následně ověřeno ve hře.
+
+# 2.4.1 – Advancement icon hotfix and new name
+
+- Mod přejmenován na Lya - Dog Companion a výstup na lyadogcompanion-<verze>.jar. Interní mod ID lyacompanion a světové identifikátory zachovány.
+
+- Opraveno všech 12 vlastních ikon advancementů: původní 32×32 obrázky jsou beze změny zkopírovány do složky item atlasu a modely nyní odkazují na správná místa. Fialovo-černé zástupné textury již nejsou použity.
+- Přidán regresní ověřovač skutečného atlasu Minecraft 1.21.1; původní JAR 2.4.0 reprodukuje chybu a opravený JAR projde.
+- Jde pouze o opravu grafických prostředků. Všech 19 advancementů, jejich ID, kritéria a CustomModelData, již splněný postup, herní kód i licence GNU GPLv3 jsou zachovány.
+
 # 2.4.0 – Lya's Tracking
 
 - Povel Hledej v kolečku G otevírá druhé kolečko kategorií: všechny cíle, rudy, truhly, zajímavé bloky, zvířata a předměty na zemi.

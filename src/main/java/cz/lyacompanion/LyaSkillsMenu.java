@@ -17,16 +17,19 @@ public final class LyaSkillsMenu extends AbstractContainerMenu {
     private final LyaMenuData progress;
     private final DataSlot[] ranks=new DataSlot[LyaSkill.values().length];
     private final DataSlot masters;
-    public LyaSkillsMenu(int id,Inventory inv,RegistryFriendlyByteBuf unused){this(id,inv);}
-    LyaSkillsMenu(int id,Inventory inv){
-        super(LyaMod.SKILLS_MENU.get(),id);owner=inv.player;
+    private final boolean fromInventory;
+    public boolean fromInventory(){return fromInventory;}
+    public LyaSkillsMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,buf.readBoolean());}
+    LyaSkillsMenu(int id,Inventory inv){this(id,inv,false);}
+    LyaSkillsMenu(int id,Inventory inv,boolean fromInventory){
+        super(LyaMod.SKILLS_MENU.get(),id);owner=inv.player;this.fromInventory=fromInventory;
         progress=new LyaMenuData(owner,this::addDataSlot);
         for(LyaSkill s:LyaSkill.values()) ranks[s.ordinal()]=LyaMenuData.stat(owner,this::addDataSlot,0,p->LyaSkills.rank(p,s));
         masters=LyaMenuData.stat(owner,this::addDataSlot,0,LyaSkills::masterMask);
     }
-    static void open(ServerPlayer p){
-        if(!LyaInventoryMenu.canOpen(p))return;
-        p.openMenu(new SimpleMenuProvider((id,inv,player)->new LyaSkillsMenu(id,inv),Component.translatable("menu.lyacompanion.skills")),buf->{});
+    static void open(ServerPlayer p,boolean fromInventory){
+        if(!LyaInventoryMenu.canOpen(p)||!p.containerMenu.getCarried().isEmpty())return;
+        p.openMenu(new LyaMenuProvider((id,inv,player)->new LyaSkillsMenu(id,inv,fromInventory),Component.translatable("menu.lyacompanion.skills")),buf->buf.writeBoolean(fromInventory));
     }
     public long level(){return progress.level();}
     public int xp(){return progress.xp();}
@@ -43,7 +46,7 @@ public final class LyaSkillsMenu extends AbstractContainerMenu {
     @Override public void clicked(int slot,int button,ClickType type,Player player){} // absolutely no item slots
     @Override public boolean clickMenuButton(Player p,int id){
         if(!(p instanceof ServerPlayer server)||!stillValid(p)||!getCarried().isEmpty())return false;
-        if(id==BACK){LyaInventoryPayload.openEquipment(server);return true;}
+        if(id==BACK){LyaInventoryPayload.openEquipment(server,fromInventory);return true;}
         if(id>=BUY_FIRST&&id<BUY_FIRST+ranks.length)return LyaSkills.buy(server,LyaSkill.values()[id-BUY_FIRST]);
         if(id>=MASTER_FIRST&&id<MASTER_FIRST+LyaMastery.values().length)return LyaSkills.buyMaster(server,LyaMastery.values()[id-MASTER_FIRST]);
         return false;

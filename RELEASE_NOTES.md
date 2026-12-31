@@ -1,3 +1,50 @@
+# Lya - Dog Companion 2.5.0 – Life Stages
+
+- New paws grow from Puppy to Teen to Adult using cumulative level, walked blocks and care. Stages are persisted and change safely in place, preserving equipped items, XP, health deficit and learned skills. Existing companions migrate as adult.
+- Three craftable bag tiers: basic 4, two small bags for 8, three small or medium + small for 12. Only compatible ages can equip these; unlocked slots match the actual bag tier. Existing large bag identity and cargo stay intact.
+- Six body/accessory model configurations, original red-merle fur and dark leather with stage-specific animations, mouth anchors and collision dimensions.
+- Native GUI growth tooltip, capacity labels and locked slots; two new advancements with the owner-supplied exact icons. All old advancement IDs and server-side evidence preserved.
+- **49/49 required GameTests, 14/14 custom advancement sprite checks, 6/6 model atlas combinations and 4/4 recipes.** Verified in a real single-player client: survival adoption, legacy migration, both automatic growth transitions (accelerated test progress, actual walking), bag restrictions/capacities and crafting, advancement icons, recall and bed recovery with gear retained. Live multiplayer testing remains pending.
+
+Minecraft Java 1.21.1 · NeoForge 21.1.269 · Java 21. Back up your world and update both sides of multiplayer together.
+
+---
+
+# Lya - Dog Companion 2.4.3 – Offline Recovery & Search XP
+
+- If Lya dies while her owner is disconnected, a server-wide saved-data journal records the authoritative entity and actual death tick. On login the normal recovery period continues, or Lya returns to her bed if it has expired.
+- Each physical search result has its own persistent ten-minute reward cooldown. Alternating targets cannot earn repeated XP early; existing cooldowns migrate and expired entries are pruned.
+- **43/43 required server GameTests passed; 12/12 advancement sprites pass the atlas check.** All existing IDs, assets, recipes, player data and equipment preserved. New fixes were verified on GameTestServer, not a live multiplayer session.
+
+Minecraft Java 1.21.1 · NeoForge 21.1.269 · Java 21. Update both client and server.
+
+---
+
+# Lya - Dog Companion 2.4.2 – Inventory Overlay
+
+- The paw button appears beside the recipe book, relocates around discoverable widgets and slots, and is gray with a tooltip without the pendant.
+- The full equipment/skills window is layered over a dimmed, inactive player inventory. Close via X, Escape or your inventory key to return; B still opens the standalone inventory.
+- Server-validated opening and tab transitions, cursor item conservation, full resync of the original inventory on return.
+- All existing progress, recipes, assets and mod ID preserved; includes the 2.4.1 advancement icon fix and new project name.
+- **39/39 server GameTests passed; 12/12 advancement sprites pass the atlas regression check.** The 2.4.1 icon repair was verified in game by the owner. The new modal GUI was subsequently verified in game.
+
+Minecraft Java 1.21.1 · NeoForge 21.1.269 · Java 21. Update both client and server for multiplayer.
+
+---
+
+# Lya - Dog Companion 2.4.1 – Advancement Icon Hotfix
+
+- Renamed the project to Lya - Dog Companion and the artifact to `lyadogcompanion-2.4.1.jar`; the persistent internal mod ID stays `lyacompanion`.
+- Fixed all 12 custom advancement icons. Their original 32×32 pixel art is now placed under the item atlas directory and correctly referenced by the display-only item models.
+- The previous missing-texture checkerboard was caused by item models referencing GUI textures not stitched in the Minecraft 1.21.1 blocks/item atlas.
+- All existing advancement IDs, criteria, display model IDs, progression, inventories, gameplay and GNU GPLv3 remain unchanged.
+
+**36/36 server GameTests passed; 12/12 custom sprites pass the atlas regression checker.** A live graphical-client confirmation of the hotfix remains pending.
+
+Minecraft Java 1.21.1 · NeoForge 21.1.269 · Java 21. Replace the old JAR after a world backup.
+
+---
+
 # Lya Companion 2.4.0 – Targeted Tracking
 
 ## What's new

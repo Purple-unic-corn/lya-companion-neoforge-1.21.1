@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "lyacompanion:gui/inventory_paw_glyph"
+    "layer0": "lyacompanion:item/advancements/first_skill"
   }
 }

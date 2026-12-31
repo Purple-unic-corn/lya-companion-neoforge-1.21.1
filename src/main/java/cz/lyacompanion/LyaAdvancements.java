@@ -19,7 +19,7 @@ final class LyaAdvancements {
         WALK("shared_walk"), TREASURE("first_treasure"), RARE("rare_treasure"), GUIDE("first_guide"),
         KILL("first_kill"), TEAM("team_kill"), DEFEND("defend_owner"),
         SKILL("first_skill"), MAX_SKILL("max_skill"), LEVEL_25("level_25"), TREE("full_tree"),
-        PRESTIGE("first_prestige"), MASTERIES("all_masteries");
+        PRESTIGE("first_prestige"), MASTERIES("all_masteries"), GROWN_TEEN("grown_teen"), GROWN_ADULT("grown_adult");
         final String id;
         Milestone(String id){this.id=id;}
         int bit(){return 1<<ordinal();}

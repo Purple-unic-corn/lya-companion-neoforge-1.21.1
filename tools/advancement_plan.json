@@ -249,6 +249,32 @@
       "depth": 7,
       "row": 3,
       "sample_obtained": false
+    },
+    {
+      "id": "grown_teen",
+      "title": "Už nejsem štěně",
+      "label": "Už nejsem štěně",
+      "description": "Už nejsem štěně",
+      "parent": "home_for_lya",
+      "frame": "task",
+      "icon": "custom:grown_teen",
+      "branch": "growth",
+      "depth": 2,
+      "row": 4,
+      "sample_obtained": false
+    },
+    {
+      "id": "grown_adult",
+      "title": "Věrná parťačka",
+      "label": "Věrná parťačka",
+      "description": "Věrná parťačka",
+      "parent": "grown_teen",
+      "frame": "goal",
+      "icon": "custom:grown_adult",
+      "branch": "growth",
+      "depth": 3,
+      "row": 4,
+      "sample_obtained": false
     }
   ],
   "note": "Design preview; displayed earned states are illustrative. První krok is the root description/milestone; native tab title uses Lya - Dog Companion. Native frame positions calculated as depth×28 and row×27."

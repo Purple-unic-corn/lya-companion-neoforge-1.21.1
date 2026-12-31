@@ -25,7 +25,9 @@ final class LyaAdvancementLayout {
         new Node("level_25","max_skill",4f,3f),
         new Node("full_tree","level_25",5f,3f),
         new Node("first_prestige","full_tree",6f,3f),
-        new Node("all_masteries","first_prestige",7f,3f)
+        new Node("all_masteries","first_prestige",7f,3f),
+        new Node("grown_teen","home_for_lya",2f,4f),
+        new Node("grown_adult","grown_teen",3f,4f)
     };
     private LyaAdvancementLayout(){}
     private static ResourceLocation id(String key){return ResourceLocation.fromNamespaceAndPath(LyaMod.ID,key);}

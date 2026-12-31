@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "lyacompanion:gui/skills/gem"
+    "layer0": "lyacompanion:item/advancements/rare_treasure"
   }
 }

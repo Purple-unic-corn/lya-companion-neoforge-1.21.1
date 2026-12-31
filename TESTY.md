@@ -95,3 +95,35 @@ Sestavení a příkaz `build runGameTestServer -x downloadAssets` na Minecraft 1
 - Skutečný odhalený blok železné rudy je nalezen v herním světě. Lya nepotvrdí dovedení, dokud majitel nedorazí, poté se udělí odpovídající XP a advancement. Použita skutečná herní pozice s prázdným dosažitelným sousedním blokem a pevnou podlahou.
 - Ověřeno hledání skutečné krávy a shodného spadlého předmětu podle vzoru v hlavní ruce, odmítnutí předmětu vyhrazeného někomu jinému, žádná změna počtu vzoru ani nalezeného předmětu, ztracený/odstraněný cíl bez odměny. Hledání předmětu nedává běžné 3 XP za dovedení.
 - Verzi 2.3.0 majitelka potvrdila funkční přímo ve hře. Nové grafické kolečko, jeho podnabídky, čmuchací póza a částicová stopa v reálném klientu verze 2.4.0 zatím nebyly ručně ověřeny.
+
+## Změny 2.4.1 – oprava ikon advancementů
+
+- Hlášení ze skutečného klienta: vlastní achievementy zobrazovaly fialovo-černý zástupný obrázek, zatímco běžné Minecraft položky se zobrazovaly správně.
+- Příčina potvrzena proti skutečnému `assets/minecraft/atlases/blocks.json` z Minecraft 1.21.1 a implementaci DirectoryLister: textury `gui/skills/...` nebyly součástí atlasu item modelů.
+- Regresní skript `tools/verify_advancement_icons.py` reprodukuje chybu se starým JAR 2.4.0 a ověřuje 12/12 opravených modelů ve 2.4.1, včetně původních nezměněných 32×32 obrázků a CustomModelData.
+- Všech 36 serverových GameTests prošlo. Java class soubory a data všech advancementů jsou bajtově totožné s 2.4.0. Opravené ikony v reálném grafickém klientu ještě čekají na potvrzení.
+
+## Změny 2.4.2 – adaptivní tlačítko a překryv
+
+- Všech 39 povinných serverových GameTests prošlo (36 předchozích + 3 nové). Regresní kontrola 12/12 advancement ikon a všech existujících modelů, textur, receptů a advancement dat je beze změny.
+- Čistá geometrie ověřila hlavní pozici vpravo od knihy, rezervované místo jiného modu, další kolize záložek, volnou horní záložku a zobrazení v úzkém režimu knihy receptů.
+- Ověřena serverová autorizace, zákaz otevření při neseném předmětu, přenos příznaku overlay přes síť a oba konstruktory menu, nezávislý režim B a přechod záložek bez předčasného uzavření.
+- Skutečné serverové zavření vrací tři kusy z kurzoru, nezmění crafting vstup ani předmět v tlamě, resynchronizuje původní inventář, odmítne neplatný nebo již zavřený identifikátor; ověřen návrat ze schopností.
+- Grafický klient v tomto prostředí nemá dostupný displej. Zobrazení, vracení po křížku/Esc/E a případné nestandardní grafické prvky jiných modů musí být potvrzené ve skutečném klientu. Předchozí opravené advancement ikonky 2.4.1 už majitelka potvrdila ve hře.
+
+
+## Změny 2.4.3 – zotavení offline a ochrana XP
+
+- Všech 43 povinných serverových GameTests prošlo (39 předchozích + 4 nové). Skutečná metoda smrti entity bez dostupného majitele byla vyvolána na serveru. Ověřen záznam po serializaci/načtení, jedno použití, čas smrti, odmítnutí staré/neplatné kopie a cizího majitele, zrušení hlídání, návrat do pelíšku včetně uplynulého času a zachování zdraví, XP a výbavy.
+- Tři dosažené skutečné cíle A–B–A (železo, měď, železo) dávají jen 6 XP; návrat na již odměněné místo před přesným koncem cooldownu nedává XP. Ověřena migrace a ukládání cooldownů, rozdílné dimenze a úklid vypršených záznamů.
+- 12/12 ikon advancementů prošlo atlasovým ověřením; 167 souborů assets/data shodných s 2.4.2. V reálném klientu byla ověřena předchozí verze 2.4.2; tyto nové serverové změny nebyly samostatně odehrány v živém multiplayeru se dvěma klienty.
+
+
+## Změny 2.5.0 – Lya's Life Stages
+
+- Úspěšné sestavení a 49/49 povinných NeoForge GameTests (43 předchozích + 6 nových). Předchozí dospělé scénáře využívají odpovídající migrační fixture; survival adopce a creative egg ověřují nové Puppy.
+- Růst: průchod všemi podmínkami, zákaz přechodu bez levelu/chůze/péče, v boji, na dálku nebo v blokovaném prostoru; změna kolizních rozměrů, základních HP/útoku při zachování naučených bonusů a chybějících HP, stejné UUID, neměnný obsah/kapacita batohu, XP, permanentní etapový postup a dva skutečné advancementy.
+- Zákaz větší brašny v Puppy i Teen včetně Shift-kliknutí, simulovaného vložení přes slot a zamčených řádků; 4/8/12 skutečně přístupných míst, výměna jen prázdné brašny, růst bez automatického zvětšení. Reálný RecipeManager potvrdil všechny čtyři recepty.
+- Existující kompletní 12slotová brašna, položka v posledním slotu a 17 HP zůstaly při migraci dospělé Lyi. Žádné vymyšlené růstové milníky. Ověřeno entity NBT Puppy, návrat do pelíšku, péče z jídla/vody/pohlazení se společným cooldownem.
+- Kontrola `tools/verify_life_stages.py`: šest 256×128 atlasů, 35 krychlí s platnými neprůhlednými UV v každé kombinaci, přesné původní dva soubory ikon dodané Kamilou, recepty. Kontrola `tools/verify_advancement_icons.py`: 14/14 custom sprite ikon správně v item atlasu.
+- Přesný JAR 2.5.0 byl ověřen v reálném singleplayer klientu: migrace starší Lyi, adopce na pelíšku s oběma miskami, skutečná chůze a péče, 12/18/24 HP, odmítnutí nadměrného batohu, 4/8/12 slotů, zachování předmětů při růstu i odvolání a respawnu, recepty 2 malé / 3 malé / střední + malý a obě ikony advancementů ve hře. Pro zrychlený test růstu byly v samostatném zálohovaném testovacím světě nastaveny hodnoty těsně před hranicemi (249 a 999 bloků); věk se neměnil ručně, obě etapy nastaly automaticky při chůzi. Živý multiplayer nebyl testován.

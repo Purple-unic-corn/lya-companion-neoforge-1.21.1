@@ -9,9 +9,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.SimpleMenuProvider;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-public record LyaInventoryPayload() implements CustomPacketPayload {
+public record LyaInventoryPayload(boolean fromInventory) implements CustomPacketPayload {
+    public LyaInventoryPayload(){this(false);}
     public static final Type<LyaInventoryPayload> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"inventory"));
-    public static final StreamCodec<RegistryFriendlyByteBuf,LyaInventoryPayload> CODEC=StreamCodec.unit(new LyaInventoryPayload());
+    public static final StreamCodec<RegistryFriendlyByteBuf,LyaInventoryPayload> CODEC=StreamCodec.composite(net.minecraft.network.codec.ByteBufCodecs.BOOL,LyaInventoryPayload::fromInventory,LyaInventoryPayload::new);
     @Override public Type<? extends CustomPacketPayload> type(){return TYPE;}
     public static void handle(LyaInventoryPayload payload,IPayloadContext context){
         if(!(context.player() instanceof ServerPlayer p) || !p.isAlive() || p.isSpectator()) return;
@@ -20,14 +21,19 @@ public record LyaInventoryPayload() implements CustomPacketPayload {
         }
         if(LyaState.status(p)==LyaState.NONE){LyaState.message(p,"need_egg");return;}
         if(!LyaCharmBinding.valid(p,p.getData(LyaMod.CHARM_EQUIPMENT))){LyaState.message(p,"charm_invalid");return;}
-        if(p.containerMenu!=p.inventoryMenu) return;
-        openEquipment(p);
+        if(!canRequest(p))return;
+        openEquipment(p,payload.fromInventory());
     }
-    static void openEquipment(ServerPlayer p){
+    static boolean canRequest(ServerPlayer p){
+        return p.containerMenu==p.inventoryMenu&&p.inventoryMenu.getCarried().isEmpty()&&LyaInventoryMenu.canOpen(p);
+    }
+    static void openEquipment(ServerPlayer p){openEquipment(p,false);}
+    static void openEquipment(ServerPlayer p,boolean fromInventory){
         if(!LyaInventoryMenu.canOpen(p))return;
+        if(!p.containerMenu.getCarried().isEmpty())return;
         LyaEntity dog=LyaState.active(p);
         int entityId=dog!=null && dog.level()==p.level()?dog.getId():-1;
-        p.openMenu(new SimpleMenuProvider((id,inv,player)->new LyaInventoryMenu(id,inv,p,entityId),
-            Component.translatable("menu.lyacompanion.inventory")),buf->buf.writeVarInt(entityId));
+        p.openMenu(new LyaMenuProvider((id,inv,player)->new LyaInventoryMenu(id,inv,p,entityId,fromInventory),
+            Component.translatable("menu.lyacompanion.inventory")),buf->{buf.writeVarInt(entityId);buf.writeBoolean(fromInventory);});
     }
 }

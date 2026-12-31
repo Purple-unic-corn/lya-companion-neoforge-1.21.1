@@ -26,7 +26,8 @@ final class LyaGear extends SimpleContainer {
         LyaState.data(owner).putInt("Stance",stance);
         sync(owner);
     }
-    boolean hasBag(){return getItem(BAG).is(LyaMod.SADDLEBAG.get());}
+    int capacity(){return Math.min(LyaBagItem.capacity(getItem(BAG)),LyaGrowth.age(owner).maxBag);}
+    boolean hasBag(){return capacity()>0;}
     static boolean emptyCargo(net.minecraft.world.Container c) {
         for(int i=FIRST;i<SIZE;i++) if(!c.getItem(i).isEmpty()) return false;
         return true;
@@ -35,14 +36,14 @@ final class LyaGear extends SimpleContainer {
         super.setChanged();
         LyaState.data(owner).put("Gear",ContainerHelper.saveAllItems(new CompoundTag(),getItems(),owner.registryAccess()));
         LyaEntity dog=LyaState.active(owner);
-        if(dog!=null){dog.applySkills(owner,true);dog.applyGear(getItem(MOUTH),hasBag(),stance(owner));}
+        if(dog!=null){dog.applySkills(owner,true);dog.applyGear(getItem(MOUTH),capacity(),stance(owner));}
     }
     static void sync(ServerPlayer owner){
         LyaEntity dog=LyaState.active(owner);
         if(dog!=null){
             LyaGear gear=new LyaGear(owner);
             dog.applySkills(owner,true);
-            dog.applyGear(gear.getItem(MOUTH),gear.hasBag(),stance(owner));
+            dog.applyGear(gear.getItem(MOUTH),gear.capacity(),stance(owner));
         }
     }
 }

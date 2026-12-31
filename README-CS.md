@@ -29,3 +29,11 @@ Verze 2.2.0 přidává vlastní záložku 19 advancementů, bez změny dosavadn�
 Verze 2.3.0: povelové kolečko G, hlídání, návrat domů, aport a nové přirozené reakce.
 
 Verze 2.4.0: cílené stopování, kategorie i konkrétní cíle, postupné odemykání a částicová stopa.
+
+Verze 2.4.1 opravuje 12 vlastních ikon advancementů bez změny postupu.
+
+Verze 2.4.3: zotavení při smrti Lyi během odpojení hráče a oddělené cooldowny za nalezení jednotlivých cílů.
+
+Verze 2.4.2: adaptivní tlapka vedle receptů a překryv inventáře s bezpečným návratem.
+
+Verze 2.5.0: Puppy/Teen/Adult, brašny 4/8/12 slotů, růstový tooltip a dva advancementy. 49/49 serverových testů.

@@ -26,7 +26,7 @@ final class LyaSkills {
     static int masterMask(ServerPlayer p){return LyaState.data(p).getInt(MASTERS)&15;}
     static boolean master(ServerPlayer p,LyaMastery m){return (masterMask(p)&m.bit())!=0;}
     static long prestigePoints(ServerPlayer p){return Math.max(0,prestige(p)-Integer.bitCount(masterMask(p)));}
-    static int maxHealth(ServerPlayer p){return 24+4*rank(p,LyaSkill.HEALTH);}
+    static int maxHealth(ServerPlayer p){return LyaGrowth.age(p).baseHealth+4*rank(p,LyaSkill.HEALTH);}
     static int restSeconds(ServerPlayer p){return 30-5*rank(p,LyaSkill.RECOVERY);}
     static int radius(int rank,boolean master){return master?32:12+4*rank;}
     static int vertical(int rank,boolean master){return master?12:rank==0?5:4+2*rank;}

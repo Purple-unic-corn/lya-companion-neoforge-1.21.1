@@ -2,7 +2,7 @@
 
 **A loyal, fluffy red merle Australian Shepherd companion for Minecraft Java Edition 1.21.1 (NeoForge).**
 
-[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.4.0](https://img.shields.io/badge/Version-2.4.0-blue)](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
+[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.5.0](https://img.shields.io/badge/Version-2.5.0-blue)](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
 
 [Download the latest JAR](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest) • [Installation](INSTALLATION.md) • [Český návod](NÁVOD.md) • [Changelog](CHANGELOG.md)
 
@@ -18,23 +18,23 @@ Lya - Dog Companion adds one personal dog companion per player. Lya follows and 
 
 ✅ **A loyal companion** — friendly, protective and configurable combat stance  
 ✅ **Survival adoption** — craft a dormant pendant and prepare Lya's home  
-✅ **Companion inventory** — mouth slot, saddlebag and 12 storage slots  
+✅ **Companion inventory** — mouth slot and age-gated 4/8/12-slot leather saddlebags  
 ✅ **Skill tree** — 16 skills, three ranks each, uncapped levels and prestige  
 ✅ **Exploration** — occasional treasure finds and guidance to nearby points of interest  
 ✅ **Care and recovery** — refillable bowls, hunger, health, home respawn and pendant replacement  
 ✅ **Vanilla-style interface** — native XP bar, gray inventory panels and custom 32×32 pixel-art icons  
-✅ **19 native advancements** — home, care, exploration, combat and skill milestones
+✅ **21 native advancements** — home, care, growth, exploration, combat and skill milestones
 ✅ **Czech and English** — localized names and tooltips
 
 ---
 
 ## Project name
 
-Lya Companion has been renamed **Lya - Dog Companion**. New builds use the `lyadogcompanion-<version>.jar` filename; existing published release assets keep their original names. The internal mod ID remains `lyacompanion` for compatibility with existing worlds and saves.
+Formerly Lya Companion; now **Lya - Dog Companion**. New builds use the `lyadogcompanion-<version>.jar` filename. The internal mod ID remains `lyacompanion` so existing worlds, advancements and items stay compatible.
 
 ## 🚀 Quick Start
 
-1. Download `lyacompanion-2.4.0.jar` from [Releases](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest).
+1. Download `lyadogcompanion-2.5.0.jar` from [Releases](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest).
 2. Install Minecraft Java 1.21.1 with NeoForge 21.1.269.
 3. Place the JAR in the instance's `mods/` directory.
 4. Launch Minecraft and open a world.
@@ -42,7 +42,7 @@ Lya Companion has been renamed **Lya - Dog Companion**. New builds use the `lyad
 ```text
 <minecraft instance>/
 └── mods/
-    └── lyacompanion-2.4.0.jar
+    └── lyadogcompanion-2.5.0.jar
 ```
 
 **Updating?** Back up your world, close Minecraft and remove the old Lya - Dog Companion JAR before installing the new one. On multiplayer, use the same mod version on the server and each client.
@@ -100,7 +100,8 @@ The bed becomes her home. A lost pendant may be replaced by crafting another dor
 | **R** | Summon / recall |
 | **Shift + R** | Ask Lya to search |
 | Hold **G**, point and release | Open the command wheel and issue an order |
-| **B** or paw button | Open her equipment/skills tabs |
+| **B** | Open her equipment/skills tabs from the world |
+| Paw beside the recipe book | Open Lya’s equipment/skills as a modal overlay of your player inventory |
 | Right-click Lya with empty hand | Pet |
 | Shift + right-click Lya with empty hand | Sit / follow |
 | Right-click with dog food | Feed |
@@ -108,7 +109,11 @@ The bed becomes her home. A lost pendant may be replaced by crafting another dor
 | Right-click a bowl with empty hand | Inspect portions |
 | Shift + right-click a bowl with empty hand | Empty the bowl |
 
-The saddlebag unlocks twelve cargo slots. The mouth slot can visibly carry an item; torches provide temporary lighting and swords provide an attack bonus. Lya naturally rests or sniffs when the owner is idle, can eat and drink near her home, and recovers at her registered bed after defeat.
+A small/medium/large saddlebag unlocks 4/8/12 cargo slots, respectively. A Puppy can wear only small, a Teen small or medium, and an Adult any tier. Older bags retain their 12-slot ID. Growth does not upgrade the bag. The mouth slot can visibly carry an item; torches provide temporary lighting and swords provide an attack bonus. Lya naturally rests or sniffs when the owner is idle, can eat and drink near her home, and recovers at her registered bed after defeat.
+
+## Player inventory overlay
+
+The paw moves beside the recipe book in the survival inventory and searches for a non-overlapping free location if standard widgets or slots occupy its preferred position. Without an equipped pendant it remains gray with an explanatory tooltip. Clicking it opens the full companion inventory over the dimmed player inventory. Escape, the inventory key, or the close button returns to the player inventory from either companion tab. Background clicks are inert. B still opens a standalone screen from gameplay.
 
 ## 🐾 Command wheel and personality
 
@@ -198,7 +203,7 @@ Not a Forge, Fabric, Bedrock, or KubeJS addon.
 
 ## ✅ Verification
 
-The 2.4.0 release adds targeted search with rank-validated categories, actual block/entity/item detection, target revalidation and arrival checks. All **36 required server GameTests passed**, including the previous 31 tests. Version 2.3.0 was also confirmed working by the owner in a live game; the new 2.4.0 interface and particles still need a graphical-client walkthrough. Test in a backup world before updating your primary save. Update both client and server when playing multiplayer.
+The 2.4.1 hotfix restores the 12 custom advancement icons by placing the original art in the Minecraft item atlas. The regression checker reproduces the original missing-sprite error on 2.4.0 and verifies all 12 sprites against the actual 1.21.1 atlas definition on 2.4.1. All **49 required server GameTests passed**, including growth thresholds, legacy adult migration, bag authorization and recipes, entity/owner persistence, offline recovery and prior inventory/cooldown tests. All 14 custom advancement icons resolve into the item atlas and all 6 age/equipment atlas combinations passed static validation. The 2.4.1 icons and 2.4.2 modal GUI were confirmed in a live game. The 2.5.0 client compiled but was not played in a live graphical session; verify all age/model and GUI transitions in your test world. Test in a backup world before updating your primary save. Update both client and server when playing multiplayer.
 
 ## 🔧 For Developers
 
@@ -237,6 +242,10 @@ design/                     # GUI design references
 
 ## 📝 Version History
 
+- **2.5.0** — Life stages, age-gated capacity and leather gear, two growth advancements.
+- **2.4.3** — Offline-owner death recovery and independent search reward cooldowns.
+- **2.4.2** — Adaptive paw and modal player-inventory return.
+- **2.4.1** — Fix the 12 custom advancement icon textures in the item atlas.
 - **2.4.0** — Targeted tracking, category and exact-target choices, rank locks and scent particles.
 - **2.3.0** — Command wheel, guard, return home, fetch and richer idle reactions.
 - **2.2.0** — Native Lya - Dog Companion tab and 19 advancements.
@@ -261,4 +270,4 @@ The original Lya - Dog Companion code and custom artwork are licensed under the 
 
 Report bugs and suggestions in [Issues](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/issues). Please include your Minecraft, NeoForge and mod versions, steps to reproduce, and any relevant sanitized log excerpt.
 
-**Current version:** 2.4.0 • **Development status:** Active development
+**Current version:** 2.5.0 • **Development status:** Active development

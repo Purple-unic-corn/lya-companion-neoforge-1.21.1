@@ -46,7 +46,8 @@ final class LyaState {
         CompoundTag d=data(p);
         if (d.getInt("State")==NONE) {
             d.putInt("State",STORED);
-            d.putFloat("Health",24);
+            d.putInt(LyaGrowth.STAGE,LyaAge.PUPPY.ordinal());
+            d.putFloat("Health",LyaAge.PUPPY.baseHealth);
             d.putLong("NextFind",now(p)+20L*180);
         }
     }
@@ -55,7 +56,7 @@ final class LyaState {
         if(status(p)!=NONE)return false;
         Vec3 pos=Vec3.atBottomCenterOf(bed).add(0,.3125,0);
         // Entire 0.75 x 1.15 model must fit above the bed, not just its head block.
-        var box=new net.minecraft.world.phys.AABB(pos.x-.375,pos.y,pos.z-.375,pos.x+.375,pos.y+1.15,pos.z+.375);
+        var box=LyaMod.LYA.get().getDimensions().scale(LyaAge.PUPPY.scale).makeBoundingBox(pos);
         if(!level.noCollision(box)||!level.getFluidState(bed.above()).isEmpty())return false;
         CompoundTag before=data(p).copy();
         adopt(p);
@@ -137,7 +138,7 @@ final class LyaState {
         if (dog==null) return false;
         dog.tame(p);
         dog.applySkills(p,false);
-        dog.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(5.0D);
+        dog.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(LyaGrowth.age(p).baseAttack);
         dog.setCustomName(Component.literal("Lya"));
         dog.setPersistenceRequired();
         dog.moveTo(pos.x,pos.y,pos.z,p.getYRot(),0);
@@ -180,21 +181,31 @@ final class LyaState {
     }
 
     static void died(ServerPlayer p,LyaEntity dog) {
-        if(!current(p,dog)) return;
+        if(!current(p,dog))return;
+        beginRecovery(p,dog.getUUID(),now(p));
+    }
+
+    static void beginRecovery(ServerPlayer p,UUID entity,long deathTick){
         CompoundTag d=data(p);
+        if(status(p)!=ACTIVE||entity==null||!d.hasUUID("Entity")||!entity.equals(d.getUUID("Entity")))return;
         LyaOrders.clearPersisted(p);
         d.putInt("State",RESTING);
         d.remove("Entity");
         d.putFloat("Health",LyaSkills.maxHealth(p));
         d.putBoolean("Sitting",false);
         int seconds=LyaSkills.restSeconds(p);
-        d.putLong("RestUntil",now(p)+20L*seconds);
-        message(p,"resting",seconds);
+        long now=now(p);
+        // Time spent offline is counted in server ticks, not wall-clock downtime.
+        long until=Math.min(deathTick,now)+20L*seconds;
+        d.putLong("RestUntil",until);
+        if(until>now)message(p,"resting",(until-now+19)/20);
     }
 
     static void tick(ServerPlayer p) {
         if(p.tickCount%40!=0) return;
+        LyaOfflineDeaths.reconcile(p);
         LyaAdvancements.tick(p);
+        if(status(p)==ACTIVE)LyaGrowth.tryAdvance(p,active(p));
         CompoundTag d=data(p);
         // Bind a loaded existing 2.0.x home on its owner's first ticks after migrating.
         if(status(p)!=NONE){

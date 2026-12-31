@@ -31,7 +31,8 @@ import java.util.EnumSet;
 
 public final class LyaEntity extends Wolf {
     private static final net.minecraft.network.syncher.EntityDataAccessor<ItemStack> MOUTH=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.ITEM_STACK);
-    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> BAG=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> BAG=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> AGE_STAGE=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> STANCE=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> FOOD_LEVEL=net.minecraft.network.syncher.SynchedEntityData.defineId(LyaEntity.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
     public static final int IDLE_NONE=0, IDLE_REST=1, IDLE_SNIFF=2, IDLE_STRETCH=3, IDLE_TILT=4;
@@ -62,10 +63,28 @@ public final class LyaEntity extends Wolf {
 
     @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder){
         super.defineSynchedData(builder);
-        builder.define(MOUTH,ItemStack.EMPTY).define(BAG,false).define(STANCE,LyaGear.NORMAL).define(FOOD_LEVEL,LyaProgress.MAX_FOOD).define(IDLE_POSE,IDLE_NONE).define(PRESTIGE,0).define(ORDER,0).define(HAPPY,false).define(SEARCH_RANK,0);
+        builder.define(MOUTH,ItemStack.EMPTY).define(BAG,0).define(AGE_STAGE,LyaAge.ADULT.ordinal()).define(STANCE,LyaGear.NORMAL).define(FOOD_LEVEL,LyaProgress.MAX_FOOD).define(IDLE_POSE,IDLE_NONE).define(PRESTIGE,0).define(ORDER,0).define(HAPPY,false).define(SEARCH_RANK,0);
     }
     public ItemStack mouthItem(){return entityData.get(MOUTH);}
-    public boolean hasSaddlebag(){return entityData.get(BAG);}
+    public boolean hasSaddlebag(){return bagCapacity()>0;}
+    public int bagCapacity(){return entityData.get(BAG);}
+    public LyaAge ageStage(){return LyaAge.fromId(entityData.get(AGE_STAGE));}
+    @Override protected EntityDimensions getDefaultDimensions(Pose pose){
+        return super.getDefaultDimensions(pose).scale(ageStage().scale);
+    }
+    @Override public void onSyncedDataUpdated(net.minecraft.network.syncher.EntityDataAccessor<?> key){
+        super.onSyncedDataUpdated(key);
+        if(AGE_STAGE.equals(key))refreshDimensions();
+    }
+    @Override public void addAdditionalSaveData(CompoundTag tag){
+        super.addAdditionalSaveData(tag);tag.putInt("LyaGrowthStage",ageStage().ordinal());
+        tag.putInt("LyaBagCapacity",bagCapacity());
+    }
+    @Override public void readAdditionalSaveData(CompoundTag tag){
+        super.readAdditionalSaveData(tag);
+        entityData.set(AGE_STAGE,tag.contains("LyaGrowthStage")?LyaAge.fromId(tag.getInt("LyaGrowthStage")).ordinal():LyaAge.ADULT.ordinal());
+        int capacity=tag.getInt("LyaBagCapacity");entityData.set(BAG,capacity==4||capacity==8||capacity==12?Math.min(capacity,ageStage().maxBag):0);
+    }
     public int stance(){return entityData.get(STANCE);}
     public int foodLevel(){return entityData.get(FOOD_LEVEL);}
     void setFoodLevel(int food){entityData.set(FOOD_LEVEL,Math.clamp(food,0,LyaProgress.MAX_FOOD));}
@@ -75,6 +94,7 @@ public final class LyaEntity extends Wolf {
     int skill(LyaSkill skill){return skillRanks==null?0:skillRanks[skill.ordinal()];}
     boolean mastery(LyaMastery m){return (masteryMask&m.bit())!=0;}
     void applySkills(ServerPlayer owner,boolean healIncrease){
+        entityData.set(AGE_STAGE,LyaGrowth.age(owner).ordinal());
         for(LyaSkill s:LyaSkill.values())skillRanks[s.ordinal()]=LyaSkills.rank(owner,s);
         masteryMask=LyaSkills.masterMask(owner);
         entityData.set(SEARCH_RANK,skill(LyaSkill.SEARCH));
@@ -171,9 +191,9 @@ public final class LyaEntity extends Wolf {
         if(idleTracker!=null) idleTracker.reset();
         interruptIdlePose();
     }
-    void applyGear(ItemStack mouth, boolean bag,int stance){
+    void applyGear(ItemStack mouth, int bag,int stance){
         if(!ItemStack.matches(mouthItem(),mouth)) entityData.set(MOUTH,mouth.copyWithCount(1));
-        entityData.set(BAG,bag);
+        entityData.set(BAG,Math.min(bag,ageStage().maxBag));
         if(stance()!=stance){
             entityData.set(STANCE,stance);
             if(stance==LyaGear.PEACEFUL){setTarget(null);getNavigation().stop();stopBeingAngry();}
@@ -182,7 +202,7 @@ public final class LyaEntity extends Wolf {
         if(mouth.getItem() instanceof SwordItem) mouth.forEachModifier(EquipmentSlot.MAINHAND,(attribute,modifier)->{
             if(attribute.equals(Attributes.ATTACK_DAMAGE) && modifier.operation()==net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE) bonus[0]+=modifier.amount();
         });
-        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(5+skill(LyaSkill.BITE)+Math.max(0,bonus[0]));
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(ageStage().baseAttack+skill(LyaSkill.BITE)+Math.max(0,bonus[0]));
     }
     @Override public void setTarget(LivingEntity target){
         if(target!=null && (stance()==LyaGear.PEACEFUL || target==getOwner() || isAlliedTo(target)||orders!=null&&!orders.allowsTarget(target))) return;
@@ -267,9 +287,9 @@ public final class LyaEntity extends Wolf {
         super.setTame(tamed,updateAttributes);
         if(updateAttributes) {
             var max=getAttribute(Attributes.MAX_HEALTH);
-            if(max!=null) max.setBaseValue(24.0D);
+            if(max!=null) max.setBaseValue(ageStage().baseHealth);
             var atk=getAttribute(Attributes.ATTACK_DAMAGE);
-            if(atk!=null) atk.setBaseValue(5.0D);
+            if(atk!=null) atk.setBaseValue(ageStage().baseAttack);
             if(getHealth()>getMaxHealth()) setHealth(getMaxHealth());
         }
     }
@@ -387,7 +407,10 @@ public final class LyaEntity extends Wolf {
         ServerPlayer owner=ownerPlayer();
         if(owner!=null&&LyaSkills.secondChance(owner,this,source))return;
         super.die(source);
-        if(owner!=null && isDeadOrDying()) LyaState.died(owner,this);
+        if(!isDeadOrDying())return;
+        if(owner!=null)LyaState.died(owner,this);
+        else if(level() instanceof ServerLevel l && getOwnerUUID()!=null)
+            LyaOfflineDeaths.get(l.getServer()).record(getOwnerUUID(),getUUID(),l.getServer().overworld().getGameTime());
     }
     private void hearts() {
         if(level() instanceof ServerLevel l) l.sendParticles(ParticleTypes.HEART,getX(),getY()+0.9,getZ(),5,.3,.28,.3,.01);
@@ -401,7 +424,7 @@ public final class LyaEntity extends Wolf {
                 if(getHealth()<getMaxHealth() || LyaProgress.food(p)<LyaProgress.MAX_FOOD) {
                     heal(5.0F);
                     LyaProgress.feed(p);
-                    if(LyaState.current(p,this)){LyaProgress.activity(p,"Feed",1,120);LyaAdvancements.record(p,this,LyaAdvancements.Milestone.FEED);}
+                    if(LyaState.current(p,this)){LyaProgress.activity(p,"Feed",1,120);LyaAdvancements.record(p,this,LyaAdvancements.Milestone.FEED);LyaGrowth.care(p,this);}
                     if(!player.getAbilities().instabuild) stack.shrink(1);
                     hearts(); playSound(SoundEvents.WOLF_AMBIENT,0.7F,1.3F);
                     LyaState.update(p,this);
@@ -416,6 +439,7 @@ public final class LyaEntity extends Wolf {
                     orders.command(p,isOrderedToSit()?LyaOrder.FOLLOW:LyaOrder.STAY);
                 } else {
                     happyReaction();
+                    LyaGrowth.care(p,this);
                     LyaState.message(p,"petted");
                 }
             }
@@ -526,9 +550,7 @@ public final class LyaEntity extends Wolf {
                 l.sendParticles(p,ParticleTypes.HAPPY_VILLAGER,false,at.x,at.y+.7,at.z,7,.25,.25,.25,.02);
                 LyaState.message(p,"track_found",hit.name(l),hit.at().getX(),hit.at().getY(),hit.at().getZ());
                 LyaAdvancements.guided(p,LyaEntity.this,hit.at());
-                CompoundTag data=LyaState.data(p);String location=hit.rewardKey(l);
-                if(!location.equals(data.getString("LastGuideReward"))||LyaState.now(p)>=data.getLong("NextSameGuideReward")){
-                    data.putString("LastGuideReward",location);data.putLong("NextSameGuideReward",LyaState.now(p)+20L*600);
+                if(LyaGuideRewards.claim(p,hit.rewardKey(l),LyaState.now(p))){
                     if(!(hit.entity() instanceof net.minecraft.world.entity.item.ItemEntity))LyaProgress.award(p,3);
                     if(manualGuide)LyaProgress.activity(p,"Command",1,120);
                 }

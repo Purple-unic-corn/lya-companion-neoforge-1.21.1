@@ -10,6 +10,9 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import cz.lyacompanion.LyaEntity;
+import cz.lyacompanion.LyaAge;
+import java.util.HashMap;
+import java.util.Map;
 import cz.lyacompanion.LyaCharmKeyPayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
@@ -24,7 +27,12 @@ import org.lwjgl.glfw.GLFW;
 
 @Mod(value=LyaMod.ID, dist=Dist.CLIENT)
 public final class LyaClient {
-    public static final ModelLayerLocation LAYER=new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"lya"),"main");
+    private static int renderCapacity(LyaEntity e){
+        int capacity=e.bagCapacity();
+        return capacity==4||capacity==8||capacity==12?Math.min(capacity,e.ageStage().maxBag):e.ageStage().maxBag;
+    }
+    private static String modelKey(LyaAge age,int capacity){return age.key()+"_"+capacity;}
+    private static ModelLayerLocation layer(LyaAge age,int capacity){return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"lya_"+modelKey(age,capacity)),"main");}
     private static final KeyMapping CHARM_KEY=new KeyMapping("key.lyacompanion.charm",KeyConflictContext.IN_GAME,InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_R,"key.categories.lyacompanion");
     private static final KeyMapping SEARCH_KEY=new KeyMapping("key.lyacompanion.search",KeyConflictContext.IN_GAME,KeyModifier.SHIFT,InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_R,"key.categories.lyacompanion");
     private static final KeyMapping ORDER_KEY=new KeyMapping("key.lyacompanion.orders",KeyConflictContext.IN_GAME,InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_G,"key.categories.lyacompanion");
@@ -64,11 +72,21 @@ public final class LyaClient {
             }
         }
     }
-    private void layers(EntityRenderersEvent.RegisterLayerDefinitions e){ e.registerLayerDefinition(LAYER,LyaModel::createLayer); }
+    private void layers(EntityRenderersEvent.RegisterLayerDefinitions e){
+        for(LyaAge age:LyaAge.values())for(int capacity=4;capacity<=age.maxBag;capacity+=4){
+            final int size=capacity;e.registerLayerDefinition(layer(age,size),()->LyaModel.createLayer(age,size));
+        }
+    }
     private void renderers(EntityRenderersEvent.RegisterRenderers e){ e.registerEntityRenderer(LyaMod.LYA.get(),Renderer::new); }
     private static final class Renderer extends MobRenderer<LyaEntity,LyaModel> {
-        private static final ResourceLocation TEX=ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"textures/entity/lya.png");
-        Renderer(EntityRendererProvider.Context ctx) { super(ctx,new LyaModel(ctx.bakeLayer(LAYER)),0.5F);
+        private final Map<String,LyaModel> models=new HashMap<>();
+        Renderer(EntityRendererProvider.Context ctx) {
+            super(ctx,new LyaModel(ctx.bakeLayer(layer(LyaAge.ADULT,12)),LyaAge.ADULT),0.5F);
+            models.put(modelKey(LyaAge.ADULT,12),model);
+            for(LyaAge age:LyaAge.values())for(int capacity=4;capacity<=age.maxBag;capacity+=4){
+                if(age==LyaAge.ADULT&&capacity==12)continue;
+                models.put(modelKey(age,capacity),new LyaModel(ctx.bakeLayer(layer(age,capacity)),age));
+            }
             addLayer(new net.minecraft.client.renderer.entity.layers.RenderLayer<LyaEntity,LyaModel>(this){
                 @Override public void render(com.mojang.blaze3d.vertex.PoseStack pose,net.minecraft.client.renderer.MultiBufferSource buffers,int light,LyaEntity dog,float limb,float amount,float partial,float age,float yaw,float pitch){
                     if(dog.mouthItem().isEmpty()) return;
@@ -76,11 +94,16 @@ public final class LyaClient {
                     getParentModel().mouthPose(pose);
                     pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
                     pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(20));
-                    pose.scale(.55f,.55f,.55f);
+                    float itemScale=.55f*dog.ageStage().scale;pose.scale(itemScale,itemScale,itemScale);
                     ctx.getItemInHandRenderer().renderItem(dog,dog.mouthItem(),net.minecraft.world.item.ItemDisplayContext.GROUND,false,pose,buffers,light);
                     pose.popPose();
                 }
             }); }
+        @Override public void render(LyaEntity e,float yaw,float partial,com.mojang.blaze3d.vertex.PoseStack pose,net.minecraft.client.renderer.MultiBufferSource buffers,int light){
+            model=models.get(modelKey(e.ageStage(),renderCapacity(e)));
+            super.render(e,yaw,partial,pose,buffers,light);
+        }
+        @Override protected float getShadowRadius(LyaEntity e){return super.getShadowRadius(e)*e.ageStage().scale;}
         @Override protected void scale(LyaEntity e,com.mojang.blaze3d.vertex.PoseStack pose,float partial){ pose.scale(.8F,.8F,.8F); }
         @Override protected boolean shouldShowName(LyaEntity e){
             var mc=Minecraft.getInstance();
@@ -104,6 +127,6 @@ public final class LyaClient {
             super.renderNameTag(e,hearts,pose,buffers,light,partial);
             pose.popPose();
         }
-        @Override public ResourceLocation getTextureLocation(LyaEntity e){ return TEX; }
+        @Override public ResourceLocation getTextureLocation(LyaEntity e){return ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"textures/entity/lya_"+modelKey(e.ageStage(),renderCapacity(e))+".png");}
     }
 }

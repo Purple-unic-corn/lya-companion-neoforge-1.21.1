@@ -11,11 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Skill-tree tab matching the approved 288x224 mockup. All purchases are validated by the server. */
-public final class LyaSkillsScreen extends AbstractContainerScreen<LyaSkillsMenu> {
+public final class LyaSkillsScreen extends LyaOverlayScreen<LyaSkillsMenu> {
     private static final int HEADER_GRAY=0xff777777, CARD_GRAY=0xffc6c6c6, MUTED_GRAY=0xffb8b8b8;
     private boolean prestigeView;
     public LyaSkillsScreen(LyaSkillsMenu menu,Inventory inventory,Component title){
-        super(menu,inventory,title);imageWidth=LyaSkillsMenu.WIDTH;imageHeight=LyaSkillsMenu.HEIGHT;
+        super(menu,inventory,title,menu.fromInventory());imageWidth=LyaSkillsMenu.WIDTH;imageHeight=LyaSkillsMenu.HEIGHT;
     }
     private static net.minecraft.network.chat.MutableComponent tr(String key,Object...args){return Component.translatable("skills.lyacompanion."+key,args);}
     private static Component skillName(LyaSkill s){return Component.translatable("skill.lyacompanion."+s.key());}
@@ -60,7 +60,7 @@ public final class LyaSkillsScreen extends AbstractContainerScreen<LyaSkillsMenu
         if(!menu.complete())prestigeView=false;
         box(g,leftPos,topPos,imageWidth,imageHeight,0xffc6c6c6,0xff222222,0xffeeeeee,0xff565656);
         g.fill(leftPos+71,topPos+22,leftPos+148,topPos+24,0xffeeeeee);
-        text(g,Component.literal("Lya"),leftPos+imageWidth-8-font.width("Lya"),topPos+8,124,0xff404040,false);
+        text(g,Component.literal("Lya"),leftPos+imageWidth-(layered()?25:8)-font.width("Lya"),topPos+8,124,0xff404040,false);
         text(g,tr("xp",menu.xp(),menu.xpNeeded()),leftPos+8,topPos+30,56,0xff404040,false);
         LyaHudGraphics.experience(g,font,leftPos+8,topPos+41,menu.level(),menu.xp(),menu.xpNeeded());
         box(g,leftPos+193,topPos+28,87,20,0xffbdbdbd,0xff565656,0xffeeeeee,0xff8b8b8b);

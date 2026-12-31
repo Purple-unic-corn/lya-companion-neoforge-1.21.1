@@ -40,8 +40,16 @@ def make_advancement_assets(resources):
         elif cat=='mod':icon={'id':'lyacompanion:'+art,'count':1}
         else:
             assert cat=='custom'
-            texture='gui/inventory_paw_glyph' if art=='inventory_paw_glyph' else 'gui/skills/'+art
-            assert (a/'textures'/(texture+'.png')).is_file(),texture
+            source='gui/inventory_paw_glyph' if art=='inventory_paw_glyph' else 'gui/skills/'+art
+            # The vanilla blocks atlas stitches textures/item and textures/block, not gui.
+            # An item model pointing directly at a GUI texture bakes a missing-texture sprite.
+            # Preserve the approved artwork byte-for-byte, in the item atlas directory.
+            texture='item/advancements/'+key
+            original=a/'textures'/(source+'.png')
+            assert original.is_file(),source
+            dest=a/'textures'/(texture+'.png')
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            dest.write_bytes(original.read_bytes())
             selector=22000+i
             icon={'id':'lyacompanion:lya_charm','count':1,'components':{'minecraft:custom_model_data':selector}}
             ref='lyacompanion:item/advancements/'+key

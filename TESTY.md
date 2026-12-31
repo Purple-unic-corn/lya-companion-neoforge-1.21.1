@@ -127,3 +127,21 @@ Sestavení a příkaz `build runGameTestServer -x downloadAssets` na Minecraft 1
 - Existující kompletní 12slotová brašna, položka v posledním slotu a 17 HP zůstaly při migraci dospělé Lyi. Žádné vymyšlené růstové milníky. Ověřeno entity NBT Puppy, návrat do pelíšku, péče z jídla/vody/pohlazení se společným cooldownem.
 - Kontrola `tools/verify_life_stages.py`: šest 256×128 atlasů, 35 krychlí s platnými neprůhlednými UV v každé kombinaci, přesné původní dva soubory ikon dodané Kamilou, recepty. Kontrola `tools/verify_advancement_icons.py`: 14/14 custom sprite ikon správně v item atlasu.
 - Přesný JAR 2.5.0 byl ověřen v reálném singleplayer klientu: migrace starší Lyi, adopce na pelíšku s oběma miskami, skutečná chůze a péče, 12/18/24 HP, odmítnutí nadměrného batohu, 4/8/12 slotů, zachování předmětů při růstu i odvolání a respawnu, recepty 2 malé / 3 malé / střední + malý a obě ikony advancementů ve hře. Pro zrychlený test růstu byly v samostatném zálohovaném testovacím světě nastaveny hodnoty těsně před hranicemi (249 a 999 bloků); věk se neměnil ručně, obě etapy nastaly automaticky při chůzi. Živý multiplayer nebyl testován.
+
+## Změny 2.5.1 – Golden Paw 3D
+
+- Gradle build a skutečný NeoForge GameTestServer: 49/49 povinných testů prošlo. Java herní kód a všechny předchozí prostředky kromě modelu/ikony aktivního přívěsku jsou beze změny.
+- tools/verify_charm_model.py porovnal nový a vydaný JAR 2.5.0: 113 krychlí, 678 neprůhledných UV ploch, 8 transformací; 14/14 override položek ve stejném pořadí, ostatní zabalené herní resources byte-identical.
+- tools/VerifyLyaCharmNative.java spustil skutečný Minecraft 1.21.1 BlockModel parser pomocí lokálního NeoForge merged JARu a závislostí. Normal charm zdědí 113 prvků z nového rodiče, všechny override modely jsou samostatné item/generated, GUI rotace (30, −135, 0), měřítko (0,85, 0,85, 0,85), side lighting.
+- 14/14 advancement sprite lookup, 6/6 věkových atlasů, 2/2 vlastních PNG, 4/4 receptů prošlo. Živý grafický test nové verze 2.5.1 zbývá, grafiku před nasazením ověř v kopii světa.
+
+## Změny 2.5.2 – Vanilla Icons
+
+- `python tools/verify_custom_icons.py --jar build/libs/lyadogcompanion-2.5.2.jar --original <ZIP>` ověřuje přesných 50 dodaných PNG 16×16 a 64 cílových textur včetně 14 advancementů. Všech 64 souborů je totožných s příslušným originálem.
+- Všechny 49 povinné serverové GameTests prošly; 14/14 atlasových ikon, 6/6 věkových atlasů, 4/4 receptů a Minecraft 1.21.1 native model parser (113 prvků, 14 override modelů) prošly.
+- Oproti verzi 2.5.1 se v JAR změnilo pouze 64 ikon, 6 odpovídajících klientských tříd se změněnými UV rozměry textur a metadata verze. Živý grafický klient 2.5.2 zatím neověřen.
+
+## Změny 2.5.3 – Cozy Bed 3D
+
+- 49/49 povinných serverových GameTests, 23/23 prvků, 138/138 UV ploch, 4 textury 16×16 a 8 display transformací. Nativní parser Minecraft 1.21.1 ověřil blok i zděděný item model a částicovou texturu. `tools/verify_pet_bed.py` porovná model a textury s původním ZIP a JAR 2.5.2; mění se výhradně model, nové textury a verze v metadatech.
+- 50/50 původních ikon, 64/64 cílových textur, 14/14 advancementů, 113 prvků přívěsku, 6/6 atlasů věku, 4/4 receptů prošlo. Živý grafický klient 2.5.3 dosud neověřen.

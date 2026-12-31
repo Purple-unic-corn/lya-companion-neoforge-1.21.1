@@ -83,7 +83,9 @@ d.polygon([(4,4),(11,4),(13,7),(13,11),(11,13),(4,13),(2,11),(2,7)],fill='#bd805
 d.polygon([(5,4),(10,4),(12,7),(12,10),(10,12),(5,12),(3,10),(3,7)],fill='#f3d9b2')
 for x,y in [(4,7),(6,5),(9,5),(11,7)]: d.rectangle((x,y,x+1,y+1),fill='#7c4834')
 d.rounded_rectangle((5,8,10,11),radius=2,fill='#7c4834')
-save(ch,a/'textures/item/lya_charm.png')
+# The versioned Blockbench charm is authoritative when present.
+if not (a/'models/item/lya_charm_3d.json').exists():
+    save(ch,a/'textures/item/lya_charm.png')
 for name,color in [('bed_border',(153,72,56)),('bed_cushion',(224,190,155)),('bed_base',(105,61,44))]:
     im=Image.new('RGB',(16,16))
     for j in range(16):
@@ -92,13 +94,17 @@ for name,color in [('bed_border',(153,72,56)),('bed_cushion',(224,190,155)),('be
             im.putpixel((i,j),tint(color,shade)[:3])
     save(im,a/f'textures/block/{name}.png')
 for name in ['lya_egg','lya_charm']:
+    if name=='lya_charm' and (a/'models/item/lya_charm_3d.json').exists():
+        continue # preserve the 3D entry point and advancement overrides
     write_json(a/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'lyacompanion:item/{name}'}})
 write_json(a/'blockstates/pet_bed.json',{'variants':{'':{'model':'lyacompanion:block/pet_bed'}}})
 def elem(fr,to,material):
     return {'from':fr,'to':to,'faces':{n:{'texture':'#'+material} for n in ('north','south','east','west','up','down')}}
-write_json(a/'models/block/pet_bed.json',{'ambientocclusion':False,'textures':{'border':'lyacompanion:block/bed_border','cushion':'lyacompanion:block/bed_cushion','base':'lyacompanion:block/bed_base','particle':'lyacompanion:block/bed_border'},'elements':[
-    elem([0,0,0],[16,2,16],'base'),elem([2,2,2],[14,3,14],'cushion'),elem([0,2,0],[2,5,16],'border'),elem([14,2,0],[16,5,16],'border'),elem([2,2,14],[14,5,16],'border'),elem([2,2,0],[14,3,2],'border')
-]})
+# The versioned 3D Blockbench bed is authoritative when its texture is present.
+if not ((a/'models/block/pet_bed.json').exists() and (a/'textures/block/bed_frame.png').exists()):
+    write_json(a/'models/block/pet_bed.json',{'ambientocclusion':False,'textures':{'border':'lyacompanion:block/bed_border','cushion':'lyacompanion:block/bed_cushion','base':'lyacompanion:block/bed_base','particle':'lyacompanion:block/bed_border'},'elements':[
+        elem([0,0,0],[16,2,16],'base'),elem([2,2,2],[14,3,14],'cushion'),elem([0,2,0],[2,5,16],'border'),elem([14,2,0],[16,5,16],'border'),elem([2,2,14],[14,5,16],'border'),elem([2,2,0],[14,3,2],'border')
+    ]})
 write_json(a/'models/item/pet_bed.json',{'parent':'lyacompanion:block/pet_bed'})
 write_json(r/'data/lyacompanion/recipe/pet_bed.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':['W W','WWW','PPP'],'key':{'W':{'tag':'minecraft:wool'},'P':{'tag':'minecraft:planks'}},'result':{'id':'lyacompanion:pet_bed','count':1}})
 write_json(r/'data/lyacompanion/loot_table/blocks/pet_bed.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':'lyacompanion:pet_bed'}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})

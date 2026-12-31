@@ -104,7 +104,7 @@ public final class LyaInventoryScreen extends LyaOverlayScreen<LyaInventoryMenu>
             boolean locked=slot.index>=2&&slot.index<14&&!menu.cargoUnlocked(slot.index);
             box(g,x+slot.x-1,y+slot.y-1,18,18,locked?0xffb3b0aa:0xff8b8b8b);
             if(!slot.hasItem() && (slot.index==0 || slot.index==1)){
-                if(slot.index==0) g.blit(MOUTH_ICON,x+slot.x,y+slot.y,16,16,0,0,32,32,32,32);
+                if(slot.index==0) g.blit(MOUTH_ICON,x+slot.x,y+slot.y,16,16,0,0,16,16,16,16);
                 else g.blit(BAG_ICON,x+slot.x,y+slot.y,0,0,16,16,16,16);
             }
             if(locked){

@@ -39,7 +39,7 @@ public final class LyaSkillsScreen extends LyaOverlayScreen<LyaSkillsMenu> {
         g.fill(x,y+size-1,x+size,y+size,0xffffffff);g.fill(x+size-1,y,x+size,y+size,0xffffffff);
     }
     private static void skillIcon(GuiGraphics g,String name,boolean muted,int x,int y,int size){
-        g.blit(icon(name,muted),x,y,size,size,0,0,32,32,32,32);
+        g.blit(icon(name,muted),x,y,size,size,0,0,16,16,16,16);
     }
     private void text(GuiGraphics g,Component text,int x,int y,int max,int color,boolean center){
         int w=font.width(text);

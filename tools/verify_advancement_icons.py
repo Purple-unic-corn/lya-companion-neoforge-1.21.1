@@ -41,7 +41,7 @@ def verify(jar, minecraft_resources):
             source='gui/inventory_paw_glyph' if art=='inventory_paw_glyph' else f'gui/skills/{art}'
             png=mod.read(resolved)
             assert png==mod.read(f'assets/lyacompanion/textures/{source}.png'),f'Artwork changed: {key}'
-            assert png[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',png[16:24])==(32,32)
+            assert png[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',png[16:24])==(16,16)
             checked+=1
         assert checked==len(overrides)==14
         print(f'{checked}/14 custom advancement icons resolve into Minecraft’s blocks/item atlas; original artwork and model IDs preserved.')

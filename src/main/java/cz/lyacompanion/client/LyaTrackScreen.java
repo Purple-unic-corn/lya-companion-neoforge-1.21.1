@@ -88,7 +88,7 @@ final class LyaTrackScreen extends Screen {
         g.renderItem(item,x,y);
     }
     private void lock(GuiGraphics g,int x,int y){
-        g.blit(ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"textures/gui/skills/lock.png"),x,y,10,10,0,0,32,32,32,32);
+        g.blit(ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"textures/gui/skills/lock.png"),x,y,10,10,0,0,16,16,16,16);
     }
     private Component description(LyaTrackTarget h){
         if(h==null)return tr(category==null?"choose_category":"choose_target");
@@ -110,7 +110,7 @@ final class LyaTrackScreen extends Screen {
                 for(int j=0;j<=steps;j++){int bx=DX[i]*j/steps,by=DY[i]*j/steps;g.fill(bx,by,bx+2,by+2,0xbbc5c5c5);}
             }
             tile(g,-30,-28,60,56,inside(x,y,-30,-28,60,56),true);
-            g.blit(ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"textures/gui/inventory_paw_glyph.png"),-14,-23,28,28,0,0,32,32,32,32);
+            g.blit(ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"textures/gui/inventory_paw_glyph.png"),-14,-23,28,28,0,0,16,16,16,16);
             txt(g,Component.literal("Lya"),0,6,56,0xff292929,true);txt(g,tr("cancel"),0,17,56,0xff555555,true);
             var cats=LyaTrackTarget.categories();
             for(int i=0;i<cats.length;i++){

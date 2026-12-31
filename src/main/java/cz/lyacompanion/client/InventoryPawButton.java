@@ -37,14 +37,14 @@ public final class InventoryPawButton extends Button {
         g.setColor(1f,1f,1f,alpha);
         RenderSystem.enableBlend();
         RenderSystem.enableDepthTest();
-        g.blit(isHoveredOrFocused()?HOVER:NORMAL,getX(),getY(),18,18,0,0,32,32,32,32);
+        g.blit(isHoveredOrFocused()?HOVER:NORMAL,getX(),getY(),18,18,0,0,16,16,16,16);
         g.setColor(1f,1f,1f,1f);
     }
     @Override public void renderString(GuiGraphics g,Font font,int color){
         // Native disabled widget background, with the supplied standalone glyph.
         float c=active?1f:0.65f;
         g.setColor(c,c,c,alpha);
-        g.blit(active?GLYPH:GRAY_GLYPH,getX()+1,getY()+1,16,16,0,0,32,32,32,32);
+        g.blit(active?GLYPH:GRAY_GLYPH,getX()+1,getY()+1,16,16,0,0,16,16,16,16);
         g.setColor(1f,1f,1f,1f);
     }
 }

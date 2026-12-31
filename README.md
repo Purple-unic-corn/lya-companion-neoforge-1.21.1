@@ -2,9 +2,9 @@
 
 **A loyal, fluffy red merle Australian Shepherd companion for Minecraft Java Edition 1.21.1 (NeoForge).**
 
-[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.5.0](https://img.shields.io/badge/Version-2.5.0-blue)](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
+[![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-62a33d)](https://www.minecraft.net/) [![NeoForge 21.1](https://img.shields.io/badge/NeoForge-21.1-orange)](https://neoforged.net/) [![Version 2.5.3](https://img.shields.io/badge/Version-2.5.3-blue)](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest) [![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE) [![Java 21](https://img.shields.io/badge/Java-21-red)](https://adoptium.net/)
 
-[Download the latest JAR](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest) • [Installation](INSTALLATION.md) • [Český návod](NÁVOD.md) • [Changelog](CHANGELOG.md)
+[Download 2.5.3 test release](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/tag/v2.5.3) • [Installation](INSTALLATION.md) • [Český návod](NÁVOD.md) • [Changelog](CHANGELOG.md)
 
 ![Lya red merle model preview](Lya-model-nahled.png)
 
@@ -18,11 +18,13 @@ Lya - Dog Companion adds one personal dog companion per player. Lya follows and 
 
 ✅ **A loyal companion** — friendly, protective and configurable combat stance  
 ✅ **Survival adoption** — craft a dormant pendant and prepare Lya's home  
+✅ **3D cozy bed** — walnut frame, stitched crimson cushion, padded bolsters and brass paw tag  
+✅ **3D golden charm** — detailed paw relief, block-style isometric inventory view  
 ✅ **Companion inventory** — mouth slot and age-gated 4/8/12-slot leather saddlebags  
 ✅ **Skill tree** — 16 skills, three ranks each, uncapped levels and prestige  
 ✅ **Exploration** — occasional treasure finds and guidance to nearby points of interest  
 ✅ **Care and recovery** — refillable bowls, hunger, health, home respawn and pendant replacement  
-✅ **Vanilla-style interface** — native XP bar, gray inventory panels and custom 32×32 pixel-art icons  
+✅ **Vanilla-style interface** — native XP bar, gray inventory panels and 50 original 16×16 pixel-art icons  
 ✅ **21 native advancements** — home, care, growth, exploration, combat and skill milestones
 ✅ **Czech and English** — localized names and tooltips
 
@@ -34,7 +36,7 @@ Formerly Lya Companion; now **Lya - Dog Companion**. New builds use the `lyadogc
 
 ## 🚀 Quick Start
 
-1. Download `lyadogcompanion-2.5.0.jar` from [Releases](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest).
+1. Download `lyadogcompanion-2.5.3.jar` from the [2.5.3 test release](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/tag/v2.5.3).
 2. Install Minecraft Java 1.21.1 with NeoForge 21.1.269.
 3. Place the JAR in the instance's `mods/` directory.
 4. Launch Minecraft and open a world.
@@ -42,7 +44,7 @@ Formerly Lya Companion; now **Lya - Dog Companion**. New builds use the `lyadogc
 ```text
 <minecraft instance>/
 └── mods/
-    └── lyadogcompanion-2.5.0.jar
+    └── lyadogcompanion-2.5.3.jar
 ```
 
 **Updating?** Back up your world, close Minecraft and remove the old Lya - Dog Companion JAR before installing the new one. On multiplayer, use the same mod version on the server and each client.
@@ -203,7 +205,7 @@ Not a Forge, Fabric, Bedrock, or KubeJS addon.
 
 ## ✅ Verification
 
-The 2.4.1 hotfix restores the 12 custom advancement icons by placing the original art in the Minecraft item atlas. The regression checker reproduces the original missing-sprite error on 2.4.0 and verifies all 12 sprites against the actual 1.21.1 atlas definition on 2.4.1. All **49 required server GameTests passed**, including growth thresholds, legacy adult migration, bag authorization and recipes, entity/owner persistence, offline recovery and prior inventory/cooldown tests. All 14 custom advancement icons resolve into the item atlas and all 6 age/equipment atlas combinations passed static validation. The 2.4.1 icons and 2.4.2 modal GUI were confirmed in a live game. The 2.5.0 client compiled but was not played in a live graphical session; verify all age/model and GUI transitions in your test world. Test in a backup world before updating your primary save. Update both client and server when playing multiplayer.
+The 2.4.1 hotfix restores the 12 custom advancement icons by placing the original art in the Minecraft item atlas. The regression checker reproduces the original missing-sprite error on 2.4.0 and verifies all 12 sprites against the actual 1.21.1 atlas definition on 2.4.1. All **49 required server GameTests passed**, including growth thresholds, legacy adult migration, bag authorization and recipes, entity/owner persistence, offline recovery and prior inventory/cooldown tests. All 14 custom advancement icons resolve into the item atlas and all 6 age/equipment atlas combinations passed static validation. The 2.4.1 icons and 2.4.2 modal GUI were confirmed in a live game. The 2.5.0 age transitions, bag tiers, advancement icons, preservation and respawn were verified in a real single-player client. In 2.5.1 the native Minecraft model parser resolves the 113-cuboid normal charm and all 14 original overrides; the new live graphical rendering remains to be tested. 2.5.2 verifies the 50 supplied PNGs at all 64 texture destinations and passes all 49 server tests; new UI rendering is not yet verified in-game. 2.5.3 verifies the 23-element bed and all 4 material sprites using the native Minecraft parser, with 49/49 server tests; graphical client testing pending. Test in a backup world before updating your primary save. Update both client and server when playing multiplayer.
 
 ## 🔧 For Developers
 
@@ -236,12 +238,15 @@ src/main/java/cz/lyacompanion/
 └── client/                 # Model, renderer, inventory and skills GUI
 
 src/main/resources/         # Models, textures, language files and recipes
-tools/custom_icons/         # Original 32×32 icon artwork
+tools/custom_icons/         # Original 50 × 16×16 icon artwork
 design/                     # GUI design references
 ```
 
 ## 📝 Version History
 
+- **2.5.3** — Native 3D bed model, detailed walnut and wool pixel art, original bed identity and gameplay.
+- **2.5.2** — Exact 50 supplied 16×16 icons, including 14 custom advancement icons; 3D charm preserved.
+- **2.5.1** — Isometric 3D activated charm and matching pixel icon; all previous override models preserved.
 - **2.5.0** — Life stages, age-gated capacity and leather gear, two growth advancements.
 - **2.4.3** — Offline-owner death recovery and independent search reward cooldowns.
 - **2.4.2** — Adaptive paw and modal player-inventory return.
@@ -270,4 +275,8 @@ The original Lya - Dog Companion code and custom artwork are licensed under the 
 
 Report bugs and suggestions in [Issues](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/issues). Please include your Minecraft, NeoForge and mod versions, steps to reproduce, and any relevant sanitized log excerpt.
 
-**Current version:** 2.5.0 • **Development status:** Active development
+**Current development version:** 2.5.3 (pre-release) • **Development status:** Active development
+
+### Cozy bed model
+
+![Cozy bed 3D model](design/lya-bed/Lya-Bed-Preview.png)

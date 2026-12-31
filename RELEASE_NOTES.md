@@ -1,3 +1,33 @@
+# Lya - Dog Companion 2.5.3 – Cozy Bed 3D
+
+- New detailed 3D dog bed: walnut wooden frame, stitched crimson cushion, padded side and back bolsters, low entrance and brass paw tag. Four original 16×16 textures, 23 cuboids, 138 UV faces, particle sprite and eight item transforms. The block and inventory item share the same model. Original 16×5×16 block bounds, recipe, ownership, world ID and saved progression remain unchanged.
+- Includes 2.5.1's 113-cuboid isometric 3D charm and 2.5.2's 50 original 16×16 icons, including all 14 independent advancement sprites.
+- **49/49 required server GameTests passed.** The actual Minecraft 1.21.1 native model parser resolved the bed block and inherited item (23 elements, four materials plus particle sprite), 3D charm (113 elements, 14 override models), and validated display transforms. 50/50 icon originals and 64/64 runtime destinations, 14/14 advancement sprites, six age/equipment atlas combinations and four recipes verified. New artwork is not yet verified in a live graphical client; this is a pre-release for testing.
+
+Minecraft Java 1.21.1 · NeoForge 21.1.269 · Java 21. Back up your world; use the same mod version on client and server.
+
+---
+
+# Lya - Dog Companion 2.5.2 – Vanilla Icons
+
+- Exact 50 supplied 16×16 RGBA pixel-art PNGs in the inventory, skills, masteries, command wheel and growth art. All 14 custom advancement icons use independent item-atlas copies. Normal, hover and muted variants use the original supplied pixels.
+- The 3D activated charm retains the complete isometric model and material atlas; the flat charm image is updated separately. Logical GUI sizes, all model selectors, dormant charm, progression, registry IDs, recipes and network protocol remain unchanged.
+- **49/49 server GameTests, 50/50 artwork files and 64/64 texture destinations, 14/14 custom atlas icons, six age/equipment atlas combinations and four recipes verified.** Native Minecraft 1.21.1 parser confirms the 113-cuboid charm and 14 independent override models. Live client rendering of this version remains pending.
+
+Minecraft Java 1.21.1 · NeoForge 21.1.269 · Java 21. Back up your world; use the same mod version on client and server.
+
+---
+
+# Lya - Dog Companion 2.5.1 – Golden Paw 3D
+
+- Activated charm has a real 3D gold medallion, hollow loop, and detailed paw relief on both sides. A block-style GUI transform (30° X, 225° Y, scale 0.85, side lighting) makes the inventory appearance isometric. All eight item display contexts are retained.
+- Includes the matching new 32×32 pixel-art icon and 16×16 material atlas. All 14 custom-model-data advancement overrides remain identical and in their original order; dormant charm, gameplay, saved progression, registry IDs and protocol are unchanged.
+- **49/49 required server GameTests, 14/14 custom advancement sprites, 113 cuboids and 678 valid UV faces.** The actual Minecraft 1.21.1 BlockModel parser resolves 113 inherited elements, 14 independent generated overrides, correct GUI transforms and side lighting. Live gameplay rendering of this new model is still pending.
+
+Minecraft Java 1.21.1 · NeoForge 21.1.269 · Java 21. Back up your world; use the same mod version on client and server.
+
+---
+
 # Lya - Dog Companion 2.5.0 – Life Stages
 
 - New paws grow from Puppy to Teen to Adult using cumulative level, walked blocks and care. Stages are persisted and change safely in place, preserving equipped items, XP, health deficit and learned skills. Existing companions migrate as adult.

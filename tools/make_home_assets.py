@@ -42,10 +42,12 @@ def make_home_assets(resources):
     tex('bowl_water',(61,126,204),[-18,0,15,2,-5,9])
     tex('bowl_food',(121,73,43),[-22,16,6,-3,19,0,-12])
     # Preserve the supplied 32 px artwork for active charm. Dormant is a distinct, muted asset.
-    charm=Image.open(a/'textures/item/lya_charm.png').convert('RGBA')
-    gray=ImageOps.grayscale(charm)
-    muted=ImageOps.colorize(gray,'#272d39','#b9bec9').convert('RGBA')
-    muted.putalpha(charm.getchannel('A'));muted.save(a/'textures/item/dormant_charm.png')
+    # Once the active charm has its own 3D design, the existing dormant art is independent.
+    if not ((a/'models/item/lya_charm_3d.json').exists() and (a/'textures/item/dormant_charm.png').exists()):
+        charm=Image.open(a/'textures/item/lya_charm.png').convert('RGBA')
+        gray=ImageOps.grayscale(charm)
+        muted=ImageOps.colorize(gray,'#272d39','#b9bec9').convert('RGBA')
+        muted.putalpha(charm.getchannel('A'));muted.save(a/'textures/item/dormant_charm.png')
     write(a/'models/item/dormant_charm.json',{'parent':'minecraft:item/generated','textures':{'layer0':'lyacompanion:item/dormant_charm'}})
     write(a/'models/item/pet_bowl.json',{'parent':'lyacompanion:block/pet_bowl_empty'})
     def elem(fr,to,material):

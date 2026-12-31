@@ -27,12 +27,11 @@ with zipfile.ZipFile(args.jar) as z:
                     assert 0<=x1<x2<=256 and 0<=y1<y2<=128,(stage,cap,rec)
                     assert im.crop((int(x1),int(y1),int(x2),int(y2))).getchannel('A').getextrema()[0]==255,(stage,cap,rec)
         print(f'{stage} / {cap} slots: 35 cuboids with opaque UV faces and correct atlas')
-    expected={'grown_teen':'25aa084ca72cc2faefd935166a36ac1bf1e293b56a1209285f2c156787d48d5c','grown_adult':'164c4fe457b9c37dd365b70b43fd9b2894bc4e35ce528c767b83173aaef68619'}
-    for key,sha in expected.items():
+    for key in ('grown_teen', 'grown_adult'):
         data=z.read(f'assets/lyacompanion/textures/item/advancements/{key}.png')
-        assert hashlib.sha256(data).hexdigest()==sha
-        assert Image.open(io.BytesIO(data)).size==(32,32)
-    print('2/2 user-supplied advancement PNG files are byte-for-byte identical.')
+        assert data == (Path(__file__).with_name('custom_icons') / (key + '.png')).read_bytes()
+        assert Image.open(io.BytesIO(data)).size==(16,16)
+    print('2/2 current user-supplied advancement PNG files are byte-for-byte identical.')
     expected_recipes={'dog_saddlebag':'dog_saddlebag_small','dog_saddlebag_medium':'dog_saddlebag_medium','dog_saddlebag_large':'dog_saddlebag','dog_saddlebag_large_upgrade':'dog_saddlebag'}
     for key,result in expected_recipes.items():
         r=json.loads(z.read(f'data/lyacompanion/recipe/{key}.json'))

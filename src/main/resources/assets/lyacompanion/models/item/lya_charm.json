@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "lyacompanion:item/lya_charm_3d",
   "textures": {
     "layer0": "lyacompanion:item/lya_charm"
   },

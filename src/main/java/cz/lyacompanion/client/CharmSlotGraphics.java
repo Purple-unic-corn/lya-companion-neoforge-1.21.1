@@ -14,6 +14,6 @@ public final class CharmSlotGraphics {
         g.fill(x-1,y,x,y+17,0xFF373737);
         g.fill(x,y+16,x+17,y+17,0xFFFFFFFF);
         g.fill(x+16,y,x+17,y+16,0xFFFFFFFF);
-        if(empty) g.blit(PAW,x,y,16,16,0,0,32,32,32,32);
+        if(empty) g.blit(PAW,x,y,16,16,0,0,16,16,16,16);
     }
 }

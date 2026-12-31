@@ -9,7 +9,7 @@ Nový název: **Lya - Dog Companion**. Nově sestavené JARy mají název `lyado
 
 ## Instalace
 1. Použij Minecraft Java 1.21.1 s NeoForge 21.1.x a Java 21.
-2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyadogcompanion-2.5.0.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
+2. Pokud aktualizuješ starší verzi, zavři Minecraft, zazálohuj svět a odstraň starý JAR z adresáře mods. Vlož soubor `lyadogcompanion-2.5.3.jar` do složky `mods` příslušné instalace/modpacku. V běžném launcheru na Windows je to typicky `%APPDATA%\.minecraft\mods`. Jiný launcher může mít vlastní složku instance.
 3. Mod nejprve vyzkoušej v novém světě; před změnou existujícího světa si udělej zálohu.
 4. V kreativním inventáři se objeví záložka Lya – parťačka. Vezmi si její vajíčko. V survivalu lze získat vajíčko pomocí povoleného příkazu `/give @s lyacompanion:lya_egg`. Lya se ve světě přirozeně negeneruje.
 
@@ -139,7 +139,7 @@ Zdrojový projekt používá Java 21, oficiální NeoForge ModDevGradle MDK a Gr
 
 ## Vzhled 2.0.1
 
-Strom zachovává čtyři sloupce a všechny původní karty. Obě záložky používají úplně stejný vanilla XP bar. Nové grafické soubory mají 32×32 px a nativní průhlednost; ve hře se vykreslují do stejných logických slotů. Dodanou grafiku lze upravit v `tools/custom_icons/` a přenést do prostředků spuštěním `python tools/apply_custom_icons.py`. Tím se ponechají PNG beze změny a původní generátor textur je nepřepíše.
+Strom zachovává čtyři sloupce a všechny původní karty. Obě záložky používají úplně stejný vanilla XP bar. Aktuální sada má 50 souborů 16×16 px s původní průhledností; ve hře se vykreslují do stejných logických slotů. Dodanou grafiku lze upravit v `tools/custom_icons/` a přenést do prostředků spuštěním `python tools/apply_custom_icons.py`. Tím se všech 50 PNG přenese beze změny do 64 cílových textur, včetně kopií advancementů v atlasu předmětů. Materiálová textura 3D přívěsku zůstává samostatná.
 
 
 ## Domov pro Lyu (2.1.0) – získání v survivalu
@@ -219,6 +219,10 @@ V Minecraft Advancements (obvykle klávesa L) se objeví vlastní záložka **Ly
 - Advancementy nemění ekonomiku XP; jsou odměnou za hraní bez dodatečných předmětů a zkušeností.
 
 
+## 3D přívěsek (2.5.1)
+
+Aktivní Lyin přívěsek je prostorový model s izometrickou rotací jako vanilla bloky. Závěsné očko je průchozí a reliéf tlapky je z obou stran. Neaktivní přívěsek, způsob aktivace, inventář, postup a advancementy fungují stejně jako dříve. Během testování používej dodaný JAR a zálohu světa.
+
 ## Životní etapy (2.5.0)
 
 | Věk | Podmínky | Základní životy / poškození | Povolené brašny |
@@ -230,3 +234,7 @@ V Minecraft Advancements (obvykle klávesa L) se objeví vlastní záložka **Ly
 Péče: platné krmení, pohlazení nebo použití misky, nejvýše jednou za 120 sekund pro všechny typy dohromady. V inventáři najeď na věk: tooltip ukáže všechny tři podmínky. Automatický růst vyžaduje bezpečné okolí a blízkost živého majitele. Růst zachovává naučené bonusy, poškození, brašnu, postup i pelíšek.
 
 Brašny: základní crafting = 4 sloty; 2 malé = 8; 3 malé nebo střední + malá = 12. Větší typ nasadíš až v daném věku, včetně ověření Shift+kliknutí. Existující brašny ze starší verze zůstávají velké. Vždy před výměnou vyprázdni náklad. Nově vzniklá Lya je štěně, dříve uložená Lya zůstává dospělá.
+
+## Nový 3D pelíšek (2.5.3)
+
+Pelíšek je detailní prostorový model, včetně izometrického zobrazení v inventáři. Recept, registrace, aktivace přívěsku, vlastnictví a respawn jsou beze změny. Tato verze zahrnuje i 3D přívěsek a novou sadu ikon. Jde o testovací vydání; před instalací zálohuj svět.

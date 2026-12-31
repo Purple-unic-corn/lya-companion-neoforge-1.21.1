@@ -70,7 +70,8 @@ final class LyaOrderScreen extends Screen {
         g.fill(x+w-2,y+1,x+w-1,y+h-1,highlight?0xff748b53:0xff555555);
     }
     private void icon(GuiGraphics g,String path,int x,int y,int size){
-        g.blit(ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"textures/gui/"+path+".png"),x,y,size,size,0,0,32,32,32,32);
+        int textureSize = path.equals("commands/stay") ? 32 : 16;
+        g.blit(ResourceLocation.fromNamespaceAndPath(LyaMod.ID,"textures/gui/"+path+".png"),x,y,size,size,0,0,textureSize,textureSize,textureSize,textureSize);
     }
     private void centeredText(GuiGraphics g,Component text,int x,int y,int limit,int color){
         int w=font.width(text);

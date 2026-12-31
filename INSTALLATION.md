@@ -8,11 +8,11 @@
 
 ## Install or update
 
-1. Download `lyadogcompanion-2.5.0.jar` from the [latest release](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/latest).
+1. Download `lyadogcompanion-2.5.3.jar` from the [2.5.3 test release](https://github.com/Purple-unic-corn/lya-dog-companion-neoforge-1.21.1/releases/tag/v2.5.3).
 2. Close Minecraft. If upgrading, back up your worlds and remove any previous Lya - Dog Companion JAR.
 3. Copy the new JAR to the **mods folder for the correct instance**.
 4. Start Minecraft with that NeoForge profile. In multiplayer, install the same version on the server and clients.
-5. Check the Mods menu for Lya - Dog Companion 2.5.0.
+5. Check the Mods menu for Lya - Dog Companion 2.5.3.
 
 The standard Windows installation often uses `%APPDATA%\.minecraft\mods`; modpack launchers keep their own instance folder. Only the JAR goes into `mods/`, not the source ZIP.
 
@@ -36,4 +36,4 @@ For detailed Czech instructions, see [NÁVOD.md](NÁVOD.md).
 
 Open the native Advancements screen (usually L), select Lya - Dog Companion and hover over the icons to inspect the milestone descriptions. The tab becomes available after crafting the dormant pendant or obtaining Lya.
 
-In multiplayer, update both the client and the server to 2.5.0.
+In multiplayer, update both the client and the server to 2.5.3.

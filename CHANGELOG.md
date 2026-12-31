@@ -1,3 +1,21 @@
+# 2.5.3 – Cozy Bed 3D (testovací vydání)
+
+- Nový pelíšek má 23 prostorových prvků, dřevěný rám, prošívaný červený polštář s tlapkou, měkké boční okraje a mosazný štítek. Čtyři původní 16×16 textury, 138 UV ploch, částicová textura dřeva a osm item display transformací. Zachovává rozměry 16×5×16, jeden blok, stávající recept, vlastnictví a uložený postup. Stejný model se dědí v inventáři s izometrickým zobrazením.
+- Součástí vydání jsou i změny z 2.5.1 a 2.5.2: detailní izometrický 3D přívěsek a všech 50 dodaných 16×16 ikon včetně 14 vlastních advancementů.
+- Všech 49 serverových GameTests prošlo. Nativní parser Minecraftu 1.21.1 načetl 23 prvků pelíšku v bloku i item modelu a všechny čtyři materiály. 50/50 zdrojových PNG, 64/64 ikonových textur, 14/14 atlasových advancementů, 6/6 věkových atlasů, 4/4 receptů. Vzhled v živém grafickém klientu 2.5.3 ještě nebyl ověřen, proto testovací release.
+
+# 2.5.2 – Vanilla Icons (testovací)
+
+- Všech 50 dodaných PNG 16×16 RGBA je použito beze změny. Tlapka, normální/hover stav tlačítka, placeholdery, schopnosti, mistrovství, zamčené varianty, růst a příslušné povely mají novou jednotnou grafiku; 14 vlastních advancement ikon je správně zkopírováno do atlasu předmětů. Logická velikost GUI a layout se nemění.
+- Nový plochý obrázek přívěsku je uložen jako `lya_charm.png`; aktivní přívěsek se dál vykresluje schváleným izometrickým 3D modelem (113 prvků) s vlastní materiálovou texturou. Neaktivní přívěsek, ostatní předměty, hodnoty, recepty, data a modelové override selektory jsou stejné.
+- 49/49 serverových GameTests, 50/50 zdrojových PNG, 64/64 cílových textur, 14/14 atlasových ikon, 6/6 věkových atlasů, 4/4 receptů. Nativní parser Minecraftu ověřil 3D model a všechny override modely. Nové grafické rozhraní zatím netestováno v živém klientu.
+
+# 2.5.1 – 3D přívěsek (testovací)
+
+- Aktivní zlatý přívěsek má skutečný 3D model s oboustranným reliéfem podle schválené tlapky, průchozím očkem a 113 krychlemi. V GUI je izometricky natočen (30° X, 225° Y / −135°, měřítko 0,85, boční světlo). V ruce, na zemi a v rámečku používá vlastní transformace.
+- Schválená 32×32 pixelová ikona a 16×16 materiálová textura jsou součástí modu. Všech 14 override modelů advancementů zůstalo v původním pořadí a beze změny. Neaktivní přívěsek, postup, recepty, herní ID a síťový protokol jsou stejné.
+- 49/49 serverových GameTests, 14/14 atlasová kontrola ikon, 6/6 vizuálních kombinací. Nativní Minecraft 1.21.1 parser načetl všech 113 krychlí, 14 samostatných override modelů a správnou GUI transformaci. Živý grafický klient 2.5.1 dosud neověřen.
+
 # 2.5.0 – Lya's Life Stages (testovací)
 
 - Nová Lya začíná jako Puppy (12 HP, základní útok 2), Teen dosáhne na levelu 5 po 250 blocích a 3 péčích (18 HP, útok 3,5) a Adult na levelu 12 po 1 000 blocích a 8 péčích (24 HP, útok 5). Všechny podmínky jsou kumulativní a serverové; platné krmení, pohlazení či použití misky mají společný 120s cooldown. Splnění čeká na bezpečný okamžik poblíž majitele mimo boj.

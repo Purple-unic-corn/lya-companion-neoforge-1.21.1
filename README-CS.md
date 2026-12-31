@@ -36,4 +36,10 @@ Verze 2.4.3: zotavení při smrti Lyi během odpojení hráče a oddělené cool
 
 Verze 2.4.2: adaptivní tlapka vedle receptů a překryv inventáře s bezpečným návratem.
 
+Verze 2.5.1: skutečný 3D aktivní přívěsek s izometrickým zobrazením v inventáři. Všech 14 původních ikon advancementů zůstává. 49/49 serverových testů; živý test nové grafiky ještě zbývá.
+
 Verze 2.5.0: Puppy/Teen/Adult, brašny 4/8/12 slotů, růstový tooltip a dva advancementy. 49/49 serverových testů.
+
+Verze 2.5.2 používá 50 nových originálních 16×16 PNG; všech 14 vlastních advancement ikon je v item atlasu. 3D přívěsek zůstává. 49/49 serverových testů, grafický klient zatím neověřen.
+
+Verze 2.5.3 přidává detailní 3D pelíšek, 23 prvků a čtyři originální 16×16 textury. Recept i postup beze změny; 49/49 serverových testů, nativní načítač modelu prošel. Testovací vydání, grafický klient neověřen.

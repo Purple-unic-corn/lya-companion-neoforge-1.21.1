@@ -1,0 +1,1238 @@
+{
+  "puppy": [
+    {
+      "path": "body",
+      "name": "body",
+      "lo": [
+        -3.5,
+        -4,
+        -5
+      ],
+      "size": [
+        7,
+        6,
+        10
+      ],
+      "offset": [
+        0,
+        17,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "body/ruff",
+      "name": "ruff",
+      "lo": [
+        -4,
+        -4,
+        -2.5
+      ],
+      "size": [
+        8,
+        7,
+        5
+      ],
+      "offset": [
+        0,
+        -0.5,
+        -4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        0,
+        26
+      ]
+    },
+    {
+      "path": "body/chest_fluff",
+      "name": "chest_fluff",
+      "lo": [
+        -3,
+        -1.5,
+        -1.5
+      ],
+      "size": [
+        6,
+        4,
+        3
+      ],
+      "offset": [
+        0,
+        2,
+        -4.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        0,
+        43
+      ]
+    },
+    {
+      "path": "body/hip_fluff",
+      "name": "hip_fluff",
+      "lo": [
+        -4,
+        -3,
+        -2.5
+      ],
+      "size": [
+        8,
+        6,
+        5
+      ],
+      "offset": [
+        0,
+        0,
+        3.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        92,
+        0
+      ]
+    },
+    {
+      "path": "body/bag_left",
+      "name": "bag_left",
+      "lo": [
+        -5,
+        -2,
+        -2
+      ],
+      "size": [
+        2,
+        5,
+        6
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        0,
+        96
+      ]
+    },
+    {
+      "path": "body/bag_right",
+      "name": "bag_right",
+      "lo": [
+        3,
+        -2,
+        -2
+      ],
+      "size": [
+        2,
+        5,
+        6
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        24,
+        96
+      ]
+    },
+    {
+      "path": "body/bag_strap",
+      "name": "bag_strap",
+      "lo": [
+        -4,
+        -4.5,
+        -0.5
+      ],
+      "size": [
+        8,
+        1,
+        2
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        48,
+        96
+      ]
+    },
+    {
+      "path": "head",
+      "name": "head",
+      "lo": [
+        -3.5,
+        -4.5,
+        -3.5
+      ],
+      "size": [
+        7,
+        7,
+        7
+      ],
+      "offset": [
+        0,
+        12,
+        -6.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        56,
+        0
+      ]
+    },
+    {
+      "path": "head/muzzle",
+      "name": "muzzle",
+      "lo": [
+        -2,
+        -0.8,
+        -6.8
+      ],
+      "size": [
+        4,
+        3,
+        4
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        56,
+        18
+      ]
+    },
+    {
+      "path": "head/nose",
+      "name": "nose",
+      "lo": [
+        -1.5,
+        -0.7,
+        -7.7
+      ],
+      "size": [
+        3,
+        2,
+        2
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        80,
+        18
+      ]
+    },
+    {
+      "path": "head/left_ear",
+      "name": "left_ear",
+      "lo": [
+        -1,
+        -3,
+        -1.5
+      ],
+      "size": [
+        3,
+        4,
+        3
+      ],
+      "offset": [
+        2.6,
+        -3.3,
+        0.0
+      ],
+      "rotation": [
+        0.07,
+        0,
+        -0.3
+      ],
+      "uv": [
+        56,
+        32
+      ]
+    },
+    {
+      "path": "head/right_ear",
+      "name": "right_ear",
+      "lo": [
+        -2,
+        -3,
+        -1.5
+      ],
+      "size": [
+        3,
+        4,
+        3
+      ],
+      "offset": [
+        -2.6,
+        -3.3,
+        0
+      ],
+      "rotation": [
+        0.07,
+        0,
+        0.3
+      ],
+      "uv": [
+        72,
+        32
+      ]
+    },
+    {
+      "path": "head/left_ear_tip",
+      "name": "left_ear_tip",
+      "lo": [
+        -1.5,
+        -1,
+        -1.5
+      ],
+      "size": [
+        3,
+        2,
+        3
+      ],
+      "offset": [
+        3.3,
+        -5.7,
+        -0.8
+      ],
+      "rotation": [
+        0.72,
+        0,
+        -0.3
+      ],
+      "uv": [
+        88,
+        32
+      ]
+    },
+    {
+      "path": "head/right_ear_tip",
+      "name": "right_ear_tip",
+      "lo": [
+        -1.5,
+        -1,
+        -1.5
+      ],
+      "size": [
+        3,
+        2,
+        3
+      ],
+      "offset": [
+        -3.3,
+        -5.7,
+        -0.8
+      ],
+      "rotation": [
+        0.72,
+        0,
+        0.3
+      ],
+      "uv": [
+        104,
+        32
+      ]
+    },
+    {
+      "path": "left_front",
+      "name": "left_front",
+      "lo": [
+        -1.5,
+        0,
+        -1.5
+      ],
+      "size": [
+        3,
+        4,
+        3
+      ],
+      "offset": [
+        -2.35,
+        19,
+        -3.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        0,
+        64
+      ]
+    },
+    {
+      "path": "left_front/paw",
+      "name": "left_front_paw",
+      "lo": [
+        -1.5,
+        0,
+        -2.5
+      ],
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "offset": [
+        0,
+        3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        0,
+        82
+      ]
+    },
+    {
+      "path": "right_front",
+      "name": "right_front",
+      "lo": [
+        -1.5,
+        0,
+        -1.5
+      ],
+      "size": [
+        3,
+        4,
+        3
+      ],
+      "offset": [
+        2.35,
+        19,
+        -3.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        20,
+        64
+      ]
+    },
+    {
+      "path": "right_front/paw",
+      "name": "right_front_paw",
+      "lo": [
+        -1.5,
+        0,
+        -2.5
+      ],
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "offset": [
+        0,
+        3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        20,
+        82
+      ]
+    },
+    {
+      "path": "left_back",
+      "name": "left_back",
+      "lo": [
+        -1.5,
+        0,
+        -1.5
+      ],
+      "size": [
+        3,
+        4,
+        3
+      ],
+      "offset": [
+        -2.35,
+        19,
+        4.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        40,
+        64
+      ]
+    },
+    {
+      "path": "left_back/paw",
+      "name": "left_back_paw",
+      "lo": [
+        -1.5,
+        0,
+        -2.5
+      ],
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "offset": [
+        0,
+        3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        40,
+        82
+      ]
+    },
+    {
+      "path": "right_back",
+      "name": "right_back",
+      "lo": [
+        -1.5,
+        0,
+        -1.5
+      ],
+      "size": [
+        3,
+        4,
+        3
+      ],
+      "offset": [
+        2.35,
+        19,
+        4.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        60,
+        64
+      ]
+    },
+    {
+      "path": "right_back/paw",
+      "name": "right_back_paw",
+      "lo": [
+        -1.5,
+        0,
+        -2.5
+      ],
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "offset": [
+        0,
+        3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        60,
+        82
+      ]
+    }
+  ],
+  "teen": [
+    {
+      "path": "body",
+      "name": "body",
+      "lo": [
+        -4.5,
+        -4.5,
+        -7
+      ],
+      "size": [
+        9,
+        8,
+        14
+      ],
+      "offset": [
+        0,
+        15,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "body/ruff",
+      "name": "ruff",
+      "lo": [
+        -5,
+        -4,
+        -2.5
+      ],
+      "size": [
+        10,
+        8,
+        5
+      ],
+      "offset": [
+        0,
+        -0.75,
+        -5.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        0,
+        26
+      ]
+    },
+    {
+      "path": "body/chest_fluff",
+      "name": "chest_fluff",
+      "lo": [
+        -3.5,
+        -1.8,
+        -2
+      ],
+      "size": [
+        7,
+        5,
+        4
+      ],
+      "offset": [
+        0,
+        2.7,
+        -6.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        0,
+        43
+      ]
+    },
+    {
+      "path": "body/hip_fluff",
+      "name": "hip_fluff",
+      "lo": [
+        -5,
+        -3.5,
+        -3
+      ],
+      "size": [
+        10,
+        7,
+        6
+      ],
+      "offset": [
+        0,
+        0.2,
+        4.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        92,
+        0
+      ]
+    },
+    {
+      "path": "body/bag_left",
+      "name": "bag_left",
+      "lo": [
+        -6.5,
+        -2.5,
+        -2.5
+      ],
+      "size": [
+        3,
+        6,
+        8
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        0,
+        96
+      ]
+    },
+    {
+      "path": "body/bag_right",
+      "name": "bag_right",
+      "lo": [
+        3.5,
+        -2.5,
+        -2.5
+      ],
+      "size": [
+        3,
+        6,
+        8
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        24,
+        96
+      ]
+    },
+    {
+      "path": "body/bag_strap",
+      "name": "bag_strap",
+      "lo": [
+        -5,
+        -5,
+        -1
+      ],
+      "size": [
+        10,
+        1,
+        3
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        48,
+        96
+      ]
+    },
+    {
+      "path": "head",
+      "name": "head",
+      "lo": [
+        -4,
+        -5,
+        -4
+      ],
+      "size": [
+        8,
+        8,
+        8
+      ],
+      "offset": [
+        0,
+        10,
+        -8.7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        56,
+        0
+      ]
+    },
+    {
+      "path": "head/muzzle",
+      "name": "muzzle",
+      "lo": [
+        -2.5,
+        -1,
+        -7.8
+      ],
+      "size": [
+        5,
+        4,
+        4
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        56,
+        18
+      ]
+    },
+    {
+      "path": "head/nose",
+      "name": "nose",
+      "lo": [
+        -2,
+        -0.7,
+        -8.9
+      ],
+      "size": [
+        4,
+        2,
+        2
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        80,
+        18
+      ]
+    },
+    {
+      "path": "head/left_ear",
+      "name": "left_ear",
+      "lo": [
+        -1,
+        -4,
+        -1.5
+      ],
+      "size": [
+        3,
+        5,
+        3
+      ],
+      "offset": [
+        3,
+        -3.8,
+        0
+      ],
+      "rotation": [
+        0.07,
+        0,
+        -0.3
+      ],
+      "uv": [
+        56,
+        32
+      ]
+    },
+    {
+      "path": "head/right_ear",
+      "name": "right_ear",
+      "lo": [
+        -2,
+        -4,
+        -1.5
+      ],
+      "size": [
+        3,
+        5,
+        3
+      ],
+      "offset": [
+        -3,
+        -3.8,
+        0
+      ],
+      "rotation": [
+        0.07,
+        0,
+        0.3
+      ],
+      "uv": [
+        72,
+        32
+      ]
+    },
+    {
+      "path": "head/left_ear_tip",
+      "name": "left_ear_tip",
+      "lo": [
+        -1.5,
+        -1.5,
+        -1.5
+      ],
+      "size": [
+        3,
+        3,
+        3
+      ],
+      "offset": [
+        3.8,
+        -6.5,
+        -1
+      ],
+      "rotation": [
+        0.55,
+        0,
+        -0.3
+      ],
+      "uv": [
+        88,
+        32
+      ]
+    },
+    {
+      "path": "head/right_ear_tip",
+      "name": "right_ear_tip",
+      "lo": [
+        -1.5,
+        -1.5,
+        -1.5
+      ],
+      "size": [
+        3,
+        3,
+        3
+      ],
+      "offset": [
+        -3.8,
+        -6.5,
+        -1
+      ],
+      "rotation": [
+        0.55,
+        0,
+        0.3
+      ],
+      "uv": [
+        104,
+        32
+      ]
+    },
+    {
+      "path": "left_front",
+      "name": "left_front",
+      "lo": [
+        -1.5,
+        0,
+        -1.5
+      ],
+      "size": [
+        3,
+        6,
+        3
+      ],
+      "offset": [
+        -2.85,
+        17,
+        -4.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        0,
+        64
+      ]
+    },
+    {
+      "path": "left_front/paw",
+      "name": "left_front_paw",
+      "lo": [
+        -1.5,
+        0,
+        -2.7
+      ],
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "offset": [
+        0,
+        5,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        0,
+        82
+      ]
+    },
+    {
+      "path": "right_front",
+      "name": "right_front",
+      "lo": [
+        -1.5,
+        0,
+        -1.5
+      ],
+      "size": [
+        3,
+        6,
+        3
+      ],
+      "offset": [
+        2.85,
+        17,
+        -4.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        20,
+        64
+      ]
+    },
+    {
+      "path": "right_front/paw",
+      "name": "right_front_paw",
+      "lo": [
+        -1.5,
+        0,
+        -2.7
+      ],
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "offset": [
+        0,
+        5,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        20,
+        82
+      ]
+    },
+    {
+      "path": "left_back",
+      "name": "left_back",
+      "lo": [
+        -1.5,
+        0,
+        -1.5
+      ],
+      "size": [
+        3,
+        6,
+        3
+      ],
+      "offset": [
+        -2.85,
+        17,
+        5.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        40,
+        64
+      ]
+    },
+    {
+      "path": "left_back/paw",
+      "name": "left_back_paw",
+      "lo": [
+        -1.5,
+        0,
+        -2.7
+      ],
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "offset": [
+        0,
+        5,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        40,
+        82
+      ]
+    },
+    {
+      "path": "right_back",
+      "name": "right_back",
+      "lo": [
+        -1.5,
+        0,
+        -1.5
+      ],
+      "size": [
+        3,
+        6,
+        3
+      ],
+      "offset": [
+        2.85,
+        17,
+        5.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        60,
+        64
+      ]
+    },
+    {
+      "path": "right_back/paw",
+      "name": "right_back_paw",
+      "lo": [
+        -1.5,
+        0,
+        -2.7
+      ],
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "offset": [
+        0,
+        5,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uv": [
+        60,
+        82
+      ]
+    }
+  ]
+}
